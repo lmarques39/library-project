@@ -1,0 +1,13 @@
+[
+  {
+    "file": "/caminho/para/o-meu-livro.pdf",
+    "title": "Título do livro",
+    "subtitle": "Subtítulo (opcional)",
+    "authors": ["Nome do Autor"],
+    "year": 2020,
+    "language": "pt",
+    "publisher": "Editora",
+    "subjects": ["assunto"],
+    "description": "Descrição curta (opcional)."
+  }
+]

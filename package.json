@@ -18,6 +18,7 @@
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
     "setup": "node scripts/setup-env.mjs && npm run payload -- migrate && npm run seed",
     "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/seed.ts",
+    "shelf:import": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/import-shelf.ts",
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
     "db:reset": "node scripts/reset-db.mjs && npm run payload -- migrate && npm run seed",

@@ -20,3 +20,6 @@ db/
 
 # Vercel CLI link (project/org ids) and pulled env files
 .vercel
+
+# Private shelf import manifests (paths to personal files)
+/shelf-import/
