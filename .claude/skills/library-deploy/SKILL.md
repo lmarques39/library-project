@@ -30,6 +30,16 @@ npm run payload -- migrate                  # production (Turso)
 npm run payload -- migrate:status           # every migration must show Ran = Yes
 ```
 - Payload runs a migration in a transaction where `PRAGMA foreign_keys=OFF` has no effect. A table rebuild (DROP + recreate, generated when a NOT NULL column changes) can cascade-delete related rows on Turso. Avoid it: hide or soft-deprecate fields instead.
+- If a rebuild is unavoidable, follow `migrations/20261128_122430_username_login.ts`:
+  - list the children with `select m.name, p."from", p.on_delete from sqlite_master m join pragma_foreign_key_list(m.name) p where p."table"='<table>'`;
+  - copy the CASCADE children aside (`CREATE TABLE __keep_x AS SELECT *`) and save the SET NULL references;
+  - after the rebuild, restore them with `INSERT OR IGNORE` / `UPDATE … WHERE id IN`;
+  - compare the counts before and after, and throw so the transaction rolls back.
+- Also read the generated INSERT…SELECT: drizzle can select a column that does not exist yet. The username migration did; it is fixed to `NULL`.
+- Before a risky migration:
+  - back up Turso with `turso db shell biblioteca-tuga .dump > db/turso-backup-<date>.sql` (gitignored, umask 077);
+  - restore that dump into a scratch SQLite with `sqlite3 x.sqlite < dump`;
+  - run `DATABASE_URI=file:x.sqlite npm run payload -- migrate` on it first.
 
 ## 2. Data changed (data/*.json, PDFs, covers) → re-seed production
 The seed is all-or-nothing: it skips when editions already exist.

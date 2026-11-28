@@ -16,7 +16,7 @@ async function login(request: APIRequestContext, email: string, password: string
 
 test('admin signs in to /admin (English UI) and sees the catalogue collections', async ({ page }) => {
   await page.goto('/admin');
-  await page.locator('#field-email').fill(process.env.ADMIN_EMAIL!);
+  await page.locator('#field-username').fill(process.env.ADMIN_EMAIL!);
   await page.locator('#field-password').fill(process.env.ADMIN_PASSWORD!);
   await page.locator('button[type="submit"]').click();
   await expect(page.getByRole('link', { name: 'Holdings' }).first()).toBeVisible({ timeout: 15_000 });

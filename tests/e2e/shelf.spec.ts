@@ -18,7 +18,7 @@ const LETTERS = { title: 'Family Letters (demo book)', slug: 'family-letters-dem
 
 async function uiLogin(page: Page, next?: string) {
   await page.goto(next ? `/entrar?seguinte=${next}` : '/entrar');
-  await page.getByLabel('Email').fill(process.env.READER_EMAIL!);
+  await page.getByLabel('Nome de utilizador ou email').fill(process.env.READER_EMAIL!);
   await page.getByLabel('Palavra-passe').fill(process.env.READER_PASSWORD!);
   await page.getByRole('button', { name: 'Entrar' }).click();
   // The pathname, not the whole URL: /entrar?seguinte=/estante would match too and end the wait before the login.
@@ -75,11 +75,11 @@ test.describe('anonymous visitors', () => {
 
   test('wrong password shows an announced error and keeps focus on it', async ({ page }) => {
     await page.goto('/entrar');
-    await page.getByLabel('Email').fill(process.env.READER_EMAIL!);
+    await page.getByLabel('Nome de utilizador ou email').fill(process.env.READER_EMAIL!);
     await page.getByLabel('Palavra-passe').fill('palavra-passe-errada-123');
     await page.getByRole('button', { name: 'Entrar' }).click();
     const error = page.locator('#entrar-erro');
-    await expect(error).toContainText('Email ou palavra-passe incorretos');
+    await expect(error).toContainText('Nome de utilizador, email ou palavra-passe incorretos');
     await expect(error).toBeFocused();
     await expect(page).toHaveURL(/\/entrar/);
   });
@@ -175,6 +175,40 @@ test.describe('family reader', () => {
     // What they may do: read the shelf through the API.
     expect((await request.get('/api/shelf-books', { headers: reader })).status()).toBe(200);
     expect((await request.patch(`/api/users/${users.docs[0].id}`, { headers: reader, data: { name: marker } })).status()).toBe(403);
+  });
+});
+
+test.describe('username-only accounts', () => {
+  test.skip(({ colorScheme }) => colorScheme !== 'light', 'API checks run once (light project)');
+
+  test('a reader with a username and no email logs in on /entrar; bad usernames are refused', async ({ page, request }) => {
+    const admin = await apiLogin(request, process.env.ADMIN_EMAIL!, process.env.ADMIN_PASSWORD!);
+    const username = `leitor-${Date.now()}`;
+    const password = 'Estante-Teste-9421!';
+    // A username containing "@" (it could equal someone's email), spaces or a single letter is refused.
+    for (const bad of ['alguem@example.org', 'com espaco', 'a']) {
+      const res = await request.post('/api/users', { headers: admin, data: { username: bad, password, role: 'reader' } });
+      expect(res.status(), bad).toBe(400);
+    }
+    // The password may not contain the username.
+    expect((await request.post('/api/users', { headers: admin, data: { username, password: `${username}-1234`, role: 'reader' } })).status()).toBe(400);
+    // Neither a username nor an email: refused.
+    expect((await request.post('/api/users', { headers: admin, data: { password, role: 'reader' } })).status()).toBe(400);
+
+    const created = await request.post('/api/users', { headers: admin, data: { username, password, name: 'Leitor de teste', role: 'reader' } });
+    expect(created.status()).toBe(201);
+    const id = (await created.json()).doc.id as number;
+    try {
+      await page.goto('/entrar');
+      await page.getByLabel('Nome de utilizador ou email').fill(username.toUpperCase()); // case-insensitive
+      await page.getByLabel('Palavra-passe').fill(password);
+      await page.getByRole('button', { name: 'Entrar' }).click();
+      await page.waitForURL((url) => url.pathname === '/estante', { timeout: 15_000 });
+      await expect(page.locator('main')).toContainText('Leitor de teste');
+      await expect(page.getByRole('link', { name: AVO.title })).toBeVisible();
+    } finally {
+      expect((await request.delete(`/api/users/${id}`, { headers: admin })).status()).toBe(200);
+    }
   });
 });
 

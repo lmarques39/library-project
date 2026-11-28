@@ -49,7 +49,7 @@ export default async function ShelfPage({ searchParams }: { searchParams: Promis
         <h1>Estante da família</h1>
         <div className={styles.who}>
           <p>
-            Sessão iniciada como <strong>{user.name || user.email}</strong>.
+            Sessão iniciada como <strong>{user.name || user.username || user.email}</strong>.
           </p>
           <LogoutButton />
         </div>

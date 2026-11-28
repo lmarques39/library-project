@@ -8,7 +8,7 @@
 //   npm run seed       (only if the DB is empty)
 //   npm run db:reset   (delete the local DB + PDFs + covers, migrate, seed again)
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { getPayload } from 'payload';
+import { getPayload, type Where } from 'payload';
 import { z } from 'zod';
 import config from '@payload-config';
 import type { ShelfBook } from '../payload-types';
@@ -81,7 +81,7 @@ const payload = await getPayload({ config });
 const ctx = { skipRevalidate: true };
 
 /**
- * Private shelf: the family reader account (READER_EMAIL/READER_PASSWORD) and, only when
+ * Private shelf: the family reader account (READER_USERNAME and/or READER_EMAIL, plus READER_PASSWORD) and, only when
  * SEED_SHELF_DEMO=1 (local .env), two demo books with a generated PDF. Idempotent, and run even
  * when the catalogue is already loaded, so an existing local database can get them too.
  * Production sets no SEED_SHELF_DEMO: no fake private books there.
@@ -90,16 +90,25 @@ const ctx = { skipRevalidate: true };
 const shelfOpts = () => ({ context: { skipRevalidate: true }, overrideAccess: true, depth: 0 }) as const;
 
 async function seedShelf() {
-  const { READER_EMAIL, READER_PASSWORD, SEED_SHELF_DEMO } = process.env;
-  if (READER_EMAIL && READER_PASSWORD) {
-    const has = await payload.count({ collection: 'users', where: { email: { equals: READER_EMAIL } }, overrideAccess: true });
+  const { READER_USERNAME, READER_EMAIL, READER_PASSWORD, SEED_SHELF_DEMO } = process.env;
+  if ((READER_USERNAME || READER_EMAIL) && READER_PASSWORD) {
+    const where: Where = READER_USERNAME
+      ? { username: { equals: READER_USERNAME.trim().toLowerCase() } }
+      : { email: { equals: READER_EMAIL } };
+    const has = await payload.count({ collection: 'users', where, overrideAccess: true });
     if (has.totalDocs === 0) {
       await payload.create({
         collection: 'users',
-        data: { email: READER_EMAIL, password: READER_PASSWORD, name: 'Família', role: 'reader' },
+        data: {
+          ...(READER_USERNAME ? { username: READER_USERNAME } : {}),
+          ...(READER_EMAIL ? { email: READER_EMAIL } : {}),
+          password: READER_PASSWORD,
+          name: 'Família',
+          role: 'reader',
+        },
         overrideAccess: true,
       });
-      console.log(`✓ leitor (estante): ${READER_EMAIL}`);
+      console.log(`✓ leitor (estante): ${READER_USERNAME || READER_EMAIL}`);
     }
   }
   if (SEED_SHELF_DEMO !== '1') return;

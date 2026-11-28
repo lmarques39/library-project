@@ -24,7 +24,7 @@ export default async function EntrarPage({ searchParams }: { searchParams: Promi
       {user ? (
         <>
           <p className="page-intro">
-            Já tem uma sessão iniciada com a conta <strong>{user.email}</strong>, mas essa conta não tem acesso à estante da família.
+            Já tem uma sessão iniciada com a conta <strong>{user.username || user.email}</strong>, mas essa conta não tem acesso à estante da família.
           </p>
           <p className="page-intro">Termine a sessão para entrar com outra conta.</p>
           <LogoutButton label="Terminar sessão" />
@@ -32,7 +32,7 @@ export default async function EntrarPage({ searchParams }: { searchParams: Promi
       ) : (
         <>
           <p className="page-intro-spaced">
-            A estante da família é privada. Entre com o email e a palavra-passe que lhe foram dados.
+            A estante da família é privada. Entre com o nome de utilizador (ou o email) e a palavra-passe que lhe foram dados.
           </p>
           <LoginForm next={next} />
         </>

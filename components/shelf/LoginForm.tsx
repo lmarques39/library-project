@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import styles from './Shelf.module.css';
 
 const MESSAGES = {
-  invalid: 'Email ou palavra-passe incorretos. Verifique os dados e tente de novo.',
+  invalid: 'Nome de utilizador, email ou palavra-passe incorretos. Verifique os dados e tente de novo.',
   locked: 'Conta bloqueada temporariamente por demasiadas tentativas falhadas. Tente dentro de 15 minutos.',
   tooMany: 'Demasiados pedidos. Aguarde um momento e tente de novo.',
   network: 'Não foi possível ligar ao servidor. Verifique a ligação à internet e tente de novo.',
@@ -36,7 +36,8 @@ export function LoginForm({ next }: { next: string }) {
         method: 'POST',
         credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: String(form.get('email') ?? '').trim(), password: String(form.get('password') ?? '') }),
+        // Payload matches `username` against both the username and the email (allowEmailLogin).
+        body: JSON.stringify({ username: String(form.get('username') ?? '').trim(), password: String(form.get('password') ?? '') }),
       });
       if (res.ok) {
         window.location.assign(next);
@@ -62,15 +63,18 @@ export function LoginForm({ next }: { next: string }) {
         </div>
       )}
       <div>
-        <label htmlFor="entrar-email" className="field-label">
-          Email
+        <label htmlFor="entrar-utilizador" className="field-label">
+          Nome de utilizador ou email
         </label>
         <input
-          id="entrar-email"
-          name="email"
-          type="email"
+          id="entrar-utilizador"
+          name="username"
+          type="text"
           className="input"
           autoComplete="username"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
           required
           aria-describedby={error ? 'entrar-erro' : undefined}
         />

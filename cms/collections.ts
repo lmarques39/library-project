@@ -142,8 +142,11 @@ export const Users: CollectionConfig = {
     // HttpOnly is always on in Payload. Secure needs https (production); Strict:
     // the staff cookie is never sent on requests started by other sites.
     cookies: { secure: isHttpsProduction(), sameSite: 'Strict' },
+    // Log in with a username or the email. Either one is enough (Payload requires at least one),
+    // so a family reader can have a username only. The username rules are in cms/password-policy.ts.
+    loginWithUsername: { allowEmailLogin: true, requireEmail: false, requireUsername: false },
   },
-  admin: { useAsTitle: 'email', group: 'Administration', defaultColumns: ['email', 'name', 'role', 'library'] },
+  admin: { useAsTitle: 'name', group: 'Administration', defaultColumns: ['name', 'username', 'email', 'role', 'library'] },
   // Only admins create accounts. Payload's /api/users/first-register only works
   // while the collection is empty (the seed creates the staff accounts).
   access: {

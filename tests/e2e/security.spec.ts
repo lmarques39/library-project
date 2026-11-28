@@ -175,7 +175,7 @@ test.describe('Content-Security-Policy: no violations', () => {
   test('/admin login page', async ({ page }) => {
     const report = await trackCsp(page);
     await page.goto('/admin/login');
-    await expect(page.locator('#field-email')).toBeVisible();
+    await expect(page.locator('#field-username')).toBeVisible();
     await page.waitForLoadState('networkidle');
     const { csp, errors } = await report();
     expect(csp).toEqual([]);
@@ -247,7 +247,7 @@ test.describe('staff accounts and uploads', () => {
   test('/admin signed in: dashboard, lists and edit views have no CSP violations', async ({ page }) => {
     const report = await trackCsp(page);
     await page.goto('/admin');
-    await page.locator('#field-email').fill(process.env.ADMIN_EMAIL!);
+    await page.locator('#field-username').fill(process.env.ADMIN_EMAIL!);
     await page.locator('#field-password').fill(process.env.ADMIN_PASSWORD!);
     await page.locator('button[type="submit"]').click();
     await expect(page.getByRole('link', { name: 'Holdings' }).first()).toBeVisible({ timeout: 15_000 });

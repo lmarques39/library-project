@@ -64,7 +64,11 @@ desenvolvimento); nunca no *build* de produção.
 ### Contas da equipa (Payload — `cms/collections.ts`, `cms/password-policy.ts`)
 
 - Palavras-passe com **pelo menos 12 caracteres** (máx. 128, não repetitivas, sem o endereço de
-  e-mail), verificadas ao criar, alterar e repor a palavra-passe.
+  e-mail nem o nome de utilizador), verificadas ao criar, alterar e repor a palavra-passe.
+- Entrada com **nome de utilizador ou e-mail**; o e-mail é opcional (uma conta da família pode ter só
+  nome de utilizador). O nome de utilizador é único, tem 3 a 32 caracteres (letras, algarismos, `.`, `-`,
+  `_`) e não aceita `@`, para nunca coincidir com o e-mail de outra conta. Sem e-mail não há recuperação
+  da palavra-passe: um administrador define uma nova em `/admin`.
 - **Bloqueio** da conta durante 15 minutos após 5 tentativas falhadas.
 - Sessão de 2 horas (renovada enquanto o painel está a ser usado).
 - *Cookie* `HttpOnly`, `SameSite=Strict` e `Secure` em produção (https).

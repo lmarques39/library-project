@@ -4,6 +4,7 @@ import * as migration_20261127_232523_covers from './20261127_232523_covers';
 import * as migration_20261128_002644_blob_prefix from './20261128_002644_blob_prefix';
 import * as migration_20261128_112708_usage_budget from './20261128_112708_usage_budget';
 import * as migration_20261128_113501_shelf from './20261128_113501_shelf';
+import * as migration_20261128_122430_username_login from './20261128_122430_username_login';
 
 export const migrations = [
   {
@@ -34,6 +35,11 @@ export const migrations = [
   {
     up: migration_20261128_113501_shelf.up,
     down: migration_20261128_113501_shelf.down,
-    name: '20261128_113501_shelf'
+    name: '20261128_113501_shelf',
+  },
+  {
+    up: migration_20261128_122430_username_login.up,
+    down: migration_20261128_122430_username_login.down,
+    name: '20261128_122430_username_login'
   },
 ];

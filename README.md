@@ -101,7 +101,7 @@ npm run dev                      # http://localhost:3000  ·  CMS: http://localh
 
 Uma estante só para a família, separada do catálogo público. Em `/estante` (ligação «Área da família» no rodapé) há pesquisa por título, autor ou assunto e filtros por autor, língua, assunto e década; cada livro tem página própria e PDF para descarregar, tudo só com sessão iniciada em `/entrar`.
 
-- **Criar a conta da família:** em `/admin`, Users, Create New: email, palavra-passe (12 ou mais caracteres) e o papel **Reader (family shelf only)**. O leitor entra em `/entrar` e **não** consegue abrir o `/admin`. Em alternativa, defina `READER_EMAIL` e `READER_PASSWORD` no `.env` e corra `npm run seed`.
+- **Criar a conta da família:** em `/admin`, Users, Create New: um **nome de utilizador** (3 a 32 caracteres: letras, algarismos, `.`, `-` ou `_`; o email é opcional), palavra-passe (12 ou mais caracteres, sem conter o nome de utilizador) e o papel **Reader (family shelf only)**. O leitor entra em `/entrar` e **não** consegue abrir o `/admin`. Em alternativa, defina `READER_USERNAME` (ou `READER_EMAIL`) e `READER_PASSWORD` no `.env` e corra `npm run seed`.
 - **Acrescentar livros:** em `/admin`, grupo **Shelf (private)**: Shelf PDFs e Shelf covers (carregar os ficheiros), depois Shelf books (título, autores, língua, assuntos…, ligando a capa e o PDF). Só o administrador escreve.
 - **Em produção** os PDF vão do browser diretamente para o Vercel Blob (podem passar dos 4,5 MB). O limite total é `SHELF_STORAGE_LIMIT_MB` (850).
 - **Localmente**, `npm run setup` (ou `node scripts/setup-env.mjs` num `.env` existente) acrescenta `READER_*` e `SEED_SHELF_DEMO=1`, e o seed cria dois livros de demonstração. Nunca defina `SEED_SHELF_DEMO` na produção.
