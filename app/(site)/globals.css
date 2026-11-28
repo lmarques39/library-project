@@ -84,9 +84,9 @@
     --step-0: 1rem;
     --step-1: 1.125rem;
     --step-2: 1.25rem;
-    --step-3: 1.5rem;
-    --step-4: 1.875rem;
-    --step-5: clamp(1.875rem, 1.4rem + 1.6vw, 2.375rem);
+    --step-3: clamp(1.3125rem, 1.1rem + 0.9vw, 1.5rem);
+    --step-4: clamp(1.5rem, 1.2rem + 1.4vw, 1.875rem);
+    --step-5: clamp(1.75rem, 1.35rem + 1.7vw, 2.375rem);
     --leading: 1.6;
     --leading-tight: 1.25;
     --measure: 70ch;
@@ -199,6 +199,8 @@
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
+    /* Inline links: a taller hit area (>= 24px, WCAG 2.5.8) without changing line height. */
+    padding-block: 0.25rem;
   }
   a:hover {
     text-decoration-thickness: 2px;
@@ -258,11 +260,17 @@
     inline-size: 100%;
     max-inline-size: calc(var(--container) + 2 * var(--gutter));
     margin-inline: auto;
-    padding-inline: var(--gutter);
+    /* viewport-fit=cover: keep content out of notches and rounded corners in landscape. */
+    padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
   }
   main {
     flex: 1;
-    padding-block: var(--space-6) var(--space-8);
+    padding-block: var(--space-4) var(--space-7);
+  }
+  @media (min-width: 40em) {
+    main {
+      padding-block: var(--space-6) var(--space-8);
+    }
   }
   main:focus {
     outline: none;

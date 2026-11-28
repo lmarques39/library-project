@@ -1,6 +1,6 @@
 @layer components {
   .toggle {
-    order: 2; /* before the nav (order 3) on small screens, after it on wide ones */
+    order: 2; /* after the nav in the DOM, but before it visually on small screens */
     font-weight: 400;
   }
   .toggle[aria-pressed='true'] {
@@ -10,7 +10,7 @@
   .icon {
     flex: none;
   }
-  /* At 320 px the label would push the button to its own row: icon only, the name stays for assistive technology. */
+  /* Narrow screens: icon only (44x44); the name stays for assistive technology. */
   @media (max-width: 29.99em) {
     .toggle {
       padding-inline: var(--space-2);
@@ -22,6 +22,11 @@
       overflow: hidden;
       clip-path: inset(50%);
       white-space: nowrap;
+    }
+  }
+  @media (min-width: 64em) {
+    .toggle {
+      order: 0;
     }
   }
   /* No JS: the toggle cannot work, so hide it (theme follows the system). */

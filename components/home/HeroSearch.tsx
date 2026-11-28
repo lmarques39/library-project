@@ -45,7 +45,7 @@ export function HeroSearch() {
             suggestions={scope === 'livros'}
             onChoose={() => formRef.current?.requestSubmit()}
           />
-          <button type="submit" className="btn btn-primary">
+          <button type="submit" className={`btn btn-primary ${styles.heroSubmit}`}>
             Pesquisar
           </button>
         </div>

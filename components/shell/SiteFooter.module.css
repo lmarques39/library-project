@@ -13,7 +13,7 @@
     --focus-ring: 3px solid var(--focus); /* re-resolve here: the :root value is already computed */
     background: var(--f-bg);
     color: var(--f-ink);
-    padding-block: var(--space-8) var(--space-4);
+    padding-block: var(--space-7) max(var(--space-4), env(safe-area-inset-bottom));
     margin-block-start: var(--space-6);
   }
   :root[data-theme='dark'] .footer {

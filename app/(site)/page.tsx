@@ -36,6 +36,7 @@ export default async function HomePage() {
     <div className="container">
       <section className={styles.intro} aria-labelledby="inicio-titulo">
         <h1 id="inicio-titulo">Os livros das bibliotecas municipais, num só catálogo</h1>
+        <HeroSearch />
         <p className={styles.lead}>
           Pesquise obras de autores portugueses, descubra em que biblioteca existem e descarregue as que estão em domínio
           público.
@@ -57,7 +58,6 @@ export default async function HomePage() {
             <strong>{fmt.format(stats.authors)}</strong> autores
           </li>
         </ul>
-        <HeroSearch />
       </section>
 
       <MostViewed lists={{ semana, mes }} />

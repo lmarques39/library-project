@@ -1,6 +1,11 @@
 @layer components {
   .record > * + * {
-    margin-block-start: var(--space-6);
+    margin-block-start: var(--space-5);
+  }
+  @media (min-width: 40em) {
+    .record > * + * {
+      margin-block-start: var(--space-6);
+    }
   }
   .back {
     font-size: var(--step--1);
@@ -10,18 +15,41 @@
     align-items: center;
     min-block-size: var(--target);
   }
+  /* Mobile: title block first, cover below it. Wide: cover on the left, title beside it. */
   .top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: var(--space-5);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'head' 'cover';
+    gap: var(--space-4);
+    align-items: start;
+  }
+  .head {
+    grid-area: head;
+    min-inline-size: 0;
+  }
+  .coverArea {
+    grid-area: cover;
+    min-inline-size: 0;
+  }
+  .coverArea > figure,
+  .coverArea > div {
+    inline-size: min(100%, 10rem);
   }
   .fallbackCover {
     inline-size: min(100%, 9rem);
   }
-  .top .head {
-    flex: 1 1 18rem;
-    min-inline-size: 0;
+  @media (min-width: 40em) {
+    .top {
+      grid-template-columns: max-content minmax(0, 1fr);
+      grid-template-areas: 'cover head';
+      gap: var(--space-5);
+    }
+    .coverArea > figure {
+      inline-size: 15rem;
+    }
+    .coverArea > div {
+      inline-size: 9rem;
+    }
   }
   .head > * + * {
     margin-block-start: var(--space-2);
@@ -59,9 +87,6 @@
     }
     .meta dd {
       overflow-wrap: anywhere;
-    }
-    .top > :first-child {
-      inline-size: min(100%, 9rem);
     }
   }
   .subjects {

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 // No maximum-scale / user-scalable: zoom must never be blocked (PLAN.md §3).
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, colorScheme: 'light dark' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', colorScheme: 'light dark' };
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return <SiteDocument>{children}</SiteDocument>;

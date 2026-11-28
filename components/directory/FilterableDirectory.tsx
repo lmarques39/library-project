@@ -69,6 +69,9 @@ export function FilterableDirectory<T extends DirectoryEntry>({ label, hint, nou
           value={q}
           aria-describedby={hintId}
           autoComplete="off"
+          autoCapitalize="none"
+          spellCheck={false}
+          enterKeyHint="search"
           onChange={(e) => {
             setQ(e.currentTarget.value);
             const url = new URL(window.location.href);

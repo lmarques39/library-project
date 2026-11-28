@@ -4,8 +4,10 @@
     margin-block-end: var(--space-2);
   }
   .options {
-    display: inline-flex;
+    display: flex;
     flex-wrap: wrap;
+    inline-size: fit-content;
+    max-inline-size: 100%;
     border: 1px solid var(--rule);
     border-radius: var(--radius);
     overflow: hidden;
@@ -15,9 +17,22 @@
     display: inline-flex;
     align-items: center;
     min-block-size: var(--target);
+    justify-content: center;
     padding-inline: var(--space-4);
     cursor: pointer;
     background: var(--card);
+  }
+  /* Phones: the options share the full width in one row (three short labels, 44px targets). */
+  @media (max-width: 39.99em) {
+    .options {
+      inline-size: 100%;
+      flex-wrap: nowrap;
+    }
+    .option {
+      flex: 1 1 auto;
+      padding-inline: var(--space-2);
+      text-align: center;
+    }
   }
   .option + .option {
     border-inline-start: 1px solid var(--rule);

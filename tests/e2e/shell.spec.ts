@@ -11,7 +11,7 @@ test.describe('page shell', () => {
     await expect(page.locator('main#main')).toBeFocused();
   });
 
-  test('landmarks, language, single h1 and demo banner', async ({ page }) => {
+  test('landmarks, language, single h1 and fictitious-data notice in the footer', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'pt-PT');
     await expect(page.getByRole('banner')).toHaveCount(1);
@@ -19,7 +19,9 @@ test.describe('page shell', () => {
     await expect(page.getByRole('main')).toHaveCount(1);
     await expect(page.getByRole('contentinfo')).toHaveCount(1);
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.getByText('Demonstração – dados fictícios.')).toBeVisible();
+    // No banner: the notice lives in the footer (and on /sobre).
+    await expect(page.getByRole('contentinfo').getByText(/Demonstração com dados fictícios/)).toBeVisible();
+    await expect(page.getByText('Demonstração – dados fictícios.')).toHaveCount(0);
     await expect(page.getByRole('search', { name: 'Pesquisa principal' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Declaração de Acessibilidade' })).toBeVisible();
   });
@@ -100,5 +102,84 @@ test.describe('page shell', () => {
     });
     expect(loaded.join()).toContain('Atkinson Hyperlegible Next');
     expect(loaded.join()).toContain('Source Serif 4');
+  });
+});
+
+test.describe('mobile menu (disclosure below 64em)', () => {
+  test.use({ viewport: { width: 375, height: 667 } });
+
+  test('Menu button toggles aria-expanded and shows the links right after it', async ({ page }) => {
+    await page.goto('/pesquisa');
+    const menu = page.getByRole('button', { name: 'Menu' });
+    const nav = page.getByRole('navigation', { name: 'Principal' });
+    await expect(menu).toBeVisible(); // visible text label, not icon-only
+    await expect(menu).toHaveAttribute('aria-expanded', 'false');
+    await expect(menu).toHaveAttribute('aria-controls', 'menu-principal');
+    await expect(nav).toBeHidden();
+    await menu.click();
+    await expect(menu).toHaveAttribute('aria-expanded', 'true');
+    await expect(nav).toBeVisible();
+    await expect(nav.getByRole('link', { name: 'Catálogo' })).toHaveAttribute('aria-current', 'page');
+    // Keyboard order: Menu, then the first link.
+    await menu.focus();
+    await page.keyboard.press('Tab');
+    await expect(nav.getByRole('link', { name: 'Catálogo' })).toBeFocused();
+    const box = await menu.boundingBox();
+    expect(box!.height).toBeGreaterThanOrEqual(44);
+  });
+
+  test('Escape closes the menu and returns focus to the button', async ({ page }) => {
+    await page.goto('/');
+    const menu = page.getByRole('button', { name: 'Menu' });
+    await menu.focus();
+    await page.keyboard.press('Enter');
+    await expect(menu).toHaveAttribute('aria-expanded', 'true');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Escape');
+    await expect(menu).toHaveAttribute('aria-expanded', 'false');
+    await expect(menu).toBeFocused();
+    await expect(page.getByRole('navigation', { name: 'Principal' })).toBeHidden();
+  });
+
+  test('choosing a link navigates and collapses the menu', async ({ page }) => {
+    await page.goto('/');
+    const menu = page.getByRole('button', { name: 'Menu' });
+    await menu.click();
+    await page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: 'Temas' }).click();
+    await expect(page).toHaveURL(/\/temas$/);
+    await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  test('no horizontal overflow and the book title comes before the cover', async ({ page }) => {
+    await page.goto('/');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+    await page.goto('/pesquisa?q=lus%C3%ADadas');
+    await page.locator('ol li h3 a').first().click();
+    const h1 = page.locator('main h1, article h1').first();
+    await expect(h1).toBeVisible();
+    const order = await page.evaluate(() => {
+      const heading = document.querySelector('article h1')!;
+      const fig = document.querySelector('article figure, article [class*="fallbackCover"]');
+      return fig ? Boolean(heading.compareDocumentPosition(fig) & Node.DOCUMENT_POSITION_FOLLOWING) : true;
+    });
+    expect(order).toBe(true);
+  });
+});
+
+test.describe('mobile menu without JavaScript', () => {
+  test.use({ viewport: { width: 375, height: 667 }, javaScriptEnabled: false });
+  test('the links are visible and there is no dead Menu button', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: 'Catálogo' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Menu' })).toBeHidden();
+  });
+});
+
+test.describe('desktop navigation', () => {
+  test('links are visible and there is no Menu button at 1280px', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: 'Bibliotecas' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Menu' })).toBeHidden();
   });
 });

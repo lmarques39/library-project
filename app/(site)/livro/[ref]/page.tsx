@@ -100,34 +100,39 @@ export default async function RecordPage({ params }: Props) {
         <Link href="/pesquisa">Voltar à pesquisa</Link>
       </p>
 
+      {/* DOM order = reading order: title and author first, then the cover (grid areas place it beside the title on wide screens). */}
       <div className={styles.top}>
-      {cover ? (
-        <CoverFigure cover={cover} note={coverCaveat} priority />
-      ) : (
-        <div className={styles.fallbackCover}>
-          <Cover title={edition.title} author={authorNames.join('; ')} seed={String(edition.id)} />
-        </div>
-      )}
-      <header className={styles.head}>
-        <h1 lang={lang}>{edition.title}</h1>
-        {edition.subtitle && <p className={styles.subtitle}>{edition.subtitle}</p>}
-        <p className={styles.authors}>
-          {authors.map((a, i) => (
-            <span key={a.id}>
-              {i > 0 && ', '}
-              <Link href={personHref(a)}>{a.name}</Link>
-            </span>
-          ))}
-        </p>
-        <p className={styles.summary}>
-          {edition.publisher}, {edition.place}, {edition.year} ·{' '}
-          {downloadable.length > 0 ? (
-            <a href="#existencias">PDF disponível em {downloadable.length === 1 ? '1 biblioteca' : `${downloadable.length} bibliotecas`}</a>
+        <header className={styles.head}>
+          <h1 lang={lang}>{edition.title}</h1>
+          {edition.subtitle && <p className={styles.subtitle}>{edition.subtitle}</p>}
+          <p className={styles.authors}>
+            {authors.map((a, i) => (
+              <span key={a.id}>
+                {i > 0 && ', '}
+                <Link href={personHref(a)}>{a.name}</Link>
+              </span>
+            ))}
+          </p>
+          <p className={styles.summary}>
+            {edition.publisher}, {edition.place}, {edition.year} ·{' '}
+            {downloadable.length > 0 ? (
+              <a href="#existencias">
+                PDF disponível em {downloadable.length === 1 ? '1 biblioteca' : `${downloadable.length} bibliotecas`}
+              </a>
+            ) : (
+              <a href="#existencias">Ver onde existe</a>
+            )}
+          </p>
+        </header>
+        <div className={styles.coverArea}>
+          {cover ? (
+            <CoverFigure cover={cover} note={coverCaveat} priority />
           ) : (
-            <a href="#existencias">Ver onde existe</a>
+            <div className={styles.fallbackCover}>
+              <Cover title={edition.title} author={authorNames.join('; ')} seed={String(edition.id)} />
+            </div>
           )}
-        </p>
-      </header>
+        </div>
       </div>
 
       <section aria-labelledby="dados-titulo">

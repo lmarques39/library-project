@@ -342,6 +342,8 @@
     border-inline-start: 1px solid var(--rule);
     background: var(--paper);
     color: var(--ink);
+    padding-inline-end: env(safe-area-inset-right);
+    padding-block-end: env(safe-area-inset-bottom);
   }
   .drawer::backdrop {
     background: rgb(20 24 26 / 0.55);

@@ -125,6 +125,9 @@ function Field({ field, error }: { field: (typeof FIELDS)[number]; error?: strin
         inputMode={field.inputMode}
         maxLength={field.inputMode ? 4 : 200}
         autoComplete="off"
+        autoCapitalize="none"
+        spellCheck={false}
+        enterKeyHint="search"
         aria-invalid={error ? true : undefined}
         aria-describedby={`${id}-dica${error ? ` ${id}-erro` : ''}`}
       />
