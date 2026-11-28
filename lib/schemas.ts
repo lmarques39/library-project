@@ -1,7 +1,9 @@
-// Zod schemas for the catalogue (PLAN.md §8). The mock JSON in /data is
-// validated against these at build time, and Phase 2 sources must satisfy the
-// same contracts.
+// Zod schemas for the catalogue (PLAN.md §8). They validate the mock JSON in
+// /data when the seed loads it (scripts/seed.ts) and define the domain types.
+// At runtime the CMS fields (cms/collections.ts) enforce the same rules; the
+// public site does not parse the data again.
 import { z } from 'zod';
+import { isValidIsbn } from './isbn';
 
 export const LanguageCode = z.enum(['pt', 'en', 'es', 'fr', 'it', 'la']);
 export type LanguageCode = z.infer<typeof LanguageCode>;
@@ -11,6 +13,9 @@ export type Access = z.infer<typeof Access>;
 
 export const Rights = z.enum(['public_domain', 'in_copyright', 'orphan', 'unknown']);
 export type Rights = z.infer<typeof Rights>;
+
+/** https only: these URLs end up in href attributes (see lib/safe-url.ts). */
+export const HttpsUrl = z.url().startsWith('https://');
 
 const Slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const Year = z.number().int().min(1000).max(2100);
@@ -39,7 +44,7 @@ export const Library = z.object({
   hours: z.string(),
   phone: z.string().nullable(),
   email: z.email().nullable(),
-  website: z.url().nullable(),
+  website: HttpsUrl.nullable(),
 });
 export type Library = z.infer<typeof Library>;
 
@@ -83,7 +88,7 @@ export const Edition = z.object({
   year: Year,
   isbn: z
     .string()
-    .regex(/^97[89]-\d{3}-\d{5}-\d-\d$/)
+    .refine(isValidIsbn, 'ISBN-10 or ISBN-13 with a valid check digit')
     .nullable(),
   language: LanguageCode,
   pages: z.number().int().positive(),
@@ -95,7 +100,7 @@ export const SeedItem = z.object({
   id: z.string().regex(/^i\d+$/),
   editionId: z.number().int().positive(),
   libraryId: z.string(),
-  accessUrl: z.url().nullable(),
+  accessUrl: HttpsUrl.nullable(),
   format: z.literal('PDF'),
   sizeBytes: z.number().int().positive().nullable(),
   access: Access,

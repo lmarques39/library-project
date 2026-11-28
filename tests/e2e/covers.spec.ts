@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { coverIsOfEdition } from '../../lib/cover-edition';
 import { expectNoAxeViolations, trackErrors, waitForResults } from './helpers';
 
 interface CoverEntry {
@@ -15,6 +16,12 @@ interface Edition {
   workId: string;
   slug: string;
   title: string;
+  year: number;
+  language: string;
+}
+interface Work {
+  id: string;
+  originalLanguage: string;
 }
 
 // Works whose cover image was downloaded (the seed attaches it); the rest keep the typographic cover.
@@ -22,6 +29,7 @@ const covers: CoverEntry[] = (JSON.parse(readFileSync('data/covers.json', 'utf8'
   existsSync(`media/covers/${c.file}`),
 );
 const editions: Edition[] = JSON.parse(readFileSync('data/editions.json', 'utf8'));
+const works: Work[] = JSON.parse(readFileSync('data/works.json', 'utf8'));
 const firstEdition = (workId: string) => editions.find((e) => e.workId === workId)!;
 const withCover = new Set(covers.map((c) => c.workId));
 const sample = covers[0]!;
@@ -63,9 +71,19 @@ test.describe('cover images', () => {
   });
 
   test('search results: the cover is decorative (alt="") next to the title text', async ({ page }, testInfo) => {
-    await page.goto(`/pesquisa?q=${encodeURIComponent(sampleEdition.title)}`);
+    // Cards only show the image for the edition it depicts (lib/cover-edition.ts); other editions get the typographic cover.
+    const match = covers
+      .map((c) => {
+        const work = works.find((w) => w.id === c.workId)!;
+        const edition = editions.find((e) => e.workId === c.workId && coverIsOfEdition(c, e, work.originalLanguage));
+        return edition ? { cover: c, edition } : null;
+      })
+      .find(Boolean);
+    test.skip(!match, 'No edition matches the edition its cover depicts');
+    const { edition } = match!;
+    await page.goto(`/pesquisa?q=${encodeURIComponent(edition.title)}`);
     await waitForResults(page);
-    const card = page.locator('li', { has: page.getByRole('link', { name: sampleEdition.title, exact: true }) }).first();
+    const card = page.locator('li', { has: page.locator(`a[href="${href(edition)}"]`) }).first();
     const img = card.locator('img');
     await expect(img).toHaveAttribute('alt', '');
     await expect(img).toHaveAttribute('src', /^\/api\/covers\/file\//);
@@ -73,6 +91,17 @@ test.describe('cover images', () => {
     await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
     expect(await img.getAttribute('loading')).toBe('lazy');
     await expectNoAxeViolations(page, testInfo, `pesquisa-capa-${testInfo.project.name}`);
+  });
+
+  test('search results: other editions of a work with a cover show the typographic cover', async ({ page }) => {
+    const work = works.find((w) => w.id === sample.workId)!;
+    const other = editions.find((e) => e.workId === sample.workId && !coverIsOfEdition(sample, e, work.originalLanguage));
+    test.skip(!other, 'Every edition matches the cover');
+    await page.goto(`/pesquisa?q=${encodeURIComponent(other!.title)}`);
+    await waitForResults(page);
+    const card = page.locator('li', { has: page.locator(`a[href="${href(other!)}"]`) }).first();
+    await expect(card).toBeVisible();
+    await expect(card.locator('img[src*="/api/covers/file/"]')).toHaveCount(0);
   });
 
   test('home and author pages show covers without hotlinking or inline styles', async ({ page }) => {

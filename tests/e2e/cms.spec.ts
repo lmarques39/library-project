@@ -43,6 +43,53 @@ test('an edit in the CMS reaches the public page and the search index', async ({
   }
 });
 
+test('an edition edit also reaches the open-data exports (JSON and CSV)', async ({ request }) => {
+  const auth = await login(request, process.env.ADMIN_EMAIL!, process.env.ADMIN_PASSWORD!);
+  const { id } = seed.firstEdition();
+  const marker = `exportação de teste ${Date.now()}`;
+  try {
+    expect((await request.patch(`/api/editions/${id}`, { headers: auth, data: { subtitle: marker } })).ok()).toBe(true);
+    await expect.poll(async () => (await request.get('/dados/catalogo.json')).text(), { timeout: 15_000 }).toContain(marker);
+    await expect.poll(async () => (await request.get('/dados/catalogo.csv')).text(), { timeout: 15_000 }).toContain(marker);
+  } finally {
+    await request.patch(`/api/editions/${id}`, { headers: auth, data: { subtitle: null } });
+  }
+  await expect.poll(async () => (await request.get('/dados/catalogo.json')).text(), { timeout: 15_000 }).not.toContain(marker);
+});
+
+// Catalogue metadata is admin-only (SECURITY.md): librarians manage holdings and PDFs of their own library.
+test('librarians cannot change works, authors, editions, themes or libraries; admins can', async ({ request }) => {
+  const librarian = await login(request, process.env.LIBRARIAN_EMAIL!, process.env.LIBRARIAN_PASSWORD!);
+  const admin = await login(request, process.env.ADMIN_EMAIL!, process.env.ADMIN_PASSWORD!);
+  const { workId } = seed.pdfRecordWork();
+  const personId = seed.firstAuthorId();
+  const marker = `teste ${Date.now()}`;
+
+  // Read the current values so every change can be undone.
+  const work = await (await request.get(`/api/works/${workId}`)).json();
+  const person = await (await request.get(`/api/persons/${personId}`)).json();
+
+  for (const [url, data] of [
+    [`/api/works/${workId}`, { title: marker }],
+    [`/api/persons/${personId}`, { bio: marker }],
+    [`/api/editions/${seed.firstEdition().id}`, { subtitle: marker }],
+    ['/api/libraries/bm-lisboa', { hours: marker }],
+  ] as const) {
+    expect((await request.patch(url, { headers: librarian, data })).status(), `librarian PATCH ${url}`).toBe(403);
+  }
+  expect((await request.post('/api/works', { headers: librarian, data: { id: 'w999999', title: marker } })).status()).toBe(403);
+  expect((await request.delete(`/api/persons/${personId}`, { headers: librarian })).status()).toBe(403);
+
+  try {
+    expect((await request.patch(`/api/works/${workId}`, { headers: admin, data: { title: marker } })).ok()).toBe(true);
+    expect((await request.patch(`/api/persons/${personId}`, { headers: admin, data: { bio: marker } })).ok()).toBe(true);
+  } finally {
+    await request.patch(`/api/works/${workId}`, { headers: admin, data: { title: work.title } });
+    await request.patch(`/api/persons/${personId}`, { headers: admin, data: { bio: person.bio } });
+  }
+  expect((await (await request.get(`/api/works/${workId}`)).json()).title).toBe(work.title);
+});
+
 test('librarians only manage their own library, and rights are enforced', async ({ request }) => {
   const auth = await login(request, process.env.LIBRARIAN_EMAIL!, process.env.LIBRARIAN_PASSWORD!);
   const other = seed.itemNotOf('bm-lisboa');
@@ -53,7 +100,7 @@ test('librarians only manage their own library, and rights are enforced', async 
   expect(res.status()).toBe(400);
   expect(JSON.stringify(await res.json())).toContain('Access');
 
-  expect((await request.delete('/api/editions/3', { headers: auth })).status()).toBe(403);
+  expect((await request.delete(`/api/editions/${seed.firstEdition().id}`, { headers: auth })).status()).toBe(403);
   expect((await request.get('/api/users', { headers: auth })).ok()).toBe(true); // only sees self
   const users = await (await request.get('/api/users', { headers: auth })).json();
   expect(users.docs).toHaveLength(1);
@@ -77,6 +124,16 @@ test('a librarian uploads a PDF and it becomes downloadable; removing it withdra
   const fileId = (await upload.json()).doc.id;
 
   try {
+    // `uploadedBy` is set once on upload and cannot be reassigned through the API.
+    const me = (await (await request.get('/api/users/me', { headers: auth })).json()).user;
+    const admin = await login(request, process.env.ADMIN_EMAIL!, process.env.ADMIN_PASSWORD!);
+    const adminId = (await (await request.get('/api/users/me', { headers: admin })).json()).user.id;
+    expect(adminId).not.toBe(me.id);
+    await request.patch(`/api/files/${fileId}`, { headers: auth, data: { uploadedBy: adminId } });
+    await request.patch(`/api/files/${fileId}`, { headers: admin, data: { uploadedBy: adminId } });
+    const stored = (await (await request.get(`/api/files/${fileId}`, { headers: admin })).json()).uploadedBy;
+    expect(typeof stored === 'object' ? stored.id : stored).toBe(me.id);
+
     const patch = await request.patch(`/api/items/${item.id}`, { headers: auth, data: { file: fileId, access: 'pdf' } });
     expect(patch.ok(), await patch.text()).toBe(true);
     const dl = await request.get(`/descarregar/${item.id}`);

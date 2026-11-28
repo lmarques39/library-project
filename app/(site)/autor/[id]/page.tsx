@@ -5,6 +5,7 @@ import { getAuthor, listAuthorIds, personHref } from '@/lib/data';
 import { LANGUAGE_LABELS } from '@/lib/labels';
 import { searchHref, emptyQuery } from '@/lib/search';
 import { AccessBadge } from '@/components/catalogue/AccessBadge';
+import { pageMeta } from '@/lib/seo';
 import styles from './page.module.css';
 
 export async function generateStaticParams() {
@@ -21,8 +22,15 @@ async function load(params: Props['params']) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { person } = await load(params);
-  return { title: person.name };
+  const { person, works } = await load(params);
+  const life = person.birthYear && person.deathYear ? ` (${person.birthYear}–${person.deathYear})` : '';
+  const editions = works.reduce((n, w) => n + w.editions.length, 0);
+  return pageMeta({
+    title: person.name,
+    description: `${person.name}${life}, ${person.role.toLowerCase()}. ${person.bio} ${works.length} obras e ${editions} edições no catálogo.`,
+    path: personHref(person),
+    type: 'profile',
+  });
 }
 
 const SHOWN = 4;
@@ -61,7 +69,7 @@ export default async function AuthorPage({ params }: Props) {
             <li key={work.id} className={styles.work}>
               <h3 lang={work.originalLanguage === 'pt' ? undefined : work.originalLanguage}>{work.title}</h3>
               <p className="muted">
-                {work.firstPublished} · {subjects.join(', ')}
+                Obra de {work.firstPublished} · {subjects.join(', ')}
                 {coauthors.length > 0 && (
                   <>
                     {' '}

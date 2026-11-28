@@ -3,6 +3,8 @@ import { notAvailable, pdfResponse } from '@/lib/pdf-response';
 
 // Always evaluated per request: rights and files can change in /admin.
 export const dynamic = 'force-dynamic';
+// A lookup plus a redirect or a short stream: fail fast instead of holding a function open.
+export const maxDuration = 15;
 
 /**
  * A holding's PDF: only if it is marked "PDF download", the work is in the

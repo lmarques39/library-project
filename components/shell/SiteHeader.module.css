@@ -8,8 +8,8 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-3) var(--space-5);
-    padding-block: var(--space-3);
+    gap: var(--space-1) var(--space-3);
+    padding-block: var(--space-2);
   }
   .brand {
     display: inline-flex;
@@ -18,7 +18,7 @@
     min-block-size: var(--target);
     font-family: var(--font-serif);
     font-weight: 600;
-    font-size: var(--step-2);
+    font-size: var(--step-1);
     line-height: var(--leading-tight);
     color: var(--ink);
     text-decoration: none;
@@ -30,14 +30,28 @@
   .brandMark {
     display: grid;
     place-items: center;
-    inline-size: 2.25rem;
-    block-size: 2.25rem;
+    inline-size: 2rem;
+    block-size: 2rem;
     border: 1px solid var(--ink);
     border-radius: 50%;
-    font-size: var(--step-2);
+    font-size: var(--step-1);
   }
   .brandTail {
     color: var(--oxblood);
+  }
+  @media (min-width: 30em) {
+    .bar {
+      gap: var(--space-3) var(--space-5);
+      padding-block: var(--space-3);
+    }
+    .brand {
+      font-size: var(--step-2);
+    }
+    .brandMark {
+      inline-size: 2.25rem;
+      block-size: 2.25rem;
+      font-size: var(--step-2);
+    }
   }
   @media (min-width: 64em) {
     .bar {

@@ -71,6 +71,13 @@ desenvolvimento); nunca no *build* de produção.
 - **CORS e CSRF** limitados a `SITE_URL` (e a `localhost:3000`/`4173` quando o site corre localmente):
   pedidos com o *cookie* vindos de outras origens são tratados como anónimos.
 - Só administradores criam contas, desbloqueiam contas ou mudam perfis e bibliotecas.
+- **Permissões por perfil.** O catálogo (obras, autores, edições, temas, assuntos, bibliotecas, municípios,
+  distritos e «mais vistos») só é criado, alterado e apagado por **administradores**. Um **bibliotecário**
+  gere apenas as existências (`items`) e os PDF (`files`) da **sua** biblioteca (cada um só altera o que
+  carregou); nas capas só altera as suas. O campo «carregado por» (`uploadedBy`) é definido no carregamento
+  e ninguém o consegue reatribuir pela API.
+- **Endereços (URL) escritos no CMS** (site da biblioteca, páginas de editoras, origem do texto e das capas,
+  licença) só aceitam `https://` (`lib/safe-url.ts`); o site volta a verificá-los antes de os pôr num `href`.
   O registo do "primeiro utilizador" (`/api/users/first-register`) só funciona com a base de dados vazia.
 - Sem Gravatar (não envia o *hash* dos e-mails da equipa a terceiros).
 - O `PAYLOAD_SECRET` é obrigatório; em produção o arranque falha se tiver menos de 32 caracteres.
@@ -97,7 +104,7 @@ desenvolvimento); nunca no *build* de produção.
 
 - Imagens com licença livre (domínio público, CC0, CC BY, CC BY-SA). `alt`, autor/crédito, licença e
   página de origem (só `https://`) são obrigatórios e aparecem na página do livro.
-- Leitura pública (o site mostra-as, a partir da nossa origem, sem *hotlinking*); só a equipa cria,
+- Leitura pública (o site mostra-as: em produção diretamente do Vercel Blob, cujo anfitrião entra na CSP `img-src` só quando o Blob está configurado; localmente a partir da nossa origem); só a equipa cria,
   e só o autor do carregamento ou um administrador altera/apaga. Quem carregou não é público.
 - Cópias redimensionadas com `sharp` (200 e 400 px de largura). Os ficheiros recebidos nunca são
   executados nem interpretados como HTML (`X-Content-Type-Options: nosniff`, sem SVG).

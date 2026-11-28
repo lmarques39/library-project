@@ -110,7 +110,7 @@ The seed:
 
 Then follow the `library-verify` skill. The tests use `seed.pdfRecord()`, which picks a work whose PDF exists in `media/free-texts/`.
 
-## 5. Covers on the PDF cover page
+## 7. Covers on the PDF cover page
 
 `build-pdfs.mjs` reads `data/covers.json`. When the work has an entry and `media/covers/<file>` exists, the cover page embeds the image (data: URI, `max-width: 62mm`, `max-height: 78mm`, never upscaled; `alt` from covers.json, so the tagged PDF has alt text) and adds the line "Imagem da capa: <credit> — <license> (<sourceUrl>)". Works without a cover keep the typographic page.
 - To add covers to existing PDFs, re-render only those ids from the cache (`npm run texts:build -- w001 w008 …`); never `--refetch`.

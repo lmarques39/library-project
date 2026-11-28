@@ -92,6 +92,21 @@ test.describe('PDF downloads', () => {
     expect(res.status()).toBe(404);
   });
 
+  test('an old or wrong slug redirects permanently to the current one', async ({ request }) => {
+    const { href } = seed.pdfRecord();
+    const id = href.split('/').at(-1)!.split('-')[0];
+    const res = await request.get(`/livro/${id}-slug-antigo`, { maxRedirects: 0 });
+    expect(res.status()).toBe(308);
+    // next start may repeat the Location header ("a, a"): read the first value.
+    const location = (r: typeof res) => r.headersArray().find((h) => h.name.toLowerCase() === 'location')!.value.split(',')[0]!;
+    expect(new URL(location(res), 'http://x').pathname).toBe(href);
+    // The id alone also resolves to the canonical address.
+    const bare = await request.get(`/livro/${id}`, { maxRedirects: 0 });
+    expect(bare.status()).toBe(308);
+    expect(new URL(location(bare), 'http://x').pathname).toBe(href);
+    expect((await request.get(href, { maxRedirects: 0 })).status()).toBe(200);
+  });
+
   test('path tricks are refused', async ({ request }) => {
     expect((await request.get('/descarregar/..%2F..%2F.env')).status()).toBe(404);
     expect((await request.get('/api/files')).status()).toBe(403);
@@ -168,7 +183,7 @@ test.describe('directories', () => {
     expect(tileRequests).toEqual([]);
     await page.getByRole('button', { name: 'Mostrar o mapa' }).click();
     const markers = page.locator('.maplibregl-marker[href^="/bibliotecas/"]');
-    await expect(markers).toHaveCount(101, { timeout: 10_000 });
+    await expect(markers).toHaveCount(seed.counts.libraries, { timeout: 10_000 });
     await expect(markers.first()).toHaveAccessibleName(/^Biblioteca Municipal de .+ \(\d+ PDF\)$/);
     expect(tileRequests.length).toBeGreaterThan(0);
     await page.getByRole('link', { name: 'Saltar o mapa' }).click();
@@ -186,6 +201,7 @@ test.describe('directories', () => {
     const res = await request.get('/dados/catalogo.csv');
     expect(res.headers()['content-type']).toContain('text/csv');
     const text = await res.text();
-    expect(text.split('\r\n').length).toBeGreaterThan(1300);
+    // header + one row per edition + trailing newline
+    expect(text.split('\r\n')).toHaveLength(seed.counts.editions + 2);
   });
 });

@@ -1,8 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { pageMeta } from '@/lib/seo';
 import { AdvancedSearchForm } from '@/components/search/AdvancedSearchForm';
 
-export const metadata: Metadata = { title: 'Pesquisa avançada' };
+export const metadata: Metadata = pageMeta({
+  title: 'Pesquisa avançada',
+  description: 'Pesquise o catálogo campo a campo: título, autor, editor, local e intervalo de anos.',
+  path: '/pesquisa/avancada',
+});
 
 export default function AdvancedSearchPage() {
   return (

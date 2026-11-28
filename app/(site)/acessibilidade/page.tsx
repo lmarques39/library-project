@@ -1,8 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { pageMeta } from '@/lib/seo';
 import styles from '@/components/shell/Prose.module.css';
 
-export const metadata: Metadata = { title: 'Declaração de Acessibilidade e Usabilidade' };
+export const metadata: Metadata = pageMeta({
+  title: 'Declaração de Acessibilidade e Usabilidade',
+  description:
+    'Estado de conformidade do sítio com as WCAG 2.1 nível AA, conteúdos não acessíveis, como foi avaliado e como contactar a equipa.',
+  path: '/acessibilidade',
+});
 
 // Structure follows the AMA model statement (Decreto-Lei n.º 83/2018).
 export default function AccessibilityPage() {
@@ -45,9 +51,21 @@ export default function AccessibilityPage() {
         </li>
       </ul>
 
+      <h2>Imagens e textos de fontes externas</h2>
+      <ul>
+        <li>
+          <strong>Capas:</strong> as imagens de capa têm texto alternativo que descreve o que mostram (por exemplo, «Folha
+          de rosto da primeira edição…»). Nas listas, a capa é decorativa e não é lida. Debaixo de cada imagem, na página do
+          livro, estão o crédito, a licença e a ligação para a fonte; quando a imagem é de outra edição, a legenda di-lo.
+        </li>
+        <li>
+          <strong>«Descarregar o texto integral»:</strong> o PDF gratuito vem do Project Gutenberg ou do Wikisource, com a
+          licença indicada na página do livro. A sua acessibilidade depende dessas fontes (ver «PDF», acima).
+        </li>
+      </ul>
+
       <h2>Elaboração desta declaração</h2>
       <ul>
-        <li>Data: 27 de novembro de 2026.</li>
         <li>
           Avaliação automática: axe-core (via Playwright) em todos os modelos de página, nos modos claro e escuro, com
           visualização a 320 px e com espaçamento de texto aumentado (WCAG 1.4.12).

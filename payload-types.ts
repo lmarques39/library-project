@@ -217,9 +217,6 @@ export interface Person {
    */
   id: string;
   name: string;
-  /**
-   * Lowercase letters without accents, digits and hyphens. E.g. os-lusiadas
-   */
   slug: string;
   birthYear?: number | null;
   deathYear?: number | null;
@@ -233,6 +230,9 @@ export interface Person {
  * via the `definition` "subjects".
  */
 export interface Subject {
+  /**
+   * E.g. literatura-portuguesa
+   */
   id: string;
   label: string;
   scheme: 'CDU';
@@ -347,6 +347,9 @@ export interface Library {
   hours: string;
   phone?: string | null;
   email?: string | null;
+  /**
+   * https only.
+   */
   website?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -357,7 +360,7 @@ export interface Library {
  */
 export interface Municipality {
   /**
-   * Illustrative codes in this demo (not the official INE codes).
+   * Four digits. Illustrative codes in this demo (not the official INE codes).
    */
   id: string;
   name: string;
@@ -374,6 +377,9 @@ export interface Municipality {
  * via the `definition` "districts".
  */
 export interface District {
+  /**
+   * Two digits.
+   */
   id: string;
   name: string;
   updatedAt: string;

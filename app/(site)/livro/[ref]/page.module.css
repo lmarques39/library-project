@@ -16,6 +16,9 @@
     align-items: flex-start;
     gap: var(--space-5);
   }
+  .fallbackCover {
+    inline-size: min(100%, 9rem);
+  }
   .top .head {
     flex: 1 1 18rem;
     min-inline-size: 0;

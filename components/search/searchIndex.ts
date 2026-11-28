@@ -11,7 +11,7 @@ export function loadIndex(): Promise<SearchIndex | null> {
   loading ??= fetch(INDEX_URL)
     .then((r) => {
       if (!r.ok) throw new Error(String(r.status));
-      return r.json() as Promise<SearchIndex>; // validated with Zod on the server
+      return r.json() as Promise<SearchIndex>; // typed, not parsed: the server builds it from typed data (lib/data.ts)
     })
     .catch(() => {
       loading = null; // allow a retry later

@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { getLibraryPage, listMunicipalitySlugs } from '@/lib/data';
 import { BookGrid } from '@/components/catalogue/BookGrid';
 import { LibraryMap } from '@/components/map/LibraryMap';
+import { pageMeta } from '@/lib/seo';
 import styles from './page.module.css';
 
 export async function generateStaticParams() {
@@ -20,8 +21,12 @@ async function load(params: Props['params']) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { library } = await load(params);
-  return { title: library.name };
+  const { library, municipality, district, holdings, pdfs } = await load(params);
+  return pageMeta({
+    title: library.name,
+    description: `${library.name}, em ${municipality.name} (${district.name}): morada, horário e ${holdings} exemplares no catálogo, ${pdfs} em PDF para descarregar.`,
+    path: `/bibliotecas/${municipality.slug}`,
+  });
 }
 
 const fmt = new Intl.NumberFormat('pt-PT');

@@ -1,10 +1,23 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { HeroSearch } from '@/components/home/HeroSearch';
 import { MostViewed } from '@/components/home/MostViewed';
 import { BookGrid } from '@/components/catalogue/BookGrid';
 import { getMostViewed, getRecent, getStats, listDistrictStats, listThemes } from '@/lib/data';
 import { formatDate } from '@/lib/format';
+import { SITE_NAME } from '@/lib/labels';
+import { pageMeta } from '@/lib/seo';
 import styles from '@/components/home/Home.module.css';
+
+export const metadata: Metadata = {
+  ...pageMeta({
+    title: SITE_NAME,
+    description:
+      'Pesquise obras de autores portugueses, descubra em que biblioteca municipal existem e descarregue as que estão em domínio público (demonstração com dados fictícios).',
+    path: '/',
+  }),
+  title: { absolute: SITE_NAME },
+};
 
 const fmt = new Intl.NumberFormat('pt-PT');
 
@@ -32,7 +45,10 @@ export default async function HomePage() {
             <strong>{fmt.format(stats.editions)}</strong> edições
           </li>
           <li>
-            <strong>{fmt.format(stats.pdfs)}</strong> PDF para descarregar
+            <strong>{fmt.format(stats.editionsWithPdf)}</strong> edições com PDF
+          </li>
+          <li>
+            <strong>{fmt.format(stats.fullTexts)}</strong> textos integrais gratuitos
           </li>
           <li>
             <strong>{fmt.format(stats.libraries)}</strong> bibliotecas

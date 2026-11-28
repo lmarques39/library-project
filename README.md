@@ -3,7 +3,7 @@
 Catálogo nacional **fictício** dos livros em PDF das bibliotecas municipais portuguesas, desenvolvido como
 projeto da UC00507 «Conceber páginas web dinâmicas» (IEFP). Permite pesquisar obras, autores, bibliotecas e
 temas, ver cada livro (com capa e exemplares por biblioteca), descarregar o texto integral das obras em
-domínio público e gerir o catálogo num CMS (`/admin`).
+domínio público e gerir o catálogo num CMS (`/admin`). A edição do catálogo (obras, autores, edições, temas, bibliotecas…) é só para administradores; os bibliotecários gerem apenas as existências e os PDF da sua biblioteca.
 
 Os dados são de demonstração: autores e títulos reais; municípios reais com códigos **ilustrativos**;
 editoras, exemplares, contactos (`example.org`) e visualizações **fictícios**.
@@ -104,7 +104,7 @@ Em produção o site corre na **Vercel**, a base de dados é a **Turso** (SQLite
 Porquê: as funções da Vercel não têm disco persistente (o SQLite local e `media/` não existiriam) e cada resposta está limitada a 4,5 MB. Por isso:
 
 - **Downloads de PDF** — depois de verificar os direitos, `/descarregar/…` responde com um redirect 302 para o ficheiro no Blob (`?download=1`). Os nomes levam um sufixo aleatório, por isso os URLs não se adivinham.
-- **Capas** — continuam servidas pelo nosso domínio (`/api/covers/file/…`), por isso a CSP não muda; limite de 4 MB.
+- **Capas** — com o Blob configurado, o navegador carrega-as diretamente do Blob público (o anfitrião é derivado do token e acrescentado a `img-src` na CSP, no *build*); localmente continuam em `/api/covers/file/…`. Limite de 4 MB.
 - **Uploads no /admin** passam pelo servidor (para verificar os bytes reais do ficheiro), o que na Vercel os limita a 4 MB. PDFs maiores entram pelo seed.
 - `SITE_URL` é opcional na Vercel: sem ele usa-se o domínio de produção do projeto (`VERCEL_PROJECT_PRODUCTION_URL`). Nas *previews* o login no /admin não funciona (outra origem, CSRF) — é intencional.
 

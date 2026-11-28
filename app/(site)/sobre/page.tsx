@@ -1,9 +1,17 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getStats } from '@/lib/data';
+import { pageMeta } from '@/lib/seo';
 import styles from '@/components/shell/Prose.module.css';
 
-export const metadata: Metadata = { title: 'Sobre' };
+export const metadata: Metadata = pageMeta({
+  title: 'Sobre',
+  description:
+    'A Biblioteca Geral da Tuga é um catálogo único dos livros em PDF das bibliotecas municipais portuguesas (demonstração com dados fictícios).',
+  path: '/sobre',
+});
+
+const fmt = new Intl.NumberFormat('pt-PT');
 
 export default async function AboutPage() {
   const s = await getStats();
@@ -18,9 +26,11 @@ export default async function AboutPage() {
       </p>
       <p className={styles.callout}>
         <strong>Isto é uma demonstração.</strong> Os autores e os títulos são reais e estão em domínio público, mas as
-        edições, as bibliotecas e as existências ({s.editions} edições, {s.libraries} bibliotecas) são fictícias. Os PDF
-        ({s.pdfs} exemplares) têm o texto integral das obras, obtido de fontes livres: o Project Gutenberg e o Wikisource.
-        Quando uma edição não é livre, mostramos a página da editora onde pode ser vista e comprada.
+        edições, as bibliotecas e as existências ({fmt.format(s.editions)} edições, {s.libraries} bibliotecas) são fictícias.
+        {fmt.format(s.editionsWithPdf)} edições têm PDF para descarregar ({fmt.format(s.pdfs)} exemplares nas bibliotecas) e{' '}
+        {s.fullTexts} obras têm o texto integral gratuito. Esses PDF têm o texto integral das obras, obtido de fontes
+        livres: o Project Gutenberg e o Wikisource. Quando uma edição não é livre, mostramos a página da editora onde pode
+        ser vista e comprada.
       </p>
 
       <h2>O que pode fazer</h2>
@@ -30,7 +40,14 @@ export default async function AboutPage() {
           assunto, distrito e tipo de acesso.
         </li>
         <li>Ver em que bibliotecas existe cada edição e se pode ser descarregada ou só consultada no local.</li>
-        <li>Descarregar em PDF as obras em domínio público.</li>
+        <li>
+          Descarregar em PDF as obras em domínio público, ou o «texto integral» gratuito (Project Gutenberg e Wikisource)
+          quando a edição não pode ser descarregada.
+        </li>
+        <li>
+          Ver as capas de algumas obras, sempre com o crédito e a licença. A imagem pode ser de outra edição da mesma
+          obra, e a legenda di-lo. Saiba mais na <Link href="/ajuda#capas">ajuda</Link>.
+        </li>
         <li>
           Explorar <Link href="/autores">autores</Link>, <Link href="/temas">temas</Link> e{' '}
           <Link href="/bibliotecas">bibliotecas</Link>.

@@ -23,6 +23,9 @@
   .layout {
     display: grid;
     gap: var(--space-6);
+    /* Keeps the page height steady between the loading state and the results (CLS). */
+    min-block-size: 80vh;
+    align-content: start;
   }
   @media (min-width: 64em) {
     .layout {
@@ -79,6 +82,12 @@
     flex: 1;
     padding-block: var(--space-2);
     cursor: pointer;
+  }
+  .options input:disabled + label {
+    cursor: default;
+  }
+  .optionEmpty {
+    color: var(--grey);
   }
   .count {
     color: var(--grey);
@@ -304,6 +313,10 @@
   }
   .loading {
     color: var(--grey);
+  }
+  /* The static fallback reserves a full screen, so the footer does not jump when the results render (CLS). */
+  .fallback {
+    min-block-size: 100vh;
   }
   /* Without JS (no data-theme set) the catalogue never loads: say so only via <noscript>. */
   :root:not([data-theme]) .loading {

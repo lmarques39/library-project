@@ -1,5 +1,6 @@
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
 import { PDFDocument } from 'pdf-lib';
+import { blobOrigin, siteCsp } from '../../lib/security-headers';
 import { mockMapTiles, seed, trackErrors, waitForResults } from './helpers';
 
 // Security headers, CSP (zero violations on real pages), REST API exposure,
@@ -93,6 +94,31 @@ test.describe('HTTP security headers', () => {
     }
   });
 
+  test('work PDF: attachment, ETag/304, HEAD, GET/HEAD only', async ({ request }) => {
+    const url = `/descarregar/obra/${seed.freeTextWorkId()}`;
+    const res = await request.get(url);
+    expect(res.status()).toBe(200);
+    const h = res.headers();
+    expectCommonHeaders(h);
+    expect(h['content-type']).toBe('application/pdf');
+    expect(h['content-disposition']).toMatch(/^attachment; filename="[A-Za-z0-9._-]+\.pdf"; filename\*=UTF-8''[\w.%-]+\.pdf$/);
+    expect(h['cache-control']).toBe('private, no-cache');
+    expect(h.etag).toBeTruthy();
+    expect((await res.body()).subarray(0, 5).toString()).toBe('%PDF-');
+
+    expect((await request.get(url, { headers: { 'If-None-Match': h.etag! } })).status()).toBe(304);
+
+    const head = await request.head(url);
+    expect(head.status()).toBe(200);
+    expect(head.headers()['content-length']).toBe(h['content-length']);
+    expect((await head.body()).length).toBe(0);
+
+    for (const method of ['POST', 'PUT', 'DELETE']) {
+      expect((await request.fetch(url, { method })).status(), method).toBe(405);
+    }
+    expect((await request.get('/descarregar/obra/w-nao-existe')).status()).toBe(404);
+  });
+
   test('/admin: its own CSP (inline styles allowed), still no framing', async ({ request }) => {
     const res = await request.get('/admin/login');
     expect(res.status()).toBe(200);
@@ -137,7 +163,7 @@ test.describe('Content-Security-Policy: no violations', () => {
     await page.getByRole('button', { name: 'Mostrar o mapa' }).click();
     await expect(page.locator('.maplibregl-canvas')).toBeVisible();
     await expect(page.locator('.maplibregl-marker').first()).toBeAttached();
-    await page.waitForTimeout(500);
+    await expect(page.locator('.maplibregl-ctrl-zoom-in')).toBeVisible();
     const { csp, errors } = await report();
     expect(csp).toEqual([]);
     expect(errors).toEqual([]);
@@ -281,5 +307,20 @@ test.describe('staff accounts and uploads', () => {
     } finally {
       expect((await request.delete(`/api/users/${id}`, { headers: auth })).ok()).toBe(true);
     }
+  });
+});
+
+test.describe('CSP img-src and Vercel Blob (pure, no server)', () => {
+  const blob = 'https://abc123.public.blob.vercel-storage.com';
+
+  test('the Blob host is allowed for images only when Blob is configured', () => {
+    expect(directives(siteCsp({ blob }))['img-src']).toContain(blob);
+    expect(directives(siteCsp({ blob: null }))['img-src']).not.toContain(blob);
+    expect(directives(siteCsp({ blob }))['script-src']).not.toContain(blob);
+  });
+
+  test('the origin is derived from the token, like lib/blob.ts', () => {
+    expect(blobOrigin({ BLOB_READ_WRITE_TOKEN: 'vercel_blob_rw_ABC123_secret456' })).toBe(blob);
+    expect(blobOrigin({})).toBeNull();
   });
 });

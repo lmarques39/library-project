@@ -1,8 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { pageMeta } from '@/lib/seo';
 import styles from '@/components/shell/Prose.module.css';
 
-export const metadata: Metadata = { title: 'Ajuda' };
+export const metadata: Metadata = pageMeta({
+  title: 'Ajuda',
+  description:
+    'Como pesquisar, filtrar e descarregar livros no catálogo: o que significam os estados de acesso, o texto integral gratuito e as capas.',
+  path: '/ajuda',
+});
 
 export default function HelpPage() {
   return (
@@ -23,6 +29,12 @@ export default function HelpPage() {
           </li>
           <li>
             <a href="#direitos">Porque é que alguns livros não se podem descarregar?</a>
+          </li>
+          <li>
+            <a href="#texto-integral">«Descarregar o texto integral»</a>
+          </li>
+          <li>
+            <a href="#capas">As capas e a sua licença</a>
           </li>
           <li>
             <a href="#teclado">Usar só o teclado</a>
@@ -79,6 +91,30 @@ export default function HelpPage() {
       <p>
         Nesses casos, a página do livro mostra, quando existe, o texto original gratuito da obra e ligações para a página
         da editora, onde pode ver e comprar uma edição atual.
+      </p>
+
+      <h2 id="texto-integral">«Descarregar o texto integral»</h2>
+      <p>
+        Quando a edição que escolheu não pode ser descarregada, mas a obra já está em domínio público, a página do livro
+        oferece a ligação «Descarregar o texto integral». É um PDF gratuito com o texto completo da obra, gerado a partir
+        de duas fontes livres: o <a href="https://www.gutenberg.org/">Project Gutenberg</a> e o{' '}
+        <a href="https://pt.wikisource.org/">Wikisource</a>. A página indica a fonte e a licença de cada texto.
+      </p>
+      <p>
+        Este PDF é uma edição digital do texto, não a digitalização da edição que está a ver: a paginação e a grafia podem
+        ser diferentes. Nas traduções, o texto é o da obra original.
+      </p>
+
+      <h2 id="capas">As capas e a sua licença</h2>
+      <p>
+        Algumas obras têm uma imagem de capa ou folha de rosto, vinda da Wikimedia Commons e só de imagens que podem ser
+        reutilizadas livremente (domínio público ou licenças livres). Debaixo da imagem aparecem o crédito, a licença e a
+        ligação «Fonte da imagem».
+      </p>
+      <p>
+        A imagem mostra, em geral, a primeira edição da obra. Quando a edição que está a ver é outra, a legenda di-lo, por
+        exemplo «Folha de rosto da 1.ª edição (1572), não desta edição», e nas listas usamos uma capa tipográfica (o nome
+        do autor e o título), que é só decorativa.
       </p>
 
       <h2 id="teclado">Usar só o teclado</h2>

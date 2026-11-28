@@ -75,7 +75,7 @@ test.describe('axe: WCAG 2.1 A/AA + best practices', () => {
     await page.goto('/bibliotecas');
     await page.getByRole('button', { name: 'Mostrar o mapa' }).click();
     await expect(page.getByRole('link', { name: 'Saltar o mapa' })).toBeVisible();
-    await page.waitForTimeout(500);
+    await expect(page.locator('.maplibregl-ctrl-zoom-in')).toBeVisible();
     // MapLibre's own control markup is third-party; our markers and wrapper are checked.
     await expectNoAxeViolations(page, testInfo, `mapa-${testInfo.project.name}`, ['.maplibregl-ctrl-attrib']);
   });

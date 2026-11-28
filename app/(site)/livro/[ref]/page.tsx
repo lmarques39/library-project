@@ -18,6 +18,9 @@ import { AccessBadge } from '@/components/catalogue/AccessBadge';
 import { BookGrid } from '@/components/catalogue/BookGrid';
 import { CopyField } from '@/components/catalogue/CopyField';
 import { CoverFigure } from '@/components/catalogue/CoverFigure';
+import { pageMeta } from '@/lib/seo';
+import { coverNote } from '@/lib/cover-edition';
+import { Cover } from '@/components/catalogue/Cover';
 import styles from './page.module.css';
 import { siteUrl as resolveSiteUrl } from '@/lib/site-url';
 
@@ -40,11 +43,16 @@ async function load(params: Props['params']) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { edition, authors } = await load(params);
-  return {
-    title: `${edition.title} (${edition.year}), ${authors.map((a) => a.name).join(', ')}`,
-    alternates: { canonical: recordHref(edition) },
-  };
+  const { edition, work, authors, holdings } = await load(params);
+  const names = authors.map((a) => a.name).join(', ');
+  const pdf = holdings.some((h) => h.downloadable);
+  return pageMeta({
+    title: `${edition.title} (${edition.year}), ${names}`,
+    description: `${edition.title}, de ${names}. Edição de ${edition.publisher}, ${edition.place}, ${edition.year}. Veja em que bibliotecas municipais existe${pdf ? ' e descarregue o PDF' : ''}.`,
+    path: recordHref(edition),
+    type: 'book',
+    image: work.cover ? { url: work.cover.src, alt: work.cover.alt } : undefined,
+  });
 }
 
 const RIGHTS_NOTES: Record<Rights, { title: string; text: string }> = {
@@ -74,8 +82,12 @@ export default async function RecordPage({ params }: Props) {
   const authorNames = authors.map((a) => a.name);
   const siteUrl = resolveSiteUrl() ?? 'http://localhost:3000';
   const permalink = `${siteUrl}${recordHref(edition)}`;
-  const rights = holdings[0]?.item.rights ?? 'unknown';
   const downloadable = holdings.filter((h) => h.downloadable);
+  // One source for the rights text and the download button: a PDF is offered
+  // only for public-domain items, so any downloadable copy means public domain.
+  const rights: Rights = downloadable.length > 0 ? 'public_domain' : (holdings[0]?.item.rights ?? 'unknown');
+  const cover = work.cover;
+  const coverCaveat = cover ? coverNote(cover, edition, work.originalLanguage) : null;
   const free = work.freeText;
   // Publisher pages: same language as this edition first.
   const buyLinks = [...work.buyLinks].sort(
@@ -88,8 +100,14 @@ export default async function RecordPage({ params }: Props) {
         <Link href="/pesquisa">Voltar à pesquisa</Link>
       </p>
 
-      <div className={work.cover ? styles.top : undefined}>
-      {work.cover && <CoverFigure cover={work.cover} priority />}
+      <div className={styles.top}>
+      {cover ? (
+        <CoverFigure cover={cover} note={coverCaveat} priority />
+      ) : (
+        <div className={styles.fallbackCover}>
+          <Cover title={edition.title} author={authorNames.join('; ')} seed={String(edition.id)} />
+        </div>
+      )}
       <header className={styles.head}>
         <h1 lang={lang}>{edition.title}</h1>
         {edition.subtitle && <p className={styles.subtitle}>{edition.subtitle}</p>}
@@ -268,6 +286,12 @@ export default async function RecordPage({ params }: Props) {
             ? 'Esta obra está em domínio público, mas nenhuma das bibliotecas disponibiliza ainda o PDF desta edição. Pode consultá-la no local.'
             : RIGHTS_NOTES[rights].text}
         </p>
+        {free?.file && rights !== 'public_domain' && (
+          <p>
+            O texto integral gratuito é o da obra original, que está em domínio público. Esta edição, por ser uma tradução
+            ou uma edição recente, mantém a situação indicada acima.
+          </p>
+        )}
       </section>
 
       <section aria-labelledby="citar-titulo">

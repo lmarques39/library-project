@@ -60,7 +60,8 @@ node scripts/summarize-e2e.mjs
 ```
 
 - **Reporters:** passing a plain `--reporter=dot` or `line` REPLACES the config reporters, so no JSON is written. The summary would then show an old report (check `startTime`).
-- **Baseline (2026-11-27):** about 200 tests; 8 skipped is expected.
+- **Baseline (2026-11-28):** 213 passed, 11 skipped. Skips are expected; new tests raise the passed count.
+- **Never source `.env.vercel-production` for tests:** the suite changes data (CMS tests) and must only run against the local SQLite and `media/` from `.env`. Make sure `DATABASE_URI` is a `file:` path and `BLOB_READ_WRITE_TOKEN` is unset.
 - **Skips:** the CMS, account and upload tests (`cms.spec.ts`, and the API part of `security.spec.ts`) run once, in the light project, in series, and revert their own changes.
 - **`security.spec.ts` checks:**
   - headers, with exactly one CSP;

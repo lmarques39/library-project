@@ -20,7 +20,8 @@ export const libraryOf = (req: PayloadRequest): string | null => {
 export const anyone: Access = () => true;
 export const adminOnly: Access = ({ req }) => isAdmin(req);
 export const loggedIn: Access = ({ req }) => Boolean(req.user);
-export const adminOnlyField: FieldAccess = ({ req }) => isAdmin(req);
+/** Field nobody can change through the API (set once by a hook). */
+export const immutableField: FieldAccess = () => false;
 
 /** Admins: everything. Librarians: only rows of their own library (via `field`). */
 export const adminOrOwnLibrary =

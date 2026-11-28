@@ -34,7 +34,7 @@
   "publisher": "Livraria Académica Ibérica",
   "place": "Coimbra",
   "year": 2003,
-  "isbn": "978-972-53969-0-2",
+  "isbn": "972-10-0129-5",
   "language": "pt",
   "pages": 237
  },
@@ -47,7 +47,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 2000,
-  "isbn": "978-972-95422-7-5",
+  "isbn": "972-15-2333-X",
   "language": "pt",
   "pages": 310
  },
@@ -60,7 +60,7 @@
   "publisher": "Éditions du Quai",
   "place": "Paris",
   "year": 2002,
-  "isbn": "978-972-54349-7-0",
+  "isbn": "2-20-783878-1",
   "language": "fr",
   "pages": 206
  },
@@ -172,12 +172,12 @@
   "id": 14,
   "workId": "w001",
   "title": "The Lusiads",
-  "subtitle": "com introdução e notas",
+  "subtitle": null,
   "slug": "the-lusiads",
   "publisher": "Harbour Press",
   "place": "London",
   "year": 1996,
-  "isbn": "978-972-66526-2-5",
+  "isbn": "0-25-233707-7",
   "language": "en",
   "pages": 185
  },
@@ -190,7 +190,7 @@
   "publisher": "Livraria Académica Ibérica",
   "place": "Coimbra",
   "year": 2021,
-  "isbn": "978-972-77455-1-7",
+  "isbn": "978-972-10-4342-8",
   "language": "pt",
   "pages": 151
  },
@@ -216,7 +216,7 @@
   "publisher": "Livraria Académica Ibérica",
   "place": "Coimbra",
   "year": 1988,
-  "isbn": "978-972-78636-6-2",
+  "isbn": "972-10-7775-5",
   "language": "pt",
   "pages": 280
  },
@@ -224,9 +224,9 @@
   "id": 18,
   "workId": "w001",
   "title": "Os Lusíadas",
-  "subtitle": "edição comemorativa",
+  "subtitle": null,
   "slug": "os-lusiadas",
-  "publisher": "Edições Planície",
+  "publisher": "Tipografia da Planície",
   "place": "Évora",
   "year": 1839,
   "isbn": null,
@@ -278,7 +278,7 @@
   "title": "Os Lusíadas",
   "subtitle": "edição escolar",
   "slug": "os-lusiadas",
-  "publisher": "Edições Sol Nascente",
+  "publisher": "Tipografia do Sol Nascente",
   "place": "Porto",
   "year": 1836,
   "isbn": null,
@@ -302,12 +302,12 @@
   "id": 24,
   "workId": "w001",
   "title": "The Lusiads",
-  "subtitle": "edição comemorativa",
+  "subtitle": null,
   "slug": "the-lusiads",
   "publisher": "Northgate Books",
   "place": "New York",
   "year": 2011,
-  "isbn": "978-972-71061-8-9",
+  "isbn": "978-1-30-785287-5",
   "language": "en",
   "pages": 185
  },
@@ -359,7 +359,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 2010,
-  "isbn": "978-972-59436-2-5",
+  "isbn": "978-972-35-9667-0",
   "language": "pt",
   "pages": 108
  },
@@ -450,7 +450,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 1985,
-  "isbn": "978-972-07079-7-0",
+  "isbn": "972-40-9498-7",
   "language": "pt",
   "pages": 194
  },
@@ -476,7 +476,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 2001,
-  "isbn": "978-972-85333-8-0",
+  "isbn": "972-45-2406-X",
   "language": "pt",
   "pages": 287
  },
@@ -528,7 +528,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 1987,
-  "isbn": "978-972-64433-2-2",
+  "isbn": "972-40-8245-8",
   "language": "pt",
   "pages": 269
  },
@@ -541,7 +541,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 2018,
-  "isbn": "978-972-91740-4-9",
+  "isbn": "978-972-45-0991-4",
   "language": "pt",
   "pages": 208
  },
@@ -551,7 +551,7 @@
   "title": "Rimas",
   "subtitle": null,
   "slug": "rimas",
-  "publisher": "Editorial Gaivota",
+  "publisher": "Tipografia da Gaivota",
   "place": "Lisboa",
   "year": 1839,
   "isbn": null,
@@ -619,7 +619,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 2022,
-  "isbn": "978-972-48050-2-3",
+  "isbn": "978-972-45-0668-5",
   "language": "pt",
   "pages": 81
  },
@@ -666,7 +666,7 @@
   "id": 52,
   "workId": "w004",
   "title": "Auto dos Enfatriões",
-  "subtitle": "edição comemorativa",
+  "subtitle": null,
   "slug": "auto-dos-enfatrioes",
   "publisher": "Livraria Douro",
   "place": "Porto",
@@ -736,7 +736,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 1990,
-  "isbn": "978-972-70670-8-4",
+  "isbn": "972-50-0006-4",
   "language": "pt",
   "pages": 112
  },
@@ -796,7 +796,7 @@
   "id": 62,
   "workId": "w006",
   "title": "Le Crime du padre Amaro",
-  "subtitle": "edição anotada",
+  "subtitle": null,
   "slug": "le-crime-du-padre-amaro",
   "publisher": "Éditions du Quai",
   "place": "Paris",
@@ -814,7 +814,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 1998,
-  "isbn": "978-972-61625-4-4",
+  "isbn": "972-55-3140-X",
   "language": "pt",
   "pages": 469
  },
@@ -853,7 +853,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 1985,
-  "isbn": "978-972-88070-8-5",
+  "isbn": "972-60-7168-2",
   "language": "pt",
   "pages": 383
  },
@@ -866,7 +866,7 @@
   "publisher": "Livraria Académica Ibérica",
   "place": "Coimbra",
   "year": 1973,
-  "isbn": "978-972-35839-0-8",
+  "isbn": "972-10-5136-5",
   "language": "pt",
   "pages": 205
  },
@@ -879,7 +879,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 1972,
-  "isbn": "978-972-55070-9-4",
+  "isbn": "972-65-1606-4",
   "language": "pt",
   "pages": 311
  },
@@ -892,7 +892,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 2012,
-  "isbn": "978-972-56537-1-5",
+  "isbn": "978-972-70-4396-5",
   "language": "pt",
   "pages": 448
  },
@@ -957,7 +957,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 1977,
-  "isbn": "978-972-35048-7-3",
+  "isbn": "972-40-5319-9",
   "language": "pt",
   "pages": 598
  },
@@ -970,7 +970,7 @@
   "publisher": "Éditions du Quai",
   "place": "Paris",
   "year": 1999,
-  "isbn": "978-972-55093-1-9",
+  "isbn": "2-20-672043-4",
   "language": "fr",
   "pages": 195
  },
@@ -1048,7 +1048,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 1994,
-  "isbn": "978-972-92789-5-2",
+  "isbn": "972-45-5080-X",
   "language": "pt",
   "pages": 492
  },
@@ -1087,7 +1087,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 2013,
-  "isbn": "978-972-90642-8-9",
+  "isbn": "978-972-50-8080-1",
   "language": "pt",
   "pages": 416
  },
@@ -1113,7 +1113,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 2022,
-  "isbn": "978-972-70306-3-7",
+  "isbn": "978-972-75-3854-6",
   "language": "pt",
   "pages": 500
  },
@@ -1126,7 +1126,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 1990,
-  "isbn": "978-972-62726-7-0",
+  "isbn": "972-60-6833-9",
   "language": "pt",
   "pages": 552
  },
@@ -1165,7 +1165,7 @@
   "publisher": "Livraria Académica Ibérica",
   "place": "Coimbra",
   "year": 2016,
-  "isbn": "978-972-62477-9-1",
+  "isbn": "978-972-10-4018-2",
   "language": "pt",
   "pages": 525
  },
@@ -1178,7 +1178,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 2009,
-  "isbn": "978-972-86184-3-8",
+  "isbn": "978-972-65-4341-1",
   "language": "pt",
   "pages": 420
  },
@@ -1204,7 +1204,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 2005,
-  "isbn": "978-972-33400-7-5",
+  "isbn": "972-70-5084-0",
   "language": "pt",
   "pages": 323
  },
@@ -1282,7 +1282,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 2018,
-  "isbn": "978-972-32284-9-6",
+  "isbn": "978-972-75-2880-6",
   "language": "pt",
   "pages": 544
  },
@@ -1308,7 +1308,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 1974,
-  "isbn": "978-972-94298-5-9",
+  "isbn": "972-15-2711-4",
   "language": "pt",
   "pages": 560
  },
@@ -1334,7 +1334,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 2012,
-  "isbn": "978-972-91824-7-1",
+  "isbn": "978-972-40-8117-5",
   "language": "pt",
   "pages": 602
  },
@@ -1347,7 +1347,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 1973,
-  "isbn": "978-972-05487-7-1",
+  "isbn": "972-70-9316-7",
   "language": "pt",
   "pages": 456
  },
@@ -1386,7 +1386,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 1996,
-  "isbn": "978-972-41629-1-1",
+  "isbn": "972-70-3311-3",
   "language": "pt",
   "pages": 321
  },
@@ -1412,7 +1412,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 1984,
-  "isbn": "978-972-75171-4-5",
+  "isbn": "972-35-3736-2",
   "language": "pt",
   "pages": 330
  },
@@ -1425,7 +1425,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 2015,
-  "isbn": "978-972-47602-0-9",
+  "isbn": "978-972-15-6409-1",
   "language": "pt",
   "pages": 604
  },
@@ -1464,7 +1464,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2023,
-  "isbn": "978-972-37224-5-1",
+  "isbn": "978-972-55-4610-9",
   "language": "pt",
   "pages": 225
  },
@@ -1477,7 +1477,7 @@
   "publisher": "Livraria Académica Ibérica",
   "place": "Coimbra",
   "year": 2017,
-  "isbn": "978-972-67542-5-1",
+  "isbn": "978-972-10-9528-1",
   "language": "pt",
   "pages": 499
  },
@@ -1490,7 +1490,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 2013,
-  "isbn": "978-972-46464-4-2",
+  "isbn": "978-972-80-1473-5",
   "language": "pt",
   "pages": 312
  },
@@ -1503,7 +1503,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 1999,
-  "isbn": "978-972-57905-9-5",
+  "isbn": "972-75-8831-X",
   "language": "pt",
   "pages": 418
  },
@@ -1529,7 +1529,7 @@
   "publisher": "Northgate Books",
   "place": "New York",
   "year": 1998,
-  "isbn": "978-972-22879-2-0",
+  "isbn": "1-30-985988-4",
   "language": "en",
   "pages": 593
  },
@@ -1542,7 +1542,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 2008,
-  "isbn": "978-972-34864-5-2",
+  "isbn": "978-972-70-1733-1",
   "language": "pt",
   "pages": 506
  },
@@ -1555,7 +1555,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 1990,
-  "isbn": "978-972-17124-5-4",
+  "isbn": "972-60-0260-5",
   "language": "pt",
   "pages": 298
  },
@@ -1581,7 +1581,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 2010,
-  "isbn": "978-972-70893-0-7",
+  "isbn": "978-972-80-8541-4",
   "language": "pt",
   "pages": 343
  },
@@ -1594,7 +1594,7 @@
   "publisher": "Northgate Books",
   "place": "New York",
   "year": 2014,
-  "isbn": "978-972-26163-7-9",
+  "isbn": "978-1-30-614658-6",
   "language": "en",
   "pages": 480
  },
@@ -1607,7 +1607,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 2005,
-  "isbn": "978-972-49171-0-8",
+  "isbn": "972-35-6555-2",
   "language": "pt",
   "pages": 359
  },
@@ -1620,7 +1620,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 1990,
-  "isbn": "978-972-29170-8-7",
+  "isbn": "972-70-9907-6",
   "language": "pt",
   "pages": 599
  },
@@ -1633,7 +1633,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 1973,
-  "isbn": "978-972-28949-3-7",
+  "isbn": "972-50-6437-2",
   "language": "pt",
   "pages": 492
  },
@@ -1672,7 +1672,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 1996,
-  "isbn": "978-972-46257-4-4",
+  "isbn": "972-65-3786-X",
   "language": "pt",
   "pages": 378
  },
@@ -1711,7 +1711,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 2005,
-  "isbn": "978-972-29566-6-6",
+  "isbn": "972-65-8317-9",
   "language": "pt",
   "pages": 547
  },
@@ -1724,7 +1724,7 @@
   "publisher": "Harbour Press",
   "place": "London",
   "year": 1996,
-  "isbn": "978-972-43629-1-5",
+  "isbn": "0-25-998953-3",
   "language": "en",
   "pages": 460
  },
@@ -1763,7 +1763,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 1972,
-  "isbn": "978-972-78897-9-2",
+  "isbn": "972-60-3317-9",
   "language": "pt",
   "pages": 585
  },
@@ -1776,7 +1776,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 1984,
-  "isbn": "978-972-52654-6-8",
+  "isbn": "972-15-2242-2",
   "language": "pt",
   "pages": 411
  },
@@ -1815,7 +1815,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 1992,
-  "isbn": "978-972-88596-3-3",
+  "isbn": "972-70-1105-5",
   "language": "pt",
   "pages": 527
  },
@@ -1854,7 +1854,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 1996,
-  "isbn": "978-972-59872-3-0",
+  "isbn": "972-50-5303-6",
   "language": "pt",
   "pages": 349
  },
@@ -1867,7 +1867,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 2008,
-  "isbn": "978-972-35705-7-1",
+  "isbn": "978-972-60-3463-6",
   "language": "pt",
   "pages": 226
  },
@@ -1880,7 +1880,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 2022,
-  "isbn": "978-972-17307-2-4",
+  "isbn": "978-972-15-2603-7",
   "language": "pt",
   "pages": 478
  },
@@ -1906,7 +1906,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 2010,
-  "isbn": "978-972-81913-5-1",
+  "isbn": "978-972-50-5714-8",
   "language": "pt",
   "pages": 584
  },
@@ -1927,12 +1927,12 @@
   "id": 149,
   "workId": "w009",
   "title": "The Relic",
-  "subtitle": "texto integral",
+  "subtitle": null,
   "slug": "the-relic",
   "publisher": "Harbour Press",
   "place": "London",
   "year": 1995,
-  "isbn": "978-972-60037-2-4",
+  "isbn": "0-25-408553-9",
   "language": "en",
   "pages": 490
  },
@@ -1971,7 +1971,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 1994,
-  "isbn": "978-972-83207-3-7",
+  "isbn": "972-65-6944-3",
   "language": "pt",
   "pages": 329
  },
@@ -2010,7 +2010,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 1988,
-  "isbn": "978-972-59279-0-8",
+  "isbn": "972-45-0973-7",
   "language": "pt",
   "pages": 425
  },
@@ -2023,7 +2023,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 2021,
-  "isbn": "978-972-80847-3-8",
+  "isbn": "978-972-60-5784-0",
   "language": "pt",
   "pages": 210
  },
@@ -2031,7 +2031,7 @@
   "id": 157,
   "workId": "w010",
   "title": "Le Mandarin",
-  "subtitle": "com introdução e notas",
+  "subtitle": null,
   "slug": "le-mandarin",
   "publisher": "Éditions du Quai",
   "place": "Paris",
@@ -2088,7 +2088,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 2006,
-  "isbn": "978-972-13760-1-4",
+  "isbn": "972-50-6048-2",
   "language": "pt",
   "pages": 544
  },
@@ -2114,7 +2114,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 1976,
-  "isbn": "978-972-50220-3-0",
+  "isbn": "972-35-0423-5",
   "language": "pt",
   "pages": 604
  },
@@ -2127,7 +2127,7 @@
   "publisher": "Harbour Press",
   "place": "London",
   "year": 1982,
-  "isbn": "978-972-52377-4-8",
+  "isbn": "0-25-964258-4",
   "language": "en",
   "pages": 285
  },
@@ -2140,7 +2140,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 2007,
-  "isbn": "978-972-51384-4-1",
+  "isbn": "978-972-40-8360-5",
   "language": "pt",
   "pages": 565
  },
@@ -2153,7 +2153,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 1989,
-  "isbn": "978-972-25098-7-9",
+  "isbn": "972-80-8448-X",
   "language": "pt",
   "pages": 387
  },
@@ -2218,7 +2218,7 @@
   "publisher": "Northgate Books",
   "place": "New York",
   "year": 2007,
-  "isbn": "978-972-55508-6-1",
+  "isbn": "978-1-30-801825-6",
   "language": "en",
   "pages": 497
  },
@@ -2244,7 +2244,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 1975,
-  "isbn": "978-972-58005-2-2",
+  "isbn": "972-45-5690-5",
   "language": "pt",
   "pages": 604
  },
@@ -2257,7 +2257,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 2010,
-  "isbn": "978-972-18343-5-4",
+  "isbn": "978-972-80-8092-1",
   "language": "pt",
   "pages": 358
  },
@@ -2283,7 +2283,7 @@
   "publisher": "Harbour Press",
   "place": "London",
   "year": 2015,
-  "isbn": "978-972-48805-4-9",
+  "isbn": "978-0-25-264399-6",
   "language": "en",
   "pages": 471
  },
@@ -2309,7 +2309,7 @@
   "publisher": "Northgate Books",
   "place": "New York",
   "year": 2021,
-  "isbn": "978-972-99299-9-1",
+  "isbn": "978-1-30-160694-8",
   "language": "en",
   "pages": 290
  },
@@ -2374,7 +2374,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 1974,
-  "isbn": "978-972-04737-1-4",
+  "isbn": "972-75-8457-8",
   "language": "pt",
   "pages": 323
  },
@@ -2413,7 +2413,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 1985,
-  "isbn": "978-972-34216-0-6",
+  "isbn": "972-35-5750-9",
   "language": "pt",
   "pages": 336
  },
@@ -2426,7 +2426,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 1993,
-  "isbn": "978-972-45012-7-7",
+  "isbn": "972-65-2187-4",
   "language": "pt",
   "pages": 526
  },
@@ -2439,7 +2439,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 1974,
-  "isbn": "978-972-95244-6-2",
+  "isbn": "972-50-8168-4",
   "language": "pt",
   "pages": 261
  },
@@ -2452,7 +2452,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 2018,
-  "isbn": "978-972-87365-6-9",
+  "isbn": "978-972-75-0562-3",
   "language": "pt",
   "pages": 238
  },
@@ -2543,7 +2543,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 1981,
-  "isbn": "978-972-91686-7-3",
+  "isbn": "972-80-9093-5",
   "language": "pt",
   "pages": 186
  },
@@ -2608,7 +2608,7 @@
   "publisher": "Harbour Press",
   "place": "London",
   "year": 1975,
-  "isbn": "978-972-05384-0-6",
+  "isbn": "0-25-646597-5",
   "language": "en",
   "pages": 252
  },
@@ -2647,7 +2647,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 2015,
-  "isbn": "978-972-56892-3-3",
+  "isbn": "978-972-70-9085-3",
   "language": "pt",
   "pages": 293
  },
@@ -2660,7 +2660,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 1998,
-  "isbn": "978-972-84363-6-0",
+  "isbn": "972-65-2297-8",
   "language": "pt",
   "pages": 504
  },
@@ -2673,7 +2673,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 2002,
-  "isbn": "978-972-57260-3-7",
+  "isbn": "972-60-1007-1",
   "language": "pt",
   "pages": 297
  },
@@ -2699,7 +2699,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2007,
-  "isbn": "978-972-32767-6-3",
+  "isbn": "978-972-55-8247-3",
   "language": "pt",
   "pages": 182
  },
@@ -2725,7 +2725,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 2000,
-  "isbn": "978-972-48216-0-3",
+  "isbn": "972-35-0921-0",
   "language": "pt",
   "pages": 234
  },
@@ -2738,7 +2738,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 1978,
-  "isbn": "978-972-97119-4-7",
+  "isbn": "972-50-8939-1",
   "language": "pt",
   "pages": 281
  },
@@ -2751,7 +2751,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 2024,
-  "isbn": "978-972-61620-2-5",
+  "isbn": "978-972-75-9924-0",
   "language": "pt",
   "pages": 221
  },
@@ -2764,7 +2764,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 1982,
-  "isbn": "978-972-89396-4-9",
+  "isbn": "972-40-0278-0",
   "language": "pt",
   "pages": 242
  },
@@ -2790,7 +2790,7 @@
   "publisher": "Livraria Académica Ibérica",
   "place": "Coimbra",
   "year": 2007,
-  "isbn": "978-972-18150-7-0",
+  "isbn": "978-972-10-3199-9",
   "language": "pt",
   "pages": 293
  },
@@ -2803,7 +2803,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 2018,
-  "isbn": "978-972-43174-9-6",
+  "isbn": "978-972-60-3028-7",
   "language": "pt",
   "pages": 300
  },
@@ -2816,7 +2816,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 2001,
-  "isbn": "978-972-89478-7-3",
+  "isbn": "972-65-5084-X",
   "language": "pt",
   "pages": 131
  },
@@ -2842,7 +2842,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 2010,
-  "isbn": "978-972-72425-8-0",
+  "isbn": "978-972-45-1781-0",
   "language": "pt",
   "pages": 310
  },
@@ -3011,7 +3011,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 2012,
-  "isbn": "978-972-10732-6-5",
+  "isbn": "978-972-50-7982-9",
   "language": "pt",
   "pages": 550
  },
@@ -3024,7 +3024,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2017,
-  "isbn": "978-972-62328-7-2",
+  "isbn": "978-972-55-1295-1",
   "language": "pt",
   "pages": 536
  },
@@ -3032,7 +3032,7 @@
   "id": 234,
   "workId": "w015",
   "title": "O Mistério da Estrada de Sintra",
-  "subtitle": "edição comemorativa",
+  "subtitle": null,
   "slug": "o-misterio-da-estrada-de-sintra",
   "publisher": "Livraria Douro",
   "place": "Porto",
@@ -3115,7 +3115,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 2024,
-  "isbn": "978-972-39930-9-7",
+  "isbn": "978-972-70-3927-2",
   "language": "pt",
   "pages": 591
  },
@@ -3206,7 +3206,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 1983,
-  "isbn": "978-972-99191-9-0",
+  "isbn": "972-75-5672-8",
   "language": "pt",
   "pages": 561
  },
@@ -3219,7 +3219,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 2021,
-  "isbn": "978-972-66038-9-4",
+  "isbn": "978-972-35-5804-3",
   "language": "pt",
   "pages": 198
  },
@@ -3227,7 +3227,7 @@
   "id": 249,
   "workId": "w016",
   "title": "Doomed Love",
-  "subtitle": "edição anotada",
+  "subtitle": null,
   "slug": "doomed-love",
   "publisher": "Harbour Press",
   "place": "London",
@@ -3258,7 +3258,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 2009,
-  "isbn": "978-972-57918-1-3",
+  "isbn": "978-972-15-0979-5",
   "language": "pt",
   "pages": 589
  },
@@ -3284,7 +3284,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 1987,
-  "isbn": "978-972-63206-3-0",
+  "isbn": "972-35-5735-5",
   "language": "pt",
   "pages": 204
  },
@@ -3310,7 +3310,7 @@
   "publisher": "Northgate Books",
   "place": "New York",
   "year": 2017,
-  "isbn": "978-972-26268-6-6",
+  "isbn": "978-1-30-058581-7",
   "language": "en",
   "pages": 278
  },
@@ -3323,7 +3323,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 1994,
-  "isbn": "978-972-50240-5-8",
+  "isbn": "972-35-7894-8",
   "language": "pt",
   "pages": 222
  },
@@ -3427,7 +3427,7 @@
   "publisher": "Northgate Books",
   "place": "New York",
   "year": 2011,
-  "isbn": "978-972-46135-3-6",
+  "isbn": "978-1-30-766382-2",
   "language": "en",
   "pages": 203
  },
@@ -3479,7 +3479,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 1994,
-  "isbn": "978-972-24628-9-1",
+  "isbn": "972-35-6344-4",
   "language": "pt",
   "pages": 362
  },
@@ -3518,7 +3518,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 1977,
-  "isbn": "978-972-13542-9-6",
+  "isbn": "972-65-9392-1",
   "language": "pt",
   "pages": 225
  },
@@ -3544,7 +3544,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 1995,
-  "isbn": "978-972-62233-9-9",
+  "isbn": "972-75-7021-6",
   "language": "pt",
   "pages": 374
  },
@@ -3609,7 +3609,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 1989,
-  "isbn": "978-972-62259-3-5",
+  "isbn": "972-55-7783-3",
   "language": "pt",
   "pages": 574
  },
@@ -3622,7 +3622,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 1972,
-  "isbn": "978-972-66044-6-4",
+  "isbn": "972-75-2925-9",
   "language": "pt",
   "pages": 585
  },
@@ -3661,7 +3661,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 2024,
-  "isbn": "978-972-54726-8-2",
+  "isbn": "978-972-50-3975-5",
   "language": "pt",
   "pages": 210
  },
@@ -3674,7 +3674,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 1993,
-  "isbn": "978-972-73643-2-9",
+  "isbn": "972-55-9130-5",
   "language": "pt",
   "pages": 379
  },
@@ -3739,7 +3739,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 1997,
-  "isbn": "978-972-63612-4-4",
+  "isbn": "972-35-3194-1",
   "language": "pt",
   "pages": 604
  },
@@ -3765,7 +3765,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 1998,
-  "isbn": "978-972-47208-0-7",
+  "isbn": "972-35-1827-9",
   "language": "pt",
   "pages": 539
  },
@@ -3804,7 +3804,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 2023,
-  "isbn": "978-972-73695-9-1",
+  "isbn": "978-972-70-4563-1",
   "language": "pt",
   "pages": 488
  },
@@ -3830,7 +3830,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 2006,
-  "isbn": "978-972-71129-7-5",
+  "isbn": "972-80-0109-6",
   "language": "pt",
   "pages": 230
  },
@@ -3882,7 +3882,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 2005,
-  "isbn": "978-972-30645-9-9",
+  "isbn": "972-50-3513-5",
   "language": "pt",
   "pages": 267
  },
@@ -3908,7 +3908,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 2014,
-  "isbn": "978-972-82222-7-7",
+  "isbn": "978-972-15-2879-6",
   "language": "pt",
   "pages": 208
  },
@@ -3921,7 +3921,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 2015,
-  "isbn": "978-972-07376-1-8",
+  "isbn": "978-972-45-2753-6",
   "language": "pt",
   "pages": 224
  },
@@ -3934,7 +3934,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 1979,
-  "isbn": "978-972-87306-8-0",
+  "isbn": "972-60-9296-5",
   "language": "pt",
   "pages": 327
  },
@@ -3973,7 +3973,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 1980,
-  "isbn": "978-972-43587-5-8",
+  "isbn": "972-75-2213-0",
   "language": "pt",
   "pages": 301
  },
@@ -3999,7 +3999,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2015,
-  "isbn": "978-972-19008-9-9",
+  "isbn": "978-972-55-7229-0",
   "language": "pt",
   "pages": 307
  },
@@ -4012,7 +4012,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 1977,
-  "isbn": "978-972-55809-4-3",
+  "isbn": "972-45-9312-6",
   "language": "pt",
   "pages": 294
  },
@@ -4025,7 +4025,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 1993,
-  "isbn": "978-972-31992-6-0",
+  "isbn": "972-80-2979-9",
   "language": "pt",
   "pages": 451
  },
@@ -4038,7 +4038,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 1974,
-  "isbn": "978-972-85363-6-7",
+  "isbn": "972-50-5425-3",
   "language": "pt",
   "pages": 267
  },
@@ -4077,7 +4077,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 1995,
-  "isbn": "978-972-87190-6-7",
+  "isbn": "972-80-8852-3",
   "language": "pt",
   "pages": 383
  },
@@ -4129,7 +4129,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 1984,
-  "isbn": "978-972-64766-3-4",
+  "isbn": "972-15-2087-X",
   "language": "pt",
   "pages": 606
  },
@@ -4155,7 +4155,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 1994,
-  "isbn": "978-972-03963-4-1",
+  "isbn": "972-50-4936-5",
   "language": "pt",
   "pages": 444
  },
@@ -4220,7 +4220,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 1975,
-  "isbn": "978-972-59331-0-7",
+  "isbn": "972-65-8168-0",
   "language": "pt",
   "pages": 251
  },
@@ -4246,7 +4246,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 1983,
-  "isbn": "978-972-73333-4-9",
+  "isbn": "972-55-8281-0",
   "language": "pt",
   "pages": 487
  },
@@ -4259,7 +4259,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 1989,
-  "isbn": "978-972-40173-8-9",
+  "isbn": "972-60-1962-1",
   "language": "pt",
   "pages": 411
  },
@@ -4272,7 +4272,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 2006,
-  "isbn": "978-972-46060-9-5",
+  "isbn": "972-40-1959-4",
   "language": "pt",
   "pages": 183
  },
@@ -4298,7 +4298,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 1972,
-  "isbn": "978-972-04087-1-6",
+  "isbn": "972-80-4582-4",
   "language": "pt",
   "pages": 382
  },
@@ -4363,7 +4363,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2016,
-  "isbn": "978-972-84609-5-2",
+  "isbn": "978-972-55-2428-2",
   "language": "pt",
   "pages": 323
  },
@@ -4376,7 +4376,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 1998,
-  "isbn": "978-972-44989-0-4",
+  "isbn": "972-80-1872-X",
   "language": "pt",
   "pages": 188
  },
@@ -4402,7 +4402,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 2024,
-  "isbn": "978-972-94695-4-1",
+  "isbn": "978-972-35-3459-7",
   "language": "pt",
   "pages": 419
  },
@@ -4428,7 +4428,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 2021,
-  "isbn": "978-972-51730-8-4",
+  "isbn": "978-972-60-2667-9",
   "language": "pt",
   "pages": 420
  },
@@ -4441,7 +4441,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 2022,
-  "isbn": "978-972-45817-0-5",
+  "isbn": "978-972-45-0422-3",
   "language": "pt",
   "pages": 233
  },
@@ -4467,7 +4467,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 1994,
-  "isbn": "978-972-55343-7-3",
+  "isbn": "972-65-0830-4",
   "language": "pt",
   "pages": 137
  },
@@ -4519,7 +4519,7 @@
   "publisher": "Northgate Books",
   "place": "New York",
   "year": 2012,
-  "isbn": "978-972-77362-6-3",
+  "isbn": "978-1-30-181047-5",
   "language": "en",
   "pages": 131
  },
@@ -4532,7 +4532,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2001,
-  "isbn": "978-972-03358-0-7",
+  "isbn": "972-55-7609-8",
   "language": "pt",
   "pages": 296
  },
@@ -4597,7 +4597,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 1997,
-  "isbn": "978-972-86386-2-7",
+  "isbn": "972-15-6650-0",
   "language": "pt",
   "pages": 238
  },
@@ -4610,7 +4610,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 1991,
-  "isbn": "978-972-84702-2-7",
+  "isbn": "972-55-0523-9",
   "language": "pt",
   "pages": 173
  },
@@ -4636,7 +4636,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 1999,
-  "isbn": "978-972-07441-8-0",
+  "isbn": "972-50-7345-2",
   "language": "pt",
   "pages": 90
  },
@@ -4649,7 +4649,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 1983,
-  "isbn": "978-972-95476-2-1",
+  "isbn": "972-40-2287-0",
   "language": "pt",
   "pages": 320
  },
@@ -4662,7 +4662,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 1995,
-  "isbn": "978-972-11532-6-4",
+  "isbn": "972-50-6719-3",
   "language": "pt",
   "pages": 189
  },
@@ -4688,7 +4688,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 1974,
-  "isbn": "978-972-23225-7-7",
+  "isbn": "972-45-2214-8",
   "language": "pt",
   "pages": 275
  },
@@ -4714,7 +4714,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 1991,
-  "isbn": "978-972-01486-6-7",
+  "isbn": "972-50-9555-3",
   "language": "pt",
   "pages": 305
  },
@@ -4722,7 +4722,7 @@
   "id": 364,
   "workId": "w024",
   "title": "Message",
-  "subtitle": "texto integral",
+  "subtitle": null,
   "slug": "message",
   "publisher": "Harbour Press",
   "place": "London",
@@ -4779,7 +4779,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 1973,
-  "isbn": "978-972-62676-5-2",
+  "isbn": "972-75-2395-1",
   "language": "pt",
   "pages": 296
  },
@@ -4792,7 +4792,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 2007,
-  "isbn": "978-972-76329-0-9",
+  "isbn": "978-972-70-2712-5",
   "language": "pt",
   "pages": 522
  },
@@ -4805,7 +4805,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 2022,
-  "isbn": "978-972-33533-1-0",
+  "isbn": "978-972-75-2610-9",
   "language": "pt",
   "pages": 189
  },
@@ -4818,7 +4818,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 2020,
-  "isbn": "978-972-67157-5-7",
+  "isbn": "978-972-45-6813-3",
   "language": "pt",
   "pages": 312
  },
@@ -4831,7 +4831,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 2012,
-  "isbn": "978-972-82835-0-6",
+  "isbn": "978-972-40-3418-8",
   "language": "pt",
   "pages": 344
  },
@@ -4844,7 +4844,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 2008,
-  "isbn": "978-972-72801-7-9",
+  "isbn": "978-972-35-0946-5",
   "language": "pt",
   "pages": 544
  },
@@ -4857,7 +4857,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 2022,
-  "isbn": "978-972-35285-6-5",
+  "isbn": "978-972-75-8450-5",
   "language": "pt",
   "pages": 198
  },
@@ -4883,7 +4883,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 2016,
-  "isbn": "978-972-14175-4-0",
+  "isbn": "978-972-50-4550-3",
   "language": "pt",
   "pages": 382
  },
@@ -4896,7 +4896,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 2009,
-  "isbn": "978-972-11883-7-2",
+  "isbn": "978-972-45-3350-6",
   "language": "pt",
   "pages": 363
  },
@@ -4909,7 +4909,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2024,
-  "isbn": "978-972-14875-4-3",
+  "isbn": "978-972-55-0725-4",
   "language": "pt",
   "pages": 374
  },
@@ -4935,7 +4935,7 @@
   "publisher": "Ediciones Meseta",
   "place": "Madrid",
   "year": 1988,
-  "isbn": "978-972-75606-5-3",
+  "isbn": "84-85-81213-1",
   "language": "es",
   "pages": 556
  },
@@ -4961,7 +4961,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 2016,
-  "isbn": "978-972-28277-5-1",
+  "isbn": "978-972-15-9505-7",
   "language": "pt",
   "pages": 582
  },
@@ -4974,7 +4974,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 1998,
-  "isbn": "978-972-44272-8-7",
+  "isbn": "972-50-2645-4",
   "language": "pt",
   "pages": 444
  },
@@ -4987,7 +4987,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2013,
-  "isbn": "978-972-22386-8-7",
+  "isbn": "978-972-55-3978-1",
   "language": "pt",
   "pages": 186
  },
@@ -5000,7 +5000,7 @@
   "publisher": "Ediciones Meseta",
   "place": "Madrid",
   "year": 2020,
-  "isbn": "978-972-06625-5-2",
+  "isbn": "978-84-85-67119-9",
   "language": "es",
   "pages": 414
  },
@@ -5013,7 +5013,7 @@
   "publisher": "Éditions du Quai",
   "place": "Paris",
   "year": 2001,
-  "isbn": "978-972-03944-9-1",
+  "isbn": "2-20-857988-7",
   "language": "fr",
   "pages": 281
  },
@@ -5039,7 +5039,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 2011,
-  "isbn": "978-972-50239-2-1",
+  "isbn": "978-972-40-4348-7",
   "language": "pt",
   "pages": 570
  },
@@ -5052,7 +5052,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 2020,
-  "isbn": "978-972-17304-1-0",
+  "isbn": "978-972-75-7733-0",
   "language": "pt",
   "pages": 472
  },
@@ -5065,7 +5065,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 2017,
-  "isbn": "978-972-10195-2-2",
+  "isbn": "978-972-50-2790-5",
   "language": "pt",
   "pages": 334
  },
@@ -5078,7 +5078,7 @@
   "publisher": "Ediciones Meseta",
   "place": "Madrid",
   "year": 2003,
-  "isbn": "978-972-65380-1-1",
+  "isbn": "84-85-12575-4",
   "language": "es",
   "pages": 505
  },
@@ -5104,7 +5104,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 2006,
-  "isbn": "978-972-65456-3-7",
+  "isbn": "972-75-5341-9",
   "language": "pt",
   "pages": 180
  },
@@ -5117,7 +5117,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2002,
-  "isbn": "978-972-57278-6-7",
+  "isbn": "972-55-3918-4",
   "language": "pt",
   "pages": 550
  },
@@ -5130,7 +5130,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 2020,
-  "isbn": "978-972-03418-4-6",
+  "isbn": "978-972-50-4515-2",
   "language": "pt",
   "pages": 197
  },
@@ -5143,7 +5143,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 2022,
-  "isbn": "978-972-19092-6-7",
+  "isbn": "978-972-50-8071-9",
   "language": "pt",
   "pages": 115
  },
@@ -5182,7 +5182,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 2014,
-  "isbn": "978-972-60376-5-1",
+  "isbn": "978-972-70-4029-2",
   "language": "pt",
   "pages": 106
  },
@@ -5208,7 +5208,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 2016,
-  "isbn": "978-972-48778-3-9",
+  "isbn": "978-972-60-3042-3",
   "language": "pt",
   "pages": 189
  },
@@ -5221,7 +5221,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 1996,
-  "isbn": "978-972-53454-6-7",
+  "isbn": "972-80-4283-3",
   "language": "pt",
   "pages": 95
  },
@@ -5234,7 +5234,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 1990,
-  "isbn": "978-972-47751-0-4",
+  "isbn": "972-45-5880-0",
   "language": "pt",
   "pages": 217
  },
@@ -5247,7 +5247,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 2009,
-  "isbn": "978-972-71681-3-2",
+  "isbn": "978-972-80-3227-2",
   "language": "pt",
   "pages": 255
  },
@@ -5260,7 +5260,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 2010,
-  "isbn": "978-972-72919-7-7",
+  "isbn": "978-972-40-1509-5",
   "language": "pt",
   "pages": 181
  },
@@ -5273,7 +5273,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 2019,
-  "isbn": "978-972-95789-5-3",
+  "isbn": "978-972-15-0203-1",
   "language": "pt",
   "pages": 98
  },
@@ -5286,7 +5286,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 2006,
-  "isbn": "978-972-53604-1-5",
+  "isbn": "972-80-3233-1",
   "language": "pt",
   "pages": 273
  },
@@ -5299,7 +5299,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 1995,
-  "isbn": "978-972-54581-5-0",
+  "isbn": "972-75-4002-3",
   "language": "pt",
   "pages": 318
  },
@@ -5312,7 +5312,7 @@
   "publisher": "Livraria Académica Ibérica",
   "place": "Coimbra",
   "year": 1998,
-  "isbn": "978-972-12457-1-6",
+  "isbn": "972-10-7947-2",
   "language": "pt",
   "pages": 61
  },
@@ -5338,7 +5338,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 1999,
-  "isbn": "978-972-47395-7-1",
+  "isbn": "972-50-8357-1",
   "language": "pt",
   "pages": 190
  },
@@ -5364,7 +5364,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 2011,
-  "isbn": "978-972-97029-9-0",
+  "isbn": "978-972-50-4721-7",
   "language": "pt",
   "pages": 79
  },
@@ -5377,7 +5377,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 1975,
-  "isbn": "978-972-68427-2-9",
+  "isbn": "972-15-3341-6",
   "language": "pt",
   "pages": 145
  },
@@ -5390,7 +5390,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 2018,
-  "isbn": "978-972-65155-5-5",
+  "isbn": "978-972-15-0044-0",
   "language": "pt",
   "pages": 309
  },
@@ -5403,7 +5403,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 1999,
-  "isbn": "978-972-70474-8-2",
+  "isbn": "972-45-3694-7",
   "language": "pt",
   "pages": 229
  },
@@ -5416,7 +5416,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 1994,
-  "isbn": "978-972-88542-9-4",
+  "isbn": "972-75-3698-0",
   "language": "pt",
   "pages": 171
  },
@@ -5442,7 +5442,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 1974,
-  "isbn": "978-972-52421-1-7",
+  "isbn": "972-45-8741-X",
   "language": "pt",
   "pages": 290
  },
@@ -5481,7 +5481,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 1999,
-  "isbn": "978-972-36576-0-9",
+  "isbn": "972-40-2705-8",
   "language": "pt",
   "pages": 201
  },
@@ -5494,7 +5494,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 2011,
-  "isbn": "978-972-94133-7-7",
+  "isbn": "978-972-65-5473-8",
   "language": "pt",
   "pages": 237
  },
@@ -5507,7 +5507,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 1977,
-  "isbn": "978-972-36236-4-2",
+  "isbn": "972-70-6467-1",
   "language": "pt",
   "pages": 164
  },
@@ -5533,7 +5533,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 1991,
-  "isbn": "978-972-74601-1-3",
+  "isbn": "972-50-6352-X",
   "language": "pt",
   "pages": 177
  },
@@ -5559,7 +5559,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 1993,
-  "isbn": "978-972-88297-9-7",
+  "isbn": "972-45-5263-2",
   "language": "pt",
   "pages": 298
  },
@@ -5572,7 +5572,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 1976,
-  "isbn": "978-972-74822-5-2",
+  "isbn": "972-45-5094-X",
   "language": "pt",
   "pages": 143
  },
@@ -5585,7 +5585,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 2010,
-  "isbn": "978-972-69531-7-3",
+  "isbn": "978-972-60-0665-7",
   "language": "pt",
   "pages": 260
  },
@@ -5598,7 +5598,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 2009,
-  "isbn": "978-972-15150-3-1",
+  "isbn": "978-972-80-1682-1",
   "language": "pt",
   "pages": 270
  },
@@ -5611,7 +5611,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 2013,
-  "isbn": "978-972-35756-7-5",
+  "isbn": "978-972-45-0800-9",
   "language": "pt",
   "pages": 211
  },
@@ -5632,12 +5632,12 @@
   "id": 434,
   "workId": "w029",
   "title": "35 Sonnets",
-  "subtitle": "edição escolar",
+  "subtitle": null,
   "slug": "35-sonnets",
   "publisher": "Harbour Press",
   "place": "London",
   "year": 2018,
-  "isbn": "978-972-73808-8-6",
+  "isbn": "978-0-25-686258-4",
   "language": "en",
   "pages": 244
  },
@@ -5645,7 +5645,7 @@
   "id": 435,
   "workId": "w029",
   "title": "35 Sonnets",
-  "subtitle": "edição escolar",
+  "subtitle": null,
   "slug": "35-sonnets",
   "publisher": "Northgate Books",
   "place": "New York",
@@ -5663,7 +5663,7 @@
   "publisher": "Northgate Books",
   "place": "New York",
   "year": 2020,
-  "isbn": "978-972-44254-1-2",
+  "isbn": "978-1-30-585348-5",
   "language": "en",
   "pages": 272
  },
@@ -5676,7 +5676,7 @@
   "publisher": "Harbour Press",
   "place": "London",
   "year": 2022,
-  "isbn": "978-972-50802-8-3",
+  "isbn": "978-0-25-623553-1",
   "language": "en",
   "pages": 171
  },
@@ -5702,7 +5702,7 @@
   "publisher": "Northgate Books",
   "place": "New York",
   "year": 2013,
-  "isbn": "978-972-86622-1-9",
+  "isbn": "978-1-30-734194-2",
   "language": "en",
   "pages": 235
  },
@@ -5728,7 +5728,7 @@
   "publisher": "Harbour Press",
   "place": "London",
   "year": 2018,
-  "isbn": "978-972-64069-8-3",
+  "isbn": "978-0-25-817276-6",
   "language": "en",
   "pages": 172
  },
@@ -5741,7 +5741,7 @@
   "publisher": "Northgate Books",
   "place": "New York",
   "year": 1994,
-  "isbn": "978-972-04940-0-9",
+  "isbn": "1-30-436445-3",
   "language": "en",
   "pages": 306
  },
@@ -5780,7 +5780,7 @@
   "publisher": "Livraria Académica Ibérica",
   "place": "Coimbra",
   "year": 1989,
-  "isbn": "978-972-04795-8-7",
+  "isbn": "972-10-1738-8",
   "language": "pt",
   "pages": 172
  },
@@ -5793,7 +5793,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 2024,
-  "isbn": "978-972-35699-2-6",
+  "isbn": "978-972-15-1335-8",
   "language": "pt",
   "pages": 309
  },
@@ -5845,7 +5845,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 2006,
-  "isbn": "978-972-00918-1-9",
+  "isbn": "972-75-2484-2",
   "language": "pt",
   "pages": 182
  },
@@ -5910,7 +5910,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 1973,
-  "isbn": "978-972-50512-7-6",
+  "isbn": "972-70-5155-3",
   "language": "pt",
   "pages": 620
  },
@@ -5936,7 +5936,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 1981,
-  "isbn": "978-972-15403-7-8",
+  "isbn": "972-65-4197-2",
   "language": "pt",
   "pages": 620
  },
@@ -5949,7 +5949,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2015,
-  "isbn": "978-972-21855-3-0",
+  "isbn": "978-972-55-9561-9",
   "language": "pt",
   "pages": 369
  },
@@ -6001,7 +6001,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 2004,
-  "isbn": "978-972-30980-6-8",
+  "isbn": "972-50-8369-5",
   "language": "pt",
   "pages": 592
  },
@@ -6014,7 +6014,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 1988,
-  "isbn": "978-972-43311-1-9",
+  "isbn": "972-60-9307-4",
   "language": "pt",
   "pages": 299
  },
@@ -6027,7 +6027,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 1976,
-  "isbn": "978-972-22526-7-6",
+  "isbn": "972-50-3865-7",
   "language": "pt",
   "pages": 378
  },
@@ -6040,7 +6040,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2021,
-  "isbn": "978-972-16550-1-0",
+  "isbn": "978-972-55-6647-3",
   "language": "pt",
   "pages": 180
  },
@@ -6079,7 +6079,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2024,
-  "isbn": "978-972-47301-9-6",
+  "isbn": "978-972-55-4986-5",
   "language": "pt",
   "pages": 529
  },
@@ -6092,7 +6092,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 2013,
-  "isbn": "978-972-92412-1-5",
+  "isbn": "978-972-65-7081-3",
   "language": "pt",
   "pages": 619
  },
@@ -6100,7 +6100,7 @@
   "id": 470,
   "workId": "w032",
   "title": "As Pupilas do Senhor Reitor",
-  "subtitle": "edição comemorativa",
+  "subtitle": null,
   "slug": "as-pupilas-do-senhor-reitor",
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
@@ -6170,7 +6170,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 2021,
-  "isbn": "978-972-53036-0-3",
+  "isbn": "978-972-45-2652-2",
   "language": "pt",
   "pages": 604
  },
@@ -6183,7 +6183,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 1977,
-  "isbn": "978-972-31163-4-2",
+  "isbn": "972-75-6922-6",
   "language": "pt",
   "pages": 608
  },
@@ -6209,7 +6209,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 1984,
-  "isbn": "978-972-68699-5-5",
+  "isbn": "972-50-1468-5",
   "language": "pt",
   "pages": 445
  },
@@ -6261,7 +6261,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 1994,
-  "isbn": "978-972-98244-1-8",
+  "isbn": "972-35-5001-6",
   "language": "pt",
   "pages": 463
  },
@@ -6287,7 +6287,7 @@
   "publisher": "Livraria Académica Ibérica",
   "place": "Coimbra",
   "year": 2000,
-  "isbn": "978-972-60813-5-7",
+  "isbn": "972-10-6621-4",
   "language": "pt",
   "pages": 599
  },
@@ -6326,7 +6326,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 1998,
-  "isbn": "978-972-16505-2-7",
+  "isbn": "972-50-1817-6",
   "language": "pt",
   "pages": 304
  },
@@ -6417,7 +6417,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 2014,
-  "isbn": "978-972-11826-9-1",
+  "isbn": "978-972-15-9020-5",
   "language": "pt",
   "pages": 468
  },
@@ -6456,7 +6456,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 2021,
-  "isbn": "978-972-99037-3-1",
+  "isbn": "978-972-50-0338-1",
   "language": "pt",
   "pages": 445
  },
@@ -6495,7 +6495,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2002,
-  "isbn": "978-972-08018-9-0",
+  "isbn": "972-55-0141-1",
   "language": "pt",
   "pages": 526
  },
@@ -6508,7 +6508,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 2012,
-  "isbn": "978-972-66868-0-4",
+  "isbn": "978-972-60-4506-9",
   "language": "pt",
   "pages": 262
  },
@@ -6521,7 +6521,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 1992,
-  "isbn": "978-972-27066-1-2",
+  "isbn": "972-60-0507-8",
   "language": "pt",
   "pages": 360
  },
@@ -6534,7 +6534,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 2009,
-  "isbn": "978-972-96496-8-4",
+  "isbn": "978-972-40-7829-8",
   "language": "pt",
   "pages": 486
  },
@@ -6586,7 +6586,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 2007,
-  "isbn": "978-972-66207-5-4",
+  "isbn": "978-972-80-3856-4",
   "language": "pt",
   "pages": 231
  },
@@ -6599,7 +6599,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 2009,
-  "isbn": "978-972-40497-8-6",
+  "isbn": "978-972-50-1667-1",
   "language": "pt",
   "pages": 393
  },
@@ -6612,7 +6612,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 2023,
-  "isbn": "978-972-78233-0-7",
+  "isbn": "978-972-70-7108-1",
   "language": "pt",
   "pages": 320
  },
@@ -6651,7 +6651,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 1972,
-  "isbn": "978-972-25298-9-1",
+  "isbn": "972-60-2814-0",
   "language": "pt",
   "pages": 397
  },
@@ -6664,7 +6664,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 1997,
-  "isbn": "978-972-44711-9-8",
+  "isbn": "972-75-2889-9",
   "language": "pt",
   "pages": 329
  },
@@ -6716,7 +6716,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 2018,
-  "isbn": "978-972-18243-8-6",
+  "isbn": "978-972-70-2431-5",
   "language": "pt",
   "pages": 599
  },
@@ -6729,7 +6729,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 2004,
-  "isbn": "978-972-86973-3-4",
+  "isbn": "972-40-2610-8",
   "language": "pt",
   "pages": 283
  },
@@ -6755,7 +6755,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 2014,
-  "isbn": "978-972-99060-5-3",
+  "isbn": "978-972-70-7611-6",
   "language": "pt",
   "pages": 283
  },
@@ -6781,7 +6781,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 1989,
-  "isbn": "978-972-93835-2-6",
+  "isbn": "972-70-9126-1",
   "language": "pt",
   "pages": 401
  },
@@ -6807,7 +6807,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 2008,
-  "isbn": "978-972-54869-1-7",
+  "isbn": "978-972-60-7231-7",
   "language": "pt",
   "pages": 317
  },
@@ -6859,7 +6859,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 1976,
-  "isbn": "978-972-23081-7-5",
+  "isbn": "972-40-5531-0",
   "language": "pt",
   "pages": 196
  },
@@ -6898,7 +6898,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 1993,
-  "isbn": "978-972-42162-7-0",
+  "isbn": "972-65-6371-2",
   "language": "pt",
   "pages": 217
  },
@@ -6911,7 +6911,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 1978,
-  "isbn": "978-972-17988-8-5",
+  "isbn": "972-15-2594-4",
   "language": "pt",
   "pages": 267
  },
@@ -6924,7 +6924,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 2006,
-  "isbn": "978-972-85267-0-2",
+  "isbn": "972-75-0992-4",
   "language": "pt",
   "pages": 141
  },
@@ -6937,7 +6937,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 2017,
-  "isbn": "978-972-82213-3-1",
+  "isbn": "978-972-60-7048-1",
   "language": "pt",
   "pages": 207
  },
@@ -6976,7 +6976,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 2013,
-  "isbn": "978-972-49123-3-2",
+  "isbn": "978-972-60-3011-9",
   "language": "pt",
   "pages": 282
  },
@@ -6989,7 +6989,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 2000,
-  "isbn": "978-972-04714-2-0",
+  "isbn": "972-45-7535-7",
   "language": "pt",
   "pages": 90
  },
@@ -7002,7 +7002,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 2006,
-  "isbn": "978-972-88389-7-3",
+  "isbn": "972-80-5641-9",
   "language": "pt",
   "pages": 160
  },
@@ -7015,7 +7015,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 1979,
-  "isbn": "978-972-38811-2-7",
+  "isbn": "972-40-1613-7",
   "language": "pt",
   "pages": 126
  },
@@ -7041,7 +7041,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 2007,
-  "isbn": "978-972-06421-7-2",
+  "isbn": "978-972-15-3999-0",
   "language": "pt",
   "pages": 137
  },
@@ -7067,7 +7067,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 2010,
-  "isbn": "978-972-49336-3-4",
+  "isbn": "978-972-70-4431-3",
   "language": "pt",
   "pages": 301
  },
@@ -7080,7 +7080,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 1981,
-  "isbn": "978-972-96452-9-7",
+  "isbn": "972-80-3575-6",
   "language": "pt",
   "pages": 227
  },
@@ -7093,7 +7093,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 1988,
-  "isbn": "978-972-38063-4-2",
+  "isbn": "972-45-3837-0",
   "language": "pt",
   "pages": 67
  },
@@ -7106,7 +7106,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 2001,
-  "isbn": "978-972-94440-5-0",
+  "isbn": "972-65-3485-2",
   "language": "pt",
   "pages": 310
  },
@@ -7132,7 +7132,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2007,
-  "isbn": "978-972-35348-3-2",
+  "isbn": "978-972-55-5557-6",
   "language": "pt",
   "pages": 161
  },
@@ -7145,7 +7145,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 2000,
-  "isbn": "978-972-04780-8-5",
+  "isbn": "972-40-4601-X",
   "language": "pt",
   "pages": 257
  },
@@ -7197,7 +7197,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 1979,
-  "isbn": "978-972-94575-8-6",
+  "isbn": "972-70-8839-2",
   "language": "pt",
   "pages": 147
  },
@@ -7210,7 +7210,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 1974,
-  "isbn": "978-972-59361-2-2",
+  "isbn": "972-70-2351-7",
   "language": "pt",
   "pages": 147
  },
@@ -7223,7 +7223,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 1976,
-  "isbn": "978-972-83289-9-3",
+  "isbn": "972-15-9125-4",
   "language": "pt",
   "pages": 201
  },
@@ -7236,7 +7236,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2010,
-  "isbn": "978-972-80492-3-2",
+  "isbn": "978-972-55-6881-1",
   "language": "pt",
   "pages": 130
  },
@@ -7262,7 +7262,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 2018,
-  "isbn": "978-972-74419-9-0",
+  "isbn": "978-972-70-8546-0",
   "language": "pt",
   "pages": 209
  },
@@ -7275,7 +7275,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 1977,
-  "isbn": "978-972-53099-0-2",
+  "isbn": "972-70-8322-6",
   "language": "pt",
   "pages": 167
  },
@@ -7288,7 +7288,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 1976,
-  "isbn": "978-972-68066-6-0",
+  "isbn": "972-45-0543-X",
   "language": "pt",
   "pages": 84
  },
@@ -7301,7 +7301,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 2004,
-  "isbn": "978-972-04042-0-6",
+  "isbn": "972-70-4450-6",
   "language": "pt",
   "pages": 273
  },
@@ -7327,7 +7327,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 1996,
-  "isbn": "978-972-11514-6-8",
+  "isbn": "972-40-4091-7",
   "language": "pt",
   "pages": 99
  },
@@ -7353,7 +7353,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 1990,
-  "isbn": "978-972-15053-5-3",
+  "isbn": "972-70-5170-7",
   "language": "pt",
   "pages": 124
  },
@@ -7366,7 +7366,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 1992,
-  "isbn": "978-972-53389-8-8",
+  "isbn": "972-35-7320-2",
   "language": "pt",
   "pages": 184
  },
@@ -7392,7 +7392,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 2008,
-  "isbn": "978-972-25575-3-5",
+  "isbn": "978-972-80-7859-1",
   "language": "pt",
   "pages": 159
  },
@@ -7405,7 +7405,7 @@
   "publisher": "Livraria Académica Ibérica",
   "place": "Coimbra",
   "year": 2009,
-  "isbn": "978-972-08646-6-6",
+  "isbn": "978-972-10-7650-1",
   "language": "pt",
   "pages": 253
  },
@@ -7418,7 +7418,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 2007,
-  "isbn": "978-972-23832-0-2",
+  "isbn": "978-972-70-7931-5",
   "language": "pt",
   "pages": 164
  },
@@ -7431,7 +7431,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 2021,
-  "isbn": "978-972-70691-6-3",
+  "isbn": "978-972-80-1106-2",
   "language": "pt",
   "pages": 330
  },
@@ -7444,7 +7444,7 @@
   "publisher": "Livraria Académica Ibérica",
   "place": "Coimbra",
   "year": 1984,
-  "isbn": "978-972-02065-4-1",
+  "isbn": "972-10-6676-1",
   "language": "pt",
   "pages": 234
  },
@@ -7470,7 +7470,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2021,
-  "isbn": "978-972-60998-8-8",
+  "isbn": "978-972-55-5869-0",
   "language": "pt",
   "pages": 205
  },
@@ -7496,7 +7496,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 1989,
-  "isbn": "978-972-72033-3-8",
+  "isbn": "972-65-3171-3",
   "language": "pt",
   "pages": 281
  },
@@ -7522,7 +7522,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 2002,
-  "isbn": "978-972-77703-2-8",
+  "isbn": "972-15-3274-6",
   "language": "pt",
   "pages": 213
  },
@@ -7535,7 +7535,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 2000,
-  "isbn": "978-972-09207-0-6",
+  "isbn": "972-60-4319-0",
   "language": "pt",
   "pages": 318
  },
@@ -7548,7 +7548,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 2002,
-  "isbn": "978-972-85194-3-8",
+  "isbn": "972-80-4738-X",
   "language": "pt",
   "pages": 192
  },
@@ -7561,7 +7561,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 2005,
-  "isbn": "978-972-34864-2-1",
+  "isbn": "972-40-4182-4",
   "language": "pt",
   "pages": 163
  },
@@ -7574,7 +7574,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 1989,
-  "isbn": "978-972-67891-1-6",
+  "isbn": "972-15-4280-6",
   "language": "pt",
   "pages": 122
  },
@@ -7639,7 +7639,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 1989,
-  "isbn": "978-972-53379-9-8",
+  "isbn": "972-45-4444-3",
   "language": "pt",
   "pages": 183
  },
@@ -7665,7 +7665,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 1981,
-  "isbn": "978-972-98450-0-0",
+  "isbn": "972-50-2306-4",
   "language": "pt",
   "pages": 557
  },
@@ -7691,7 +7691,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 1998,
-  "isbn": "978-972-29153-2-8",
+  "isbn": "972-50-5064-9",
   "language": "pt",
   "pages": 266
  },
@@ -7730,7 +7730,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 1987,
-  "isbn": "978-972-79133-2-9",
+  "isbn": "972-65-7346-7",
   "language": "pt",
   "pages": 363
  },
@@ -7743,7 +7743,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 2008,
-  "isbn": "978-972-04736-1-5",
+  "isbn": "978-972-75-2974-2",
   "language": "pt",
   "pages": 357
  },
@@ -7795,7 +7795,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 2011,
-  "isbn": "978-972-04192-9-3",
+  "isbn": "978-972-35-6245-3",
   "language": "pt",
   "pages": 337
  },
@@ -7899,7 +7899,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 2022,
-  "isbn": "978-972-93868-4-8",
+  "isbn": "978-972-80-2696-7",
   "language": "pt",
   "pages": 151
  },
@@ -7912,7 +7912,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 1987,
-  "isbn": "978-972-66800-1-7",
+  "isbn": "972-60-2763-2",
   "language": "pt",
   "pages": 170
  },
@@ -7938,7 +7938,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 1985,
-  "isbn": "978-972-76463-9-5",
+  "isbn": "972-45-5597-6",
   "language": "pt",
   "pages": 163
  },
@@ -7977,7 +7977,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 1972,
-  "isbn": "978-972-42846-6-8",
+  "isbn": "972-75-6118-7",
   "language": "pt",
   "pages": 120
  },
@@ -8042,7 +8042,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 1995,
-  "isbn": "978-972-16663-2-0",
+  "isbn": "972-35-7248-6",
   "language": "pt",
   "pages": 143
  },
@@ -8055,7 +8055,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 1972,
-  "isbn": "978-972-23044-8-1",
+  "isbn": "972-50-6957-9",
   "language": "pt",
   "pages": 124
  },
@@ -8146,7 +8146,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 1972,
-  "isbn": "978-972-59264-7-5",
+  "isbn": "972-80-3489-X",
   "language": "pt",
   "pages": 228
  },
@@ -8159,7 +8159,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 1987,
-  "isbn": "978-972-87034-6-2",
+  "isbn": "972-50-1475-8",
   "language": "pt",
   "pages": 102
  },
@@ -8185,7 +8185,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 1975,
-  "isbn": "978-972-99246-9-9",
+  "isbn": "972-75-1302-6",
   "language": "pt",
   "pages": 307
  },
@@ -8289,7 +8289,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 2019,
-  "isbn": "978-972-68683-7-8",
+  "isbn": "978-972-35-3217-3",
   "language": "pt",
   "pages": 256
  },
@@ -8432,7 +8432,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 1988,
-  "isbn": "978-972-78266-0-5",
+  "isbn": "972-45-0786-6",
   "language": "pt",
   "pages": 606
  },
@@ -8510,7 +8510,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 1980,
-  "isbn": "978-972-50082-6-3",
+  "isbn": "972-40-1631-5",
   "language": "pt",
   "pages": 542
  },
@@ -8562,7 +8562,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 2020,
-  "isbn": "978-972-17833-4-8",
+  "isbn": "978-972-60-8880-6",
   "language": "pt",
   "pages": 574
  },
@@ -8692,7 +8692,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 1979,
-  "isbn": "978-972-55783-3-9",
+  "isbn": "972-70-1523-9",
   "language": "pt",
   "pages": 414
  },
@@ -8700,7 +8700,7 @@
   "id": 670,
   "workId": "w048",
   "title": "Eurico, o Presbítero",
-  "subtitle": "edição crítica",
+  "subtitle": null,
   "slug": "eurico-o-presbitero",
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
@@ -8757,7 +8757,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 2006,
-  "isbn": "978-972-48628-8-0",
+  "isbn": "972-40-1307-3",
   "language": "pt",
   "pages": 210
  },
@@ -8770,7 +8770,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 2023,
-  "isbn": "978-972-93014-2-1",
+  "isbn": "978-972-40-7572-3",
   "language": "pt",
   "pages": 320
  },
@@ -8796,7 +8796,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 1987,
-  "isbn": "978-972-01410-8-8",
+  "isbn": "972-70-8491-5",
   "language": "pt",
   "pages": 425
  },
@@ -8809,7 +8809,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 1996,
-  "isbn": "978-972-52073-5-2",
+  "isbn": "972-40-6963-X",
   "language": "pt",
   "pages": 563
  },
@@ -8874,7 +8874,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 2005,
-  "isbn": "978-972-98841-2-2",
+  "isbn": "972-75-5835-6",
   "language": "pt",
   "pages": 295
  },
@@ -8900,7 +8900,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 2022,
-  "isbn": "978-972-08962-7-8",
+  "isbn": "978-972-50-3994-6",
   "language": "pt",
   "pages": 433
  },
@@ -8913,7 +8913,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 2010,
-  "isbn": "978-972-10284-1-8",
+  "isbn": "978-972-15-2099-8",
   "language": "pt",
   "pages": 268
  },
@@ -8965,7 +8965,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 1976,
-  "isbn": "978-972-98861-7-1",
+  "isbn": "972-65-4482-3",
   "language": "pt",
   "pages": 590
  },
@@ -8978,7 +8978,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 1995,
-  "isbn": "978-972-39814-4-5",
+  "isbn": "972-50-0005-6",
   "language": "pt",
   "pages": 251
  },
@@ -9004,7 +9004,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 1973,
-  "isbn": "978-972-99516-3-3",
+  "isbn": "972-75-6719-3",
   "language": "pt",
   "pages": 281
  },
@@ -9082,7 +9082,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 1999,
-  "isbn": "978-972-50714-5-8",
+  "isbn": "972-75-7997-3",
   "language": "pt",
   "pages": 124
  },
@@ -9095,7 +9095,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 1990,
-  "isbn": "978-972-34883-9-5",
+  "isbn": "972-70-1651-0",
   "language": "pt",
   "pages": 197
  },
@@ -9121,7 +9121,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 1985,
-  "isbn": "978-972-04400-9-9",
+  "isbn": "972-70-6308-X",
   "language": "pt",
   "pages": 242
  },
@@ -9134,7 +9134,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 2002,
-  "isbn": "978-972-42695-2-8",
+  "isbn": "972-70-2002-X",
   "language": "pt",
   "pages": 147
  },
@@ -9173,7 +9173,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 1990,
-  "isbn": "978-972-65546-2-2",
+  "isbn": "972-70-6961-4",
   "language": "pt",
   "pages": 249
  },
@@ -9225,7 +9225,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 1997,
-  "isbn": "978-972-11966-6-7",
+  "isbn": "972-15-9679-5",
   "language": "pt",
   "pages": 189
  },
@@ -9251,7 +9251,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 1999,
-  "isbn": "978-972-36060-6-5",
+  "isbn": "972-40-5907-3",
   "language": "pt",
   "pages": 568
  },
@@ -9329,7 +9329,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 2010,
-  "isbn": "978-972-85126-0-6",
+  "isbn": "978-972-80-1343-1",
   "language": "pt",
   "pages": 265
  },
@@ -9355,7 +9355,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2020,
-  "isbn": "978-972-65757-4-0",
+  "isbn": "978-972-55-3256-0",
   "language": "pt",
   "pages": 203
  },
@@ -9368,7 +9368,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 1979,
-  "isbn": "978-972-12185-2-9",
+  "isbn": "972-35-2339-6",
   "language": "pt",
   "pages": 207
  },
@@ -9381,7 +9381,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 1986,
-  "isbn": "978-972-09005-5-5",
+  "isbn": "972-15-4057-9",
   "language": "pt",
   "pages": 482
  },
@@ -9407,7 +9407,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 1987,
-  "isbn": "978-972-66257-4-2",
+  "isbn": "972-15-9643-4",
   "language": "pt",
   "pages": 363
  },
@@ -9420,7 +9420,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 2019,
-  "isbn": "978-972-95347-8-2",
+  "isbn": "978-972-70-2802-3",
   "language": "pt",
   "pages": 299
  },
@@ -9433,7 +9433,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 1983,
-  "isbn": "978-972-30800-3-2",
+  "isbn": "972-60-0105-6",
   "language": "pt",
   "pages": 406
  },
@@ -9446,7 +9446,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 2022,
-  "isbn": "978-972-03279-6-3",
+  "isbn": "978-972-40-3540-6",
   "language": "pt",
   "pages": 350
  },
@@ -9485,7 +9485,7 @@
   "publisher": "Livraria Académica Ibérica",
   "place": "Coimbra",
   "year": 2019,
-  "isbn": "978-972-17386-7-6",
+  "isbn": "978-972-10-2863-0",
   "language": "pt",
   "pages": 742
  },
@@ -9511,7 +9511,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 1983,
-  "isbn": "978-972-63485-1-1",
+  "isbn": "972-55-3894-3",
   "language": "pt",
   "pages": 246
  },
@@ -9550,7 +9550,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 2007,
-  "isbn": "978-972-74523-3-0",
+  "isbn": "978-972-65-1269-1",
   "language": "pt",
   "pages": 732
  },
@@ -9641,7 +9641,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 1982,
-  "isbn": "978-972-13414-9-4",
+  "isbn": "972-15-3216-9",
   "language": "pt",
   "pages": 220
  },
@@ -9667,7 +9667,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 1984,
-  "isbn": "978-972-74525-8-3",
+  "isbn": "972-55-7631-4",
   "language": "pt",
   "pages": 281
  },
@@ -9693,7 +9693,7 @@
   "publisher": "Livraria Académica Ibérica",
   "place": "Coimbra",
   "year": 2014,
-  "isbn": "978-972-92609-5-7",
+  "isbn": "978-972-10-0348-4",
   "language": "pt",
   "pages": 143
  },
@@ -9706,7 +9706,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 1992,
-  "isbn": "978-972-83751-7-1",
+  "isbn": "972-45-3650-5",
   "language": "pt",
   "pages": 123
  },
@@ -9719,7 +9719,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 1985,
-  "isbn": "978-972-61507-3-2",
+  "isbn": "972-50-4043-0",
   "language": "pt",
   "pages": 266
  },
@@ -9745,7 +9745,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 1976,
-  "isbn": "978-972-82923-9-3",
+  "isbn": "972-50-1961-X",
   "language": "pt",
   "pages": 110
  },
@@ -9758,7 +9758,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 1984,
-  "isbn": "978-972-94673-0-1",
+  "isbn": "972-15-6169-X",
   "language": "pt",
   "pages": 318
  },
@@ -9771,7 +9771,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 2016,
-  "isbn": "978-972-31818-1-4",
+  "isbn": "978-972-45-3474-9",
   "language": "pt",
   "pages": 143
  },
@@ -9784,7 +9784,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 1983,
-  "isbn": "978-972-07742-8-6",
+  "isbn": "972-70-8232-7",
   "language": "pt",
   "pages": 166
  },
@@ -9797,7 +9797,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 2007,
-  "isbn": "978-972-64212-7-6",
+  "isbn": "978-972-80-4630-9",
   "language": "pt",
   "pages": 160
  },
@@ -9810,7 +9810,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 1981,
-  "isbn": "978-972-56249-5-1",
+  "isbn": "972-70-6574-0",
   "language": "pt",
   "pages": 134
  },
@@ -9836,7 +9836,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 2019,
-  "isbn": "978-972-14834-2-2",
+  "isbn": "978-972-75-8884-8",
   "language": "pt",
   "pages": 138
  },
@@ -9849,7 +9849,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 2020,
-  "isbn": "978-972-27453-5-2",
+  "isbn": "978-972-45-2002-5",
   "language": "pt",
   "pages": 265
  },
@@ -9862,7 +9862,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 2022,
-  "isbn": "978-972-84204-7-5",
+  "isbn": "978-972-65-6973-2",
   "language": "pt",
   "pages": 254
  },
@@ -9875,7 +9875,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 1998,
-  "isbn": "978-972-32842-6-3",
+  "isbn": "972-70-0455-5",
   "language": "pt",
   "pages": 222
  },
@@ -9940,7 +9940,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2001,
-  "isbn": "978-972-05690-4-2",
+  "isbn": "972-55-6962-8",
   "language": "pt",
   "pages": 304
  },
@@ -10005,7 +10005,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 1991,
-  "isbn": "978-972-56841-0-8",
+  "isbn": "972-60-3137-0",
   "language": "pt",
   "pages": 187
  },
@@ -10018,7 +10018,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 1983,
-  "isbn": "978-972-36151-9-7",
+  "isbn": "972-45-9722-9",
   "language": "pt",
   "pages": 103
  },
@@ -10057,7 +10057,7 @@
   "publisher": "Livraria Académica Ibérica",
   "place": "Coimbra",
   "year": 2022,
-  "isbn": "978-972-12146-1-3",
+  "isbn": "978-972-10-4678-8",
   "language": "pt",
   "pages": 354
  },
@@ -10096,7 +10096,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 1986,
-  "isbn": "978-972-59389-1-1",
+  "isbn": "972-55-7413-3",
   "language": "pt",
   "pages": 70
  },
@@ -10109,7 +10109,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2009,
-  "isbn": "978-972-60934-0-4",
+  "isbn": "978-972-55-9275-5",
   "language": "pt",
   "pages": 170
  },
@@ -10122,7 +10122,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 2017,
-  "isbn": "978-972-30079-2-3",
+  "isbn": "978-972-80-3304-0",
   "language": "pt",
   "pages": 202
  },
@@ -10148,7 +10148,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 1990,
-  "isbn": "978-972-71210-2-1",
+  "isbn": "972-80-5290-1",
   "language": "pt",
   "pages": 168
  },
@@ -10200,7 +10200,7 @@
   "publisher": "Livraria Académica Ibérica",
   "place": "Coimbra",
   "year": 2006,
-  "isbn": "978-972-84617-5-1",
+  "isbn": "972-10-2214-4",
   "language": "pt",
   "pages": 184
  },
@@ -10252,7 +10252,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2007,
-  "isbn": "978-972-98286-9-0",
+  "isbn": "978-972-55-5583-5",
   "language": "pt",
   "pages": 91
  },
@@ -10278,7 +10278,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 1984,
-  "isbn": "978-972-44265-9-4",
+  "isbn": "972-65-9344-1",
   "language": "pt",
   "pages": 164
  },
@@ -10364,9 +10364,9 @@
   "id": 798,
   "workId": "w058",
   "title": "Auto da Barca do Inferno",
-  "subtitle": "edição comemorativa",
+  "subtitle": null,
   "slug": "auto-da-barca-do-inferno",
-  "publisher": "Editora Ilha Verde",
+  "publisher": "Tipografia da Ilha Verde",
   "place": "Ponta Delgada",
   "year": 1837,
   "isbn": null,
@@ -10395,7 +10395,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2011,
-  "isbn": "978-972-20201-4-5",
+  "isbn": "978-972-55-4088-6",
   "language": "pt",
   "pages": 103
  },
@@ -10473,7 +10473,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 2019,
-  "isbn": "978-972-94949-5-6",
+  "isbn": "978-972-45-4831-9",
   "language": "pt",
   "pages": 119
  },
@@ -10499,7 +10499,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 1982,
-  "isbn": "978-972-85867-4-4",
+  "isbn": "972-40-9643-2",
   "language": "pt",
   "pages": 115
  },
@@ -10564,7 +10564,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 1978,
-  "isbn": "978-972-94132-0-9",
+  "isbn": "972-55-1540-4",
   "language": "pt",
   "pages": 159
  },
@@ -10616,7 +10616,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 1986,
-  "isbn": "978-972-53380-2-5",
+  "isbn": "972-50-6829-7",
   "language": "pt",
   "pages": 163
  },
@@ -10655,7 +10655,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 1981,
-  "isbn": "978-972-48744-1-8",
+  "isbn": "972-15-5576-2",
   "language": "pt",
   "pages": 75
  },
@@ -10689,7 +10689,7 @@
   "id": 823,
   "workId": "w059",
   "title": "Auto da Índia",
-  "subtitle": "edição comemorativa",
+  "subtitle": null,
   "slug": "auto-da-india",
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
@@ -10720,7 +10720,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 2008,
-  "isbn": "978-972-68822-2-0",
+  "isbn": "978-972-40-3746-2",
   "language": "pt",
   "pages": 139
  },
@@ -10733,7 +10733,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 2006,
-  "isbn": "978-972-40361-8-2",
+  "isbn": "972-60-9973-0",
   "language": "pt",
   "pages": 101
  },
@@ -10767,7 +10767,7 @@
   "id": 829,
   "workId": "w060",
   "title": "Farsa de Inês Pereira",
-  "subtitle": "edição crítica",
+  "subtitle": null,
   "slug": "farsa-de-ines-pereira",
   "publisher": "Livraria Douro",
   "place": "Porto",
@@ -10811,7 +10811,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 1999,
-  "isbn": "978-972-95827-1-4",
+  "isbn": "972-15-4437-X",
   "language": "pt",
   "pages": 82
  },
@@ -10824,7 +10824,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 2008,
-  "isbn": "978-972-92876-4-0",
+  "isbn": "978-972-80-4573-9",
   "language": "pt",
   "pages": 116
  },
@@ -10837,7 +10837,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 2022,
-  "isbn": "978-972-30861-4-0",
+  "isbn": "978-972-65-3971-1",
   "language": "pt",
   "pages": 82
  },
@@ -10863,7 +10863,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 2000,
-  "isbn": "978-972-04610-8-7",
+  "isbn": "972-50-5869-0",
   "language": "pt",
   "pages": 76
  },
@@ -10876,7 +10876,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 1999,
-  "isbn": "978-972-87262-6-3",
+  "isbn": "972-70-3379-2",
   "language": "pt",
   "pages": 134
  },
@@ -10954,7 +10954,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 1977,
-  "isbn": "978-972-63722-7-1",
+  "isbn": "972-15-0432-7",
   "language": "pt",
   "pages": 143
  },
@@ -10993,7 +10993,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 1984,
-  "isbn": "978-972-97007-8-1",
+  "isbn": "972-40-3477-1",
   "language": "pt",
   "pages": 105
  },
@@ -11058,7 +11058,7 @@
   "publisher": "Ediciones Meseta",
   "place": "Madrid",
   "year": 2008,
-  "isbn": "978-972-83007-8-4",
+  "isbn": "978-84-85-61353-3",
   "language": "es",
   "pages": 155
  },
@@ -11159,7 +11159,7 @@
   "title": "Auto da Alma",
   "subtitle": null,
   "slug": "auto-da-alma",
-  "publisher": "Editora Ilha Verde",
+  "publisher": "Tipografia da Ilha Verde",
   "place": "Ponta Delgada",
   "year": 1807,
   "isbn": null,
@@ -11198,7 +11198,7 @@
   "title": "Auto da Alma",
   "subtitle": null,
   "slug": "auto-da-alma",
-  "publisher": "Casa Editora Tágide",
+  "publisher": "Tipografia Tágide",
   "place": "Lisboa",
   "year": 1839,
   "isbn": null,
@@ -11227,7 +11227,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 1986,
-  "isbn": "978-972-73595-1-6",
+  "isbn": "972-75-2166-5",
   "language": "pt",
   "pages": 127
  },
@@ -11266,7 +11266,7 @@
   "publisher": "Livraria Académica Ibérica",
   "place": "Coimbra",
   "year": 1988,
-  "isbn": "978-972-83034-9-5",
+  "isbn": "972-10-3812-1",
   "language": "pt",
   "pages": 192
  },
@@ -11279,7 +11279,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 2015,
-  "isbn": "978-972-26829-3-0",
+  "isbn": "978-972-60-7055-9",
   "language": "pt",
   "pages": 73
  },
@@ -11305,7 +11305,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 2019,
-  "isbn": "978-972-40993-5-4",
+  "isbn": "978-972-40-7499-3",
   "language": "pt",
   "pages": 429
  },
@@ -11357,7 +11357,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 1989,
-  "isbn": "978-972-31639-4-0",
+  "isbn": "972-65-1829-6",
   "language": "pt",
   "pages": 504
  },
@@ -11370,7 +11370,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 2004,
-  "isbn": "978-972-75097-2-0",
+  "isbn": "972-35-6314-2",
   "language": "pt",
   "pages": 386
  },
@@ -11383,7 +11383,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 1989,
-  "isbn": "978-972-93429-2-9",
+  "isbn": "972-65-6430-1",
   "language": "pt",
   "pages": 251
  },
@@ -11393,7 +11393,7 @@
   "title": "Sermão de Santo António aos Peixes",
   "subtitle": "com introdução e notas",
   "slug": "sermao-de-santo-antonio-aos-peixes",
-  "publisher": "Editorial Gaivota",
+  "publisher": "Tipografia da Gaivota",
   "place": "Lisboa",
   "year": 1843,
   "isbn": null,
@@ -11552,7 +11552,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 2013,
-  "isbn": "978-972-79590-2-0",
+  "isbn": "978-972-50-3977-9",
   "language": "pt",
   "pages": 408
  },
@@ -11562,7 +11562,7 @@
   "title": "Sermão da Sexagésima",
   "subtitle": null,
   "slug": "sermao-da-sexagesima",
-  "publisher": "Edições Planície",
+  "publisher": "Tipografia da Planície",
   "place": "Évora",
   "year": 1849,
   "isbn": null,
@@ -11586,7 +11586,7 @@
   "id": 892,
   "workId": "w065",
   "title": "Sermão da Sexagésima",
-  "subtitle": "edição crítica",
+  "subtitle": null,
   "slug": "sermao-da-sexagesima",
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
@@ -11604,7 +11604,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 1980,
-  "isbn": "978-972-71319-6-9",
+  "isbn": "972-80-8382-3",
   "language": "pt",
   "pages": 62
  },
@@ -11612,9 +11612,9 @@
   "id": 894,
   "workId": "w065",
   "title": "Sermão da Sexagésima",
-  "subtitle": "edição crítica",
+  "subtitle": null,
   "slug": "sermao-da-sexagesima",
-  "publisher": "Edições Atlântico",
+  "publisher": "Tipografia Atlântica",
   "place": "Lisboa",
   "year": 1812,
   "isbn": null,
@@ -11630,7 +11630,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 2003,
-  "isbn": "978-972-21008-9-2",
+  "isbn": "972-35-7635-X",
   "language": "pt",
   "pages": 206
  },
@@ -11640,7 +11640,7 @@
   "title": "Sermões",
   "subtitle": null,
   "slug": "sermoes",
-  "publisher": "Edições Planície",
+  "publisher": "Tipografia da Planície",
   "place": "Évora",
   "year": 1836,
   "isbn": null,
@@ -11731,7 +11731,7 @@
   "title": "Sermões",
   "subtitle": null,
   "slug": "sermoes",
-  "publisher": "Editorial Gaivota",
+  "publisher": "Tipografia da Gaivota",
   "place": "Lisboa",
   "year": 1814,
   "isbn": null,
@@ -11786,7 +11786,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 1981,
-  "isbn": "978-972-91232-9-0",
+  "isbn": "972-50-1017-5",
   "language": "pt",
   "pages": 217
  },
@@ -11799,7 +11799,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 2018,
-  "isbn": "978-972-46171-2-1",
+  "isbn": "978-972-50-2665-6",
   "language": "pt",
   "pages": 358
  },
@@ -11851,7 +11851,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 1980,
-  "isbn": "978-972-08841-4-5",
+  "isbn": "972-15-5032-9",
   "language": "pt",
   "pages": 310
  },
@@ -11864,7 +11864,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2009,
-  "isbn": "978-972-81429-7-1",
+  "isbn": "978-972-55-6958-0",
   "language": "pt",
   "pages": 149
  },
@@ -11916,7 +11916,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 2020,
-  "isbn": "978-972-55474-6-5",
+  "isbn": "978-972-65-8090-4",
   "language": "pt",
   "pages": 147
  },
@@ -11955,7 +11955,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 2010,
-  "isbn": "978-972-33786-7-2",
+  "isbn": "978-972-45-7656-5",
   "language": "pt",
   "pages": 206
  },
@@ -12020,7 +12020,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 2009,
-  "isbn": "978-972-02678-7-0",
+  "isbn": "978-972-70-0738-7",
   "language": "pt",
   "pages": 345
  },
@@ -12098,7 +12098,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 2011,
-  "isbn": "978-972-47947-7-8",
+  "isbn": "978-972-35-9620-5",
   "language": "pt",
   "pages": 706
  },
@@ -12176,7 +12176,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 2009,
-  "isbn": "978-972-95885-3-2",
+  "isbn": "978-972-45-6085-4",
   "language": "pt",
   "pages": 280
  },
@@ -12202,7 +12202,7 @@
   "publisher": "Livraria Académica Ibérica",
   "place": "Coimbra",
   "year": 1980,
-  "isbn": "978-972-13511-8-9",
+  "isbn": "972-10-2655-7",
   "language": "pt",
   "pages": 420
  },
@@ -12215,7 +12215,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 1999,
-  "isbn": "978-972-26881-6-1",
+  "isbn": "972-60-3914-2",
   "language": "pt",
   "pages": 326
  },
@@ -12267,7 +12267,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 2014,
-  "isbn": "978-972-90991-4-4",
+  "isbn": "978-972-40-0784-7",
   "language": "pt",
   "pages": 476
  },
@@ -12280,7 +12280,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 1992,
-  "isbn": "978-972-97968-6-9",
+  "isbn": "972-80-6014-9",
   "language": "pt",
   "pages": 492
  },
@@ -12293,7 +12293,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 1981,
-  "isbn": "978-972-41274-3-9",
+  "isbn": "972-75-2921-6",
   "language": "pt",
   "pages": 232
  },
@@ -12319,7 +12319,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 1992,
-  "isbn": "978-972-23250-7-3",
+  "isbn": "972-55-4867-1",
   "language": "pt",
   "pages": 628
  },
@@ -12358,7 +12358,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 2019,
-  "isbn": "978-972-71691-6-0",
+  "isbn": "978-972-35-6619-2",
   "language": "pt",
   "pages": 343
  },
@@ -12384,7 +12384,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 2021,
-  "isbn": "978-972-35463-8-5",
+  "isbn": "978-972-15-4953-1",
   "language": "pt",
   "pages": 533
  },
@@ -12397,7 +12397,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 2019,
-  "isbn": "978-972-53412-4-7",
+  "isbn": "978-972-40-4579-5",
   "language": "pt",
   "pages": 301
  },
@@ -12462,7 +12462,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 1985,
-  "isbn": "978-972-46275-3-3",
+  "isbn": "972-50-0646-1",
   "language": "pt",
   "pages": 193
  },
@@ -12470,7 +12470,7 @@
   "id": 960,
   "workId": "w072",
   "title": "Peregrinação",
-  "subtitle": "edição comemorativa",
+  "subtitle": null,
   "slug": "peregrinacao",
   "publisher": "Livraria Académica Ibérica",
   "place": "Coimbra",
@@ -12498,7 +12498,7 @@
   "title": "Peregrinação",
   "subtitle": "edição anotada",
   "slug": "peregrinacao",
-  "publisher": "Editorial Gaivota",
+  "publisher": "Tipografia da Gaivota",
   "place": "Lisboa",
   "year": 1809,
   "isbn": null,
@@ -12587,7 +12587,7 @@
   "id": 969,
   "workId": "w072",
   "title": "Peregrinação",
-  "subtitle": "edição comemorativa",
+  "subtitle": null,
   "slug": "peregrinacao",
   "publisher": "Imprensa Minerva",
   "place": "Porto",
@@ -12602,7 +12602,7 @@
   "title": "Rimas",
   "subtitle": null,
   "slug": "rimas",
-  "publisher": "Editora Ilha Verde",
+  "publisher": "Tipografia da Ilha Verde",
   "place": "Ponta Delgada",
   "year": 1844,
   "isbn": null,
@@ -12618,7 +12618,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 1986,
-  "isbn": "978-972-63305-9-2",
+  "isbn": "972-70-4495-6",
   "language": "pt",
   "pages": 86
  },
@@ -12667,7 +12667,7 @@
   "title": "Rimas",
   "subtitle": null,
   "slug": "rimas",
-  "publisher": "Editora Ilha Verde",
+  "publisher": "Tipografia da Ilha Verde",
   "place": "Ponta Delgada",
   "year": 1808,
   "isbn": null,
@@ -12696,7 +12696,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 2008,
-  "isbn": "978-972-05437-6-9",
+  "isbn": "978-972-80-4059-8",
   "language": "pt",
   "pages": 226
  },
@@ -12735,7 +12735,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 1981,
-  "isbn": "978-972-72260-4-7",
+  "isbn": "972-50-6869-6",
   "language": "pt",
   "pages": 183
  },
@@ -12800,7 +12800,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 1996,
-  "isbn": "978-972-32943-8-5",
+  "isbn": "972-55-3613-4",
   "language": "pt",
   "pages": 277
  },
@@ -12865,7 +12865,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 2018,
-  "isbn": "978-972-40580-6-1",
+  "isbn": "978-972-75-0108-3",
   "language": "pt",
   "pages": 400
  },
@@ -12917,7 +12917,7 @@
   "publisher": "Livraria Académica Ibérica",
   "place": "Coimbra",
   "year": 2017,
-  "isbn": "978-972-77806-0-0",
+  "isbn": "978-972-10-1797-9",
   "language": "pt",
   "pages": 411
  },
@@ -12930,7 +12930,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 2001,
-  "isbn": "978-972-24266-9-5",
+  "isbn": "972-65-4104-2",
   "language": "pt",
   "pages": 189
  },
@@ -12995,7 +12995,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 2019,
-  "isbn": "978-972-51084-1-3",
+  "isbn": "978-972-35-9558-1",
   "language": "pt",
   "pages": 460
  },
@@ -13008,7 +13008,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 2014,
-  "isbn": "978-972-34821-1-9",
+  "isbn": "978-972-70-5778-8",
   "language": "pt",
   "pages": 374
  },
@@ -13034,7 +13034,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 1974,
-  "isbn": "978-972-49889-1-7",
+  "isbn": "972-80-9577-5",
   "language": "pt",
   "pages": 528
  },
@@ -13086,7 +13086,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 2005,
-  "isbn": "978-972-03418-5-3",
+  "isbn": "972-80-0492-3",
   "language": "pt",
   "pages": 259
  },
@@ -13125,7 +13125,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 1974,
-  "isbn": "978-972-60661-5-6",
+  "isbn": "972-65-6260-0",
   "language": "pt",
   "pages": 75
  },
@@ -13138,7 +13138,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 1987,
-  "isbn": "978-972-64875-8-6",
+  "isbn": "972-70-7010-8",
   "language": "pt",
   "pages": 99
  },
@@ -13177,7 +13177,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 2016,
-  "isbn": "978-972-60722-7-0",
+  "isbn": "978-972-70-1187-2",
   "language": "pt",
   "pages": 221
  },
@@ -13190,7 +13190,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 1999,
-  "isbn": "978-972-92193-7-5",
+  "isbn": "972-55-5458-2",
   "language": "pt",
   "pages": 232
  },
@@ -13229,7 +13229,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 1972,
-  "isbn": "978-972-28857-1-3",
+  "isbn": "972-65-2746-5",
   "language": "pt",
   "pages": 316
  },
@@ -13242,7 +13242,7 @@
   "publisher": "Livraria Académica Ibérica",
   "place": "Coimbra",
   "year": 2015,
-  "isbn": "978-972-54845-7-9",
+  "isbn": "978-972-10-8434-6",
   "language": "pt",
   "pages": 224
  },
@@ -13255,7 +13255,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 2020,
-  "isbn": "978-972-21074-2-6",
+  "isbn": "978-972-15-3500-8",
   "language": "pt",
   "pages": 288
  },
@@ -13346,7 +13346,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 1997,
-  "isbn": "978-972-98041-5-1",
+  "isbn": "972-75-6024-5",
   "language": "pt",
   "pages": 242
  },
@@ -13372,7 +13372,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 1999,
-  "isbn": "978-972-22238-5-0",
+  "isbn": "972-80-4731-2",
   "language": "pt",
   "pages": 212
  },
@@ -13398,7 +13398,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 1996,
-  "isbn": "978-972-80421-2-7",
+  "isbn": "972-80-5763-6",
   "language": "pt",
   "pages": 189
  },
@@ -13424,7 +13424,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 2008,
-  "isbn": "978-972-93656-6-9",
+  "isbn": "978-972-70-6156-3",
   "language": "pt",
   "pages": 264
  },
@@ -13437,7 +13437,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2019,
-  "isbn": "978-972-22549-9-1",
+  "isbn": "978-972-55-9525-1",
   "language": "pt",
   "pages": 71
  },
@@ -13463,7 +13463,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 2015,
-  "isbn": "978-972-74828-7-0",
+  "isbn": "978-972-40-0799-1",
   "language": "pt",
   "pages": 81
  },
@@ -13476,7 +13476,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 2005,
-  "isbn": "978-972-04953-9-6",
+  "isbn": "972-45-8235-3",
   "language": "pt",
   "pages": 296
  },
@@ -13502,7 +13502,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 2018,
-  "isbn": "978-972-01276-2-4",
+  "isbn": "978-972-15-0873-6",
   "language": "pt",
   "pages": 302
  },
@@ -13515,7 +13515,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 1990,
-  "isbn": "978-972-81917-1-9",
+  "isbn": "972-60-3622-4",
   "language": "pt",
   "pages": 308
  },
@@ -13684,7 +13684,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 1985,
-  "isbn": "978-972-45147-4-1",
+  "isbn": "972-55-2493-4",
   "language": "pt",
   "pages": 185
  },
@@ -13697,7 +13697,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 2000,
-  "isbn": "978-972-93657-3-7",
+  "isbn": "972-80-0402-8",
   "language": "pt",
   "pages": 70
  },
@@ -13736,7 +13736,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 1995,
-  "isbn": "978-972-13336-8-0",
+  "isbn": "972-40-7170-7",
   "language": "pt",
   "pages": 92
  },
@@ -13762,7 +13762,7 @@
   "publisher": "Livraria Académica Ibérica",
   "place": "Coimbra",
   "year": 1984,
-  "isbn": "978-972-47970-1-4",
+  "isbn": "972-10-5837-8",
   "language": "pt",
   "pages": 143
  },
@@ -13775,7 +13775,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 2021,
-  "isbn": "978-972-82358-7-1",
+  "isbn": "978-972-60-7741-1",
   "language": "pt",
   "pages": 70
  },
@@ -13788,7 +13788,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 2007,
-  "isbn": "978-972-35400-8-6",
+  "isbn": "978-972-15-2836-9",
   "language": "pt",
   "pages": 190
  },
@@ -13814,7 +13814,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 1989,
-  "isbn": "978-972-78644-4-7",
+  "isbn": "972-35-8043-8",
   "language": "pt",
   "pages": 130
  },
@@ -13853,7 +13853,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 1999,
-  "isbn": "978-972-67733-9-9",
+  "isbn": "972-40-0484-8",
   "language": "pt",
   "pages": 251
  },
@@ -13866,7 +13866,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 2015,
-  "isbn": "978-972-65837-2-1",
+  "isbn": "978-972-15-7454-0",
   "language": "pt",
   "pages": 128
  },
@@ -13879,7 +13879,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 2019,
-  "isbn": "978-972-52911-4-6",
+  "isbn": "978-972-15-3597-8",
   "language": "pt",
   "pages": 76
  },
@@ -13892,7 +13892,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 2016,
-  "isbn": "978-972-18854-0-0",
+  "isbn": "978-972-80-9032-6",
   "language": "pt",
   "pages": 158
  },
@@ -13944,7 +13944,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 1993,
-  "isbn": "978-972-30593-0-4",
+  "isbn": "972-75-2718-3",
   "language": "pt",
   "pages": 274
  },
@@ -13957,7 +13957,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 1974,
-  "isbn": "978-972-54330-5-8",
+  "isbn": "972-15-9588-8",
   "language": "pt",
   "pages": 247
  },
@@ -13970,7 +13970,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 1984,
-  "isbn": "978-972-80538-7-1",
+  "isbn": "972-75-0096-X",
   "language": "pt",
   "pages": 552
  },
@@ -13983,7 +13983,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 1992,
-  "isbn": "978-972-42780-6-3",
+  "isbn": "972-15-0934-5",
   "language": "pt",
   "pages": 240
  },
@@ -14009,7 +14009,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 1982,
-  "isbn": "978-972-50147-2-1",
+  "isbn": "972-35-7616-3",
   "language": "pt",
   "pages": 436
  },
@@ -14048,7 +14048,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 2010,
-  "isbn": "978-972-01140-7-5",
+  "isbn": "978-972-65-8237-3",
   "language": "pt",
   "pages": 403
  },
@@ -14061,7 +14061,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 2021,
-  "isbn": "978-972-31590-2-8",
+  "isbn": "978-972-65-4246-9",
   "language": "pt",
   "pages": 302
  },
@@ -14126,7 +14126,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 1999,
-  "isbn": "978-972-09689-2-0",
+  "isbn": "972-35-8651-7",
   "language": "pt",
   "pages": 318
  },
@@ -14139,7 +14139,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 2012,
-  "isbn": "978-972-91678-9-8",
+  "isbn": "978-972-75-1448-9",
   "language": "pt",
   "pages": 294
  },
@@ -14152,7 +14152,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 2018,
-  "isbn": "978-972-05366-1-7",
+  "isbn": "978-972-35-1949-5",
   "language": "pt",
   "pages": 282
  },
@@ -14178,7 +14178,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2013,
-  "isbn": "978-972-06375-0-5",
+  "isbn": "978-972-55-6133-1",
   "language": "pt",
   "pages": 167
  },
@@ -14204,7 +14204,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 1975,
-  "isbn": "978-972-50393-2-8",
+  "isbn": "972-80-2440-1",
   "language": "pt",
   "pages": 140
  },
@@ -14243,7 +14243,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 2003,
-  "isbn": "978-972-35755-5-2",
+  "isbn": "972-65-5733-X",
   "language": "pt",
   "pages": 223
  },
@@ -14256,7 +14256,7 @@
   "publisher": "Livraria Académica Ibérica",
   "place": "Coimbra",
   "year": 1978,
-  "isbn": "978-972-20494-9-8",
+  "isbn": "972-10-2614-X",
   "language": "pt",
   "pages": 221
  },
@@ -14282,7 +14282,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 1979,
-  "isbn": "978-972-39065-7-8",
+  "isbn": "972-15-5090-6",
   "language": "pt",
   "pages": 257
  },
@@ -14295,7 +14295,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2013,
-  "isbn": "978-972-27768-6-8",
+  "isbn": "978-972-55-2946-1",
   "language": "pt",
   "pages": 319
  },
@@ -14321,7 +14321,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 2022,
-  "isbn": "978-972-54829-9-5",
+  "isbn": "978-972-60-7394-9",
   "language": "pt",
   "pages": 190
  },
@@ -14334,7 +14334,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 2015,
-  "isbn": "978-972-39786-4-3",
+  "isbn": "978-972-75-3512-5",
   "language": "pt",
   "pages": 269
  },
@@ -14373,7 +14373,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 1989,
-  "isbn": "978-972-22161-6-6",
+  "isbn": "972-55-5942-8",
   "language": "pt",
   "pages": 540
  },
@@ -14386,7 +14386,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2006,
-  "isbn": "978-972-48002-4-0",
+  "isbn": "972-55-9814-8",
   "language": "pt",
   "pages": 387
  },
@@ -14425,7 +14425,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 2014,
-  "isbn": "978-972-92225-4-2",
+  "isbn": "978-972-75-5496-6",
   "language": "pt",
   "pages": 492
  },
@@ -14451,7 +14451,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 2019,
-  "isbn": "978-972-95434-7-0",
+  "isbn": "978-972-15-8172-2",
   "language": "pt",
   "pages": 327
  },
@@ -14464,7 +14464,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2013,
-  "isbn": "978-972-84044-0-6",
+  "isbn": "978-972-55-9660-9",
   "language": "pt",
   "pages": 620
  },
@@ -14503,7 +14503,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2013,
-  "isbn": "978-972-16286-9-4",
+  "isbn": "978-972-55-9521-3",
   "language": "pt",
   "pages": 391
  },
@@ -14516,7 +14516,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 1975,
-  "isbn": "978-972-90984-8-2",
+  "isbn": "972-15-1937-5",
   "language": "pt",
   "pages": 410
  },
@@ -14529,7 +14529,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2006,
-  "isbn": "978-972-67524-9-3",
+  "isbn": "972-55-6356-5",
   "language": "pt",
   "pages": 451
  },
@@ -14542,7 +14542,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 2002,
-  "isbn": "978-972-60432-3-2",
+  "isbn": "972-50-4787-7",
   "language": "pt",
   "pages": 396
  },
@@ -14555,7 +14555,7 @@
   "publisher": "Livraria Académica Ibérica",
   "place": "Coimbra",
   "year": 2021,
-  "isbn": "978-972-36096-4-6",
+  "isbn": "978-972-10-4720-4",
   "language": "pt",
   "pages": 462
  },
@@ -14581,7 +14581,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 1992,
-  "isbn": "978-972-27318-1-2",
+  "isbn": "972-70-9279-9",
   "language": "pt",
   "pages": 166
  },
@@ -14594,7 +14594,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 2011,
-  "isbn": "978-972-02299-9-1",
+  "isbn": "978-972-15-6616-3",
   "language": "pt",
   "pages": 474
  },
@@ -14620,7 +14620,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 1976,
-  "isbn": "978-972-75330-6-0",
+  "isbn": "972-40-9555-X",
   "language": "pt",
   "pages": 302
  },
@@ -14633,7 +14633,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 1976,
-  "isbn": "978-972-39388-8-3",
+  "isbn": "972-55-4936-8",
   "language": "pt",
   "pages": 454
  },
@@ -14646,7 +14646,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 2001,
-  "isbn": "978-972-39337-3-4",
+  "isbn": "972-45-2199-0",
   "language": "pt",
   "pages": 231
  },
@@ -14659,7 +14659,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 2017,
-  "isbn": "978-972-60157-3-4",
+  "isbn": "978-972-45-3607-1",
   "language": "pt",
   "pages": 164
  },
@@ -14672,7 +14672,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 1984,
-  "isbn": "978-972-55882-7-7",
+  "isbn": "972-80-0639-X",
   "language": "pt",
   "pages": 216
  },
@@ -14685,7 +14685,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 2013,
-  "isbn": "978-972-45999-4-6",
+  "isbn": "978-972-70-5348-3",
   "language": "pt",
   "pages": 316
  },
@@ -14698,7 +14698,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 1990,
-  "isbn": "978-972-56875-4-3",
+  "isbn": "972-55-7287-4",
   "language": "pt",
   "pages": 122
  },
@@ -14737,7 +14737,7 @@
   "publisher": "Livraria Académica Ibérica",
   "place": "Coimbra",
   "year": 1980,
-  "isbn": "978-972-97576-0-0",
+  "isbn": "972-10-9690-3",
   "language": "pt",
   "pages": 149
  },
@@ -14750,7 +14750,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 1987,
-  "isbn": "978-972-77037-7-7",
+  "isbn": "972-70-7224-0",
   "language": "pt",
   "pages": 280
  },
@@ -14763,7 +14763,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2023,
-  "isbn": "978-972-56465-3-3",
+  "isbn": "978-972-55-9482-7",
   "language": "pt",
   "pages": 225
  },
@@ -14776,7 +14776,7 @@
   "publisher": "Livraria Académica Ibérica",
   "place": "Coimbra",
   "year": 1973,
-  "isbn": "978-972-74307-0-3",
+  "isbn": "972-10-2391-4",
   "language": "pt",
   "pages": 210
  },
@@ -14789,7 +14789,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 2022,
-  "isbn": "978-972-55793-9-8",
+  "isbn": "978-972-65-5429-5",
   "language": "pt",
   "pages": 244
  },
@@ -14919,7 +14919,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 1995,
-  "isbn": "978-972-58841-5-7",
+  "isbn": "972-80-6632-5",
   "language": "pt",
   "pages": 183
  },
@@ -14958,7 +14958,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 1975,
-  "isbn": "978-972-97566-2-7",
+  "isbn": "972-45-6935-7",
   "language": "pt",
   "pages": 257
  },
@@ -14984,7 +14984,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 2022,
-  "isbn": "978-972-06932-0-4",
+  "isbn": "978-972-50-5601-1",
   "language": "pt",
   "pages": 289
  },
@@ -14997,7 +14997,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2019,
-  "isbn": "978-972-53879-9-3",
+  "isbn": "978-972-55-6728-9",
   "language": "pt",
   "pages": 272
  },
@@ -15036,7 +15036,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 2012,
-  "isbn": "978-972-40071-9-9",
+  "isbn": "978-972-65-1453-4",
   "language": "pt",
   "pages": 253
  },
@@ -15049,7 +15049,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 2010,
-  "isbn": "978-972-46515-1-4",
+  "isbn": "978-972-60-7150-1",
   "language": "pt",
   "pages": 125
  },
@@ -15075,7 +15075,7 @@
   "publisher": "Editorial Gaivota",
   "place": "Lisboa",
   "year": 1983,
-  "isbn": "978-972-45858-7-1",
+  "isbn": "972-15-0960-4",
   "language": "pt",
   "pages": 307
  },
@@ -15088,7 +15088,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 1973,
-  "isbn": "978-972-20312-8-8",
+  "isbn": "972-45-5873-8",
   "language": "pt",
   "pages": 314
  },
@@ -15101,7 +15101,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 2020,
-  "isbn": "978-972-15045-3-0",
+  "isbn": "978-972-70-7357-3",
   "language": "pt",
   "pages": 214
  },
@@ -15114,7 +15114,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 1982,
-  "isbn": "978-972-51744-0-1",
+  "isbn": "972-50-1152-X",
   "language": "pt",
   "pages": 313
  },
@@ -15179,7 +15179,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 2006,
-  "isbn": "978-972-34764-3-9",
+  "isbn": "972-75-2649-7",
   "language": "pt",
   "pages": 138
  },
@@ -15205,7 +15205,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 1992,
-  "isbn": "978-972-26809-1-2",
+  "isbn": "972-80-0155-X",
   "language": "pt",
   "pages": 212
  },
@@ -15218,7 +15218,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 2001,
-  "isbn": "978-972-20806-0-6",
+  "isbn": "972-40-8660-7",
   "language": "pt",
   "pages": 479
  },
@@ -15257,7 +15257,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 1978,
-  "isbn": "978-972-56272-0-4",
+  "isbn": "972-70-3310-5",
   "language": "pt",
   "pages": 368
  },
@@ -15283,7 +15283,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 1987,
-  "isbn": "978-972-72058-0-6",
+  "isbn": "972-35-4665-5",
   "language": "pt",
   "pages": 526
  },
@@ -15322,7 +15322,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 2020,
-  "isbn": "978-972-25343-0-7",
+  "isbn": "978-972-65-5610-7",
   "language": "pt",
   "pages": 258
  },
@@ -15335,7 +15335,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 2022,
-  "isbn": "978-972-02221-8-3",
+  "isbn": "978-972-35-1931-0",
   "language": "pt",
   "pages": 266
  },
@@ -15348,7 +15348,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 1998,
-  "isbn": "978-972-23367-5-8",
+  "isbn": "972-65-4596-X",
   "language": "pt",
   "pages": 250
  },
@@ -15397,7 +15397,7 @@
   "title": "Crónica do Felicíssimo Rei D. Manuel",
   "subtitle": null,
   "slug": "cronica-do-felicissimo-rei-d-manuel",
-  "publisher": "Edições Atlântico",
+  "publisher": "Tipografia Atlântica",
   "place": "Lisboa",
   "year": 1828,
   "isbn": null,
@@ -15504,7 +15504,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 1997,
-  "isbn": "978-972-58440-4-5",
+  "isbn": "972-35-7594-9",
   "language": "pt",
   "pages": 706
  },
@@ -15551,7 +15551,7 @@
   "id": 1197,
   "workId": "w094",
   "title": "Urbis Olisiponis Descriptio",
-  "subtitle": "edição escolar",
+  "subtitle": null,
   "slug": "urbis-olisiponis-descriptio",
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
@@ -15605,7 +15605,7 @@
   "title": "Crónica da Tomada de Ceuta",
   "subtitle": null,
   "slug": "cronica-da-tomada-de-ceuta",
-  "publisher": "Edições Atlântico",
+  "publisher": "Tipografia Atlântica",
   "place": "Lisboa",
   "year": 1849,
   "isbn": null,
@@ -15647,7 +15647,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 2011,
-  "isbn": "978-972-26065-5-4",
+  "isbn": "978-972-60-0628-2",
   "language": "pt",
   "pages": 477
  },
@@ -15660,7 +15660,7 @@
   "publisher": "Livraria Académica Ibérica",
   "place": "Coimbra",
   "year": 2001,
-  "isbn": "978-972-64177-5-0",
+  "isbn": "972-10-9022-0",
   "language": "pt",
   "pages": 739
  },
@@ -15712,7 +15712,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 1980,
-  "isbn": "978-972-56811-6-9",
+  "isbn": "972-60-9295-7",
   "language": "pt",
   "pages": 606
  },
@@ -15764,7 +15764,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 1993,
-  "isbn": "978-972-90812-8-6",
+  "isbn": "972-50-3624-7",
   "language": "pt",
   "pages": 373
  },
@@ -15837,7 +15837,7 @@
   "id": 1219,
   "workId": "w096",
   "title": "Crónica dos Feitos da Guiné",
-  "subtitle": "edição comemorativa",
+  "subtitle": null,
   "slug": "cronica-dos-feitos-da-guine",
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
@@ -15855,7 +15855,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 2011,
-  "isbn": "978-972-02923-1-5",
+  "isbn": "978-972-60-1957-2",
   "language": "pt",
   "pages": 215
  },
@@ -15894,7 +15894,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 1997,
-  "isbn": "978-972-42460-9-3",
+  "isbn": "972-45-6104-6",
   "language": "pt",
   "pages": 232
  },
@@ -15946,7 +15946,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 2005,
-  "isbn": "978-972-19053-0-6",
+  "isbn": "972-40-2428-8",
   "language": "pt",
   "pages": 196
  },
@@ -15985,7 +15985,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 2003,
-  "isbn": "978-972-31780-0-5",
+  "isbn": "972-70-2281-2",
   "language": "pt",
   "pages": 170
  },
@@ -15998,7 +15998,7 @@
   "publisher": "Livraria Académica Ibérica",
   "place": "Coimbra",
   "year": 1979,
-  "isbn": "978-972-37973-3-6",
+  "isbn": "972-10-6811-X",
   "language": "pt",
   "pages": 350
  },
@@ -16011,7 +16011,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 2002,
-  "isbn": "978-972-86754-7-9",
+  "isbn": "972-40-1237-9",
   "language": "pt",
   "pages": 252
  },
@@ -16141,7 +16141,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 2021,
-  "isbn": "978-972-13817-6-6",
+  "isbn": "978-972-40-8347-6",
   "language": "pt",
   "pages": 542
  },
@@ -16167,7 +16167,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 1986,
-  "isbn": "978-972-42422-9-3",
+  "isbn": "972-35-2172-5",
   "language": "pt",
   "pages": 689
  },
@@ -16193,7 +16193,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 2011,
-  "isbn": "978-972-03877-3-8",
+  "isbn": "978-972-55-6655-8",
   "language": "pt",
   "pages": 476
  },
@@ -16206,7 +16206,7 @@
   "publisher": "Casa Editora Tágide",
   "place": "Lisboa",
   "year": 2001,
-  "isbn": "978-972-30460-2-1",
+  "isbn": "972-80-6028-9",
   "language": "pt",
   "pages": 758
  },
@@ -16245,7 +16245,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 2000,
-  "isbn": "978-972-16572-1-2",
+  "isbn": "972-35-0335-2",
   "language": "pt",
   "pages": 438
  },
@@ -16258,7 +16258,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 2021,
-  "isbn": "978-972-72312-0-1",
+  "isbn": "978-972-60-0404-2",
   "language": "pt",
   "pages": 551
  },
@@ -16271,7 +16271,7 @@
   "publisher": "Oficina Tipográfica do Minho",
   "place": "Braga",
   "year": 2021,
-  "isbn": "978-972-14426-4-1",
+  "isbn": "978-972-70-6729-9",
   "language": "pt",
   "pages": 332
  },
@@ -16310,7 +16310,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 2018,
-  "isbn": "978-972-02478-9-6",
+  "isbn": "978-972-50-1747-0",
   "language": "pt",
   "pages": 222
  },
@@ -16440,7 +16440,7 @@
   "publisher": "Livraria do Mondego",
   "place": "Coimbra",
   "year": 2005,
-  "isbn": "978-972-66086-6-0",
+  "isbn": "972-60-6643-3",
   "language": "pt",
   "pages": 554
  },
@@ -16466,7 +16466,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 1989,
-  "isbn": "978-972-23938-0-5",
+  "isbn": "972-35-3284-0",
   "language": "pt",
   "pages": 270
  },
@@ -16505,7 +16505,7 @@
   "publisher": "Edições Planície",
   "place": "Évora",
   "year": 1989,
-  "isbn": "978-972-88607-9-0",
+  "isbn": "972-55-8140-7",
   "language": "pt",
   "pages": 617
  },
@@ -16531,7 +16531,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 1993,
-  "isbn": "978-972-73130-6-8",
+  "isbn": "972-45-0278-3",
   "language": "pt",
   "pages": 495
  },
@@ -16554,7 +16554,7 @@
   "title": "Corte na Aldeia",
   "subtitle": "texto integral",
   "slug": "corte-na-aldeia",
-  "publisher": "Editorial Gaivota",
+  "publisher": "Tipografia da Gaivota",
   "place": "Lisboa",
   "year": 1843,
   "isbn": null,
@@ -16583,7 +16583,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 1974,
-  "isbn": "978-972-95654-7-2",
+  "isbn": "972-75-8342-3",
   "language": "pt",
   "pages": 207
  },
@@ -16596,7 +16596,7 @@
   "publisher": "Livraria Douro",
   "place": "Porto",
   "year": 1990,
-  "isbn": "978-972-28132-8-0",
+  "isbn": "972-50-1250-X",
   "language": "pt",
   "pages": 224
  },
@@ -16661,7 +16661,7 @@
   "publisher": "Imprensa Minerva",
   "place": "Porto",
   "year": 2009,
-  "isbn": "978-972-24426-7-1",
+  "isbn": "978-972-45-6149-3",
   "language": "pt",
   "pages": 219
  },
@@ -16721,9 +16721,9 @@
   "id": 1287,
   "workId": "w104",
   "title": "Poesias",
-  "subtitle": "edição comemorativa",
+  "subtitle": null,
   "slug": "poesias",
-  "publisher": "Edições Sol Nascente",
+  "publisher": "Tipografia do Sol Nascente",
   "place": "Porto",
   "year": 1809,
   "isbn": null,
@@ -16765,7 +16765,7 @@
   "publisher": "Edições Atlântico",
   "place": "Lisboa",
   "year": 2016,
-  "isbn": "978-972-35346-4-1",
+  "isbn": "978-972-65-1277-6",
   "language": "pt",
   "pages": 337
  },
@@ -16791,7 +16791,7 @@
   "publisher": "Tipografia Lusitana",
   "place": "Lisboa",
   "year": 1976,
-  "isbn": "978-972-24705-9-9",
+  "isbn": "972-75-3181-4",
   "language": "pt",
   "pages": 125
  },
@@ -16804,7 +16804,7 @@
   "publisher": "Editora Ilha Verde",
   "place": "Ponta Delgada",
   "year": 2000,
-  "isbn": "978-972-09599-4-2",
+  "isbn": "972-35-0328-X",
   "language": "pt",
   "pages": 231
  },
@@ -16869,7 +16869,7 @@
   "publisher": "Edições Sol Nascente",
   "place": "Porto",
   "year": 1972,
-  "isbn": "978-972-92920-2-6",
+  "isbn": "972-40-7957-0",
   "language": "pt",
   "pages": 216
  },

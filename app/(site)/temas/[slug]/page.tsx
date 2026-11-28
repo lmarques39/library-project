@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getTheme, listThemes } from '@/lib/data';
+import { pageMeta } from '@/lib/seo';
 import { BookGrid } from '@/components/catalogue/BookGrid';
 
 export async function generateStaticParams() {
@@ -19,12 +20,16 @@ async function load(params: Props['params']) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { theme } = await load(params);
-  return { title: `Tema: ${theme.title}` };
+  return pageMeta({
+    title: `Tema: ${theme.title}`,
+    description: `${theme.description} ${theme.workIds.length} obras para descobrir no catálogo.`,
+    path: `/temas/${theme.id}`,
+  });
 }
 
 export default async function ThemePage({ params }: Props) {
   const { theme, works } = await load(params);
-  const editions = new Map(works.map((w) => [w.card.id, w.editions]));
+  const spans = new Map(works.map((w) => [w.card.id, w.span]));
   return (
     <div className="container">
       <p className="back-link-row">
@@ -40,10 +45,7 @@ export default async function ThemePage({ params }: Props) {
       <BookGrid
         cards={works.map((w) => w.card)}
         headingLevel="h3"
-        extra={(c) => {
-          const n = editions.get(c.id) ?? 1;
-          return ` · ${n} ${n === 1 ? 'edição' : 'edições'}`;
-        }}
+        extra={(c) => ` · ${spans.get(c.id) ?? ''}`}
       />
     </div>
   );

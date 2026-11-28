@@ -31,7 +31,7 @@ export function BookGrid({
           </H>
           <p className={styles.author}>{c.authors}</p>
           <p className={styles.meta}>
-            {c.year}
+            {c.yearLabel}
             {extra?.(c)}
           </p>
           <AccessBadge access={c.best} />

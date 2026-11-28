@@ -1,3 +1,4 @@
+import { blobBaseUrl } from './blob';
 import { siteUrl as resolveSiteUrl } from './site-url';
 // HTTP security headers for every route (used by next.config.ts; see SECURITY.md).
 //
@@ -34,6 +35,20 @@ export const isHttpsProduction = (env: NodeJS.ProcessEnv = process.env) =>
 
 const MAP_HOST = 'https://tiles.openfreemap.org';
 
+/**
+ * Origin of the public Vercel Blob store, only when Blob is configured
+ * (BLOB_READ_WRITE_TOKEN; derived like lib/blob.ts). Cover images load from it
+ * directly (lib/data.ts coverUrl). Evaluated when next.config.ts loads, i.e. at build.
+ */
+export function blobOrigin(env: Record<string, string | undefined> = process.env): string | null {
+  const base = blobBaseUrl(env.BLOB_READ_WRITE_TOKEN);
+  try {
+    return base ? new URL(base).origin : null;
+  } catch {
+    return null;
+  }
+}
+
 type Directives = Record<string, string[]>;
 
 const serialize = (d: Directives) =>
@@ -51,7 +66,7 @@ function common(https: boolean): Directives {
   };
 }
 
-export function siteCsp({ dev = false, https = false, origin = siteOrigin() } = {}): string {
+export function siteCsp({ dev = false, https = false, origin = siteOrigin(), blob = blobOrigin() } = {}): string {
   // Payload builds upload URLs from serverURL (SITE_URL); locally the test server
   // (port 4173) and SITE_URL (port 3000) differ. In production both are 'self'.
   const own = origin ? [origin] : [];
@@ -63,7 +78,7 @@ export function siteCsp({ dev = false, https = false, origin = siteOrigin() } = 
     // In dev, Turbopack injects CSS as <style> elements.
     'style-src': ["'self'", ...(dev ? ["'unsafe-inline'"] : [])],
     // data:/blob: for MapLibre and future cover images uploaded through Payload (same origin).
-    'img-src': ["'self'", ...own, 'data:', 'blob:', MAP_HOST],
+    'img-src': ["'self'", ...own, 'data:', 'blob:', MAP_HOST, ...(blob ? [blob] : [])],
     'font-src': ["'self'"],
     'connect-src': ["'self'", MAP_HOST, ...(dev ? ['ws:', 'wss:'] : [])],
     // MapLibre's worker: /vendor/maplibre-gl-worker.mjs (blob: for its fallback loader).
@@ -135,7 +150,7 @@ export function securityHeaders(env: NodeJS.ProcessEnv = process.env): { source:
   return [
     {
       source: '/:path*',
-      headers: [...base, { key: 'Content-Security-Policy', value: siteCsp({ dev, https, origin: siteOrigin(resolveSiteUrl(env)) }) }],
+      headers: [...base, { key: 'Content-Security-Policy', value: siteCsp({ dev, https, origin: siteOrigin(resolveSiteUrl(env)), blob: blobOrigin(env) }) }],
     },
     // Later entries win for the same header key: /admin gets its own CSP.
     {

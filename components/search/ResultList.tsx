@@ -16,6 +16,10 @@ export function ResultList({ hits, start }: { hits: SearchDoc[]; start: number }
             <h3 className={styles.cardTitle}>
               <Link href={doc.href} className={styles.titleLink} lang={doc.lang === 'pt' ? undefined : doc.lang}>
                 {doc.title}
+                {/* Many editions share a title: the year and publisher make each link's name distinct. */}
+                <span className="visually-hidden">
+                  , {doc.year}, {doc.publisher}
+                </span>
               </Link>
             </h3>
             {doc.subtitle && <p className={styles.subtitle}>{doc.subtitle}</p>}

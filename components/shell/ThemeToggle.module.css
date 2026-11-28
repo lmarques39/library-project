@@ -9,6 +9,20 @@
   .icon {
     flex: none;
   }
+  /* At 320 px the label would push the button to its own row: icon only, the name stays for assistive technology. */
+  @media (max-width: 29.99em) {
+    .toggle {
+      padding-inline: var(--space-2);
+    }
+    .label {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
   /* No JS: the toggle cannot work, so hide it (theme follows the system). */
   :root:not([data-theme]) .toggle {
     display: none;

@@ -9,9 +9,14 @@ import {
   type DirectoryGroup,
 } from '@/components/directory/FilterableDirectory';
 import { LibraryMap, type MapMarker } from '@/components/map/LibraryMap';
+import { pageMeta } from '@/lib/seo';
 import styles from '@/components/directory/Directory.module.css';
 
-export const metadata: Metadata = { title: 'Bibliotecas' };
+export const metadata: Metadata = pageMeta({
+  title: 'Bibliotecas',
+  description: 'As bibliotecas municipais do catálogo, por distrito e região autónoma, com mapa, morada e horário.',
+  path: '/bibliotecas',
+});
 
 const fmt = new Intl.NumberFormat('pt-PT');
 

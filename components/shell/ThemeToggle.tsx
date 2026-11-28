@@ -68,7 +68,7 @@ export function ThemeToggle() {
           strokeLinejoin="round"
         />
       </svg>
-      Modo escuro
+      <span className={styles.label}>Modo escuro</span>
     </button>
   );
 }

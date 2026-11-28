@@ -2,6 +2,8 @@ import { expect, test } from '@playwright/test';
 
 test.describe('home: "Os mais vistos" shelf', () => {
   test('ranked list of 10, no autoplay, prev disabled at start', async ({ page }) => {
+    // Fake clock: 3 s of page time pass instantly, so any timer-driven autoplay would fire.
+    await page.clock.install();
     await page.goto('/');
     const shelf = page.getByRole('region', { name: 'Os mais vistos' });
     const list = shelf.getByRole('list', { name: 'Os 10 livros mais vistos esta semana' });
@@ -10,7 +12,7 @@ test.describe('home: "Os mais vistos" shelf', () => {
     await expect(shelf.getByRole('button', { name: 'Anteriores' })).toHaveAttribute('aria-disabled', 'true');
     // Never moves on its own.
     const before = await list.evaluate((el) => el.scrollLeft);
-    await page.waitForTimeout(3000);
+    await page.clock.runFor(3000);
     expect(await list.evaluate((el) => el.scrollLeft)).toBe(before);
   });
 

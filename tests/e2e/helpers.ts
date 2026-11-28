@@ -76,10 +76,25 @@ const freeWorks = new Set(
     .map((f) => f.workId)
     .filter((w) => existsSync(`media/free-texts/${w}.pdf`)),
 );
+const persons: { id: string }[] = JSON.parse(readFileSync('data/persons.json', 'utf8'));
+const libraryCount = (JSON.parse(readFileSync('data/libraries.json', 'utf8')) as unknown[]).length;
 const edition = (id: number) => editions.find((e) => e.id === id)!;
 const href = (e: SeedEdition) => `/livro/${e.id}-${e.slug}`;
 
 export const seed = {
+  /** Sizes of the seeded catalogue, so tests do not hard-code them. */
+  counts: { libraries: libraryCount, editions: editions.length },
+  /** A work whose complete free PDF was built (the seed attaches it): /descarregar/obra/[work] serves it. */
+  freeTextWorkId: () => [...freeWorks][0]!,
+  /** Work of the first edition with a downloadable PDF. */
+  pdfRecordWork() {
+    const i = items.find((x) => x.access === 'pdf' && freeWorks.has(workOf.get(x.editionId)!))!;
+    return { workId: workOf.get(i.editionId)! };
+  },
+  /** Id of an author present in the seed. */
+  firstAuthorId: () => persons[0]!.id,
+  /** The first seeded edition, for tests that only need some existing record. */
+  firstEdition: () => ({ id: editions[0]!.id, slug: editions[0]!.slug, href: href(editions[0]!) }),
   /** An edition with at least one downloadable PDF (a real complete text). */
   pdfRecord() {
     const i = items.find((x) => x.access === 'pdf' && freeWorks.has(workOf.get(x.editionId)!))!;

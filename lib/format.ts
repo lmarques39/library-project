@@ -11,6 +11,11 @@ export function formatDate(iso: string): string {
   );
 }
 
+/** Sort key for A–Z author lists: surname (last word). */
+export function surnameKey(name: string): string {
+  return splitName(name).surname;
+}
+
 /** "Luís Vaz de Camões" → { surname: "Camões", given: "Luís Vaz de" } */
 export function splitName(name: string) {
   const parts = name.split(' ');

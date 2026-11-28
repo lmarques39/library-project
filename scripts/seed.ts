@@ -14,6 +14,7 @@ import config from '@payload-config';
 import {
   District,
   Edition,
+  HttpsUrl,
   Library,
   Municipality,
   Person,
@@ -35,7 +36,7 @@ const FreeTextEntry = z.object({
   source: z.enum(['gutenberg', 'wikisource', 'bnd', 'other']),
   ref: z.union([z.string(), z.number(), z.array(z.number())]),
   sourceName: z.string(),
-  sourceUrl: z.url(),
+  sourceUrl: HttpsUrl,
   license: z.string(),
 });
 const BuyLinkEntry = z.object({
@@ -43,7 +44,7 @@ const BuyLinkEntry = z.object({
   title: z.string(),
   publisher: z.string(),
   language: z.enum(['pt', 'en', 'es', 'fr', 'it', 'la']),
-  url: z.url(),
+  url: HttpsUrl,
   verifiedAt: z.iso.date(),
 });
 const CoverEntry = z.object({
@@ -85,10 +86,28 @@ if (existing.totalDocs > 0) {
 }
 
 const t0 = Date.now();
+// A remote database (Turso) can drop a connection mid-seed (ECONNRESET, "fetch
+// failed"). Retry those a few times; if the failed attempt had already written
+// the row, the retry hits the unique id and that counts as done.
+const transient = (e: unknown) => /fetch failed|ECONNRESET|ETIMEDOUT|socket hang up|EAI_AGAIN/i.test(`${e} ${(e as { cause?: unknown })?.cause}`);
+const duplicate = (e: unknown) => /UNIQUE constraint failed|already exists|must be unique/i.test(`${e} ${(e as { cause?: unknown })?.cause}`);
+async function withRetry(create: () => Promise<unknown>) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await create();
+    } catch (e) {
+      if (attempt > 1 && duplicate(e)) return;
+      if (!transient(e) || attempt === 5) throw e;
+      console.warn(`  ligação interrompida, nova tentativa (${attempt}/4)…`);
+      await new Promise((r) => setTimeout(r, 1000 * 2 ** attempt));
+    }
+  }
+}
+
 async function load<T>(label: string, rows: T[], create: (row: T) => Promise<unknown>) {
   let n = 0;
   for (const row of rows) {
-    await create(row);
+    await withRetry(() => create(row));
     n++;
     if (n % 500 === 0) console.log(`  ${label}: ${n}/${rows.length}`);
   }

@@ -1,9 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { listThemes } from '@/lib/data';
+import { pageMeta } from '@/lib/seo';
 import styles from '@/components/home/Home.module.css';
 
-export const metadata: Metadata = { title: 'Temas' };
+export const metadata: Metadata = pageMeta({
+  title: 'Temas',
+  description: 'Coleções organizadas pela equipa do catálogo: um ponto de partida para descobrir autores e obras.',
+  path: '/temas',
+});
 
 export default async function ThemesPage() {
   const themes = await listThemes();

@@ -11,4 +11,13 @@
   .banner strong {
     color: var(--oxblood);
   }
+  /* On narrow screens only the headline fits without eating the first screen; the detail is on /sobre. */
+  .more {
+    display: none;
+  }
+  @media (min-width: 40em) {
+    .more {
+      display: inline;
+    }
+  }
 }

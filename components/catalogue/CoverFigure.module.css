@@ -17,4 +17,14 @@
     color: var(--grey);
     overflow-wrap: anywhere;
   }
+  .note {
+    display: block;
+    margin-block-end: var(--space-1);
+    color: var(--ink);
+  }
+  /* A roomier target for the source link (WCAG 2.5.8) without changing the sentence. */
+  .source {
+    display: inline-block;
+    padding-block: var(--space-2);
+  }
 }

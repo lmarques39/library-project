@@ -118,7 +118,7 @@ export function MostViewed({ lists }: { lists: Record<PopularityPeriod, ShelfIte
             </h3>
             <p className={styles.author}>{item.authors}</p>
             <p className={styles.meta}>
-              {item.year} · {fmt.format(item.views)} consultas
+              {item.yearLabel} · {fmt.format(item.views)} consultas
             </p>
             <AccessBadge access={item.best} />
           </li>

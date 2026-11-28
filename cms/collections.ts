@@ -4,11 +4,13 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { CollectionConfig, Field, GlobalConfig } from 'payload';
-import { adminOnly, adminOrOwnLibrary, adminOrUploader, anyone, isAdmin, libraryOf, loggedIn } from './access';
+import { adminOnly, adminOrOwnLibrary, adminOrUploader, anyone, immutableField, isAdmin, libraryOf, loggedIn } from './access';
 import { enforcePasswordPolicy } from './password-policy';
 import { globalAfterChangeRevalidate, revalidateHooks } from './revalidate';
 import { guardSize, guardUpload, mimeTypesFor } from './upload-guards';
+import { httpsOrEmpty } from '../lib/safe-url';
 import { isHttpsProduction } from '../lib/security-headers';
+import { isValidIsbn } from '../lib/isbn';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 export const PDF_DIR = path.resolve(dirname, '../media/pdfs');
@@ -30,6 +32,10 @@ const LANGUAGES = [
   { label: 'Latin', value: 'la' },
 ];
 
+// Same patterns as the Zod schemas in lib/schemas.ts (the site's routes rely on them).
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const matches = (re: RegExp, message: string) => (v: unknown) => (typeof v === 'string' && re.test(v) ? true : message);
+
 const slugField: Field = {
   name: 'slug',
   type: 'text',
@@ -37,17 +43,34 @@ const slugField: Field = {
   required: true,
   index: true,
   admin: { description: 'Lowercase letters without accents, digits and hyphens. E.g. os-lusiadas' },
-  validate: (v: unknown) =>
-    typeof v === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v) ? true : 'Use only a-z, 0-9 and hyphens.',
+  validate: matches(SLUG, 'Use only a-z, 0-9 and hyphens.'),
 };
 
-const textId = (label: string, description?: string): Field => ({
+const textId = (
+  label: string,
+  description?: string,
+  pattern: { re: RegExp; message: string } = { re: SLUG, message: 'Use only a-z, 0-9 and hyphens.' },
+): Field => ({
   name: 'id',
   type: 'text',
   label,
   required: true,
   admin: { description },
+  validate: matches(pattern.re, pattern.message),
 });
+
+/** Whole number in a range (Payload's number field also accepts decimals). */
+const wholeNumber =
+  (min: number, max = Number.MAX_SAFE_INTEGER) =>
+  (v: unknown, { required }: { required?: boolean }) => {
+    if (v === undefined || v === null || v === '') return required ? 'This field is required.' : true;
+    return typeof v === 'number' && Number.isInteger(v) && v >= min && v <= max
+      ? true
+      : max === Number.MAX_SAFE_INTEGER
+        ? `Enter a whole number, ${min} or more.`
+        : `Enter a whole number between ${min} and ${max}.`;
+  };
+const YEAR = wholeNumber(1000, 2100);
 
 /** Where a complete, free copy of the work came from (attribution shown on the site). */
 const freeTextField: Field = {
@@ -101,15 +124,12 @@ const buyLinksField: Field = {
   ],
 };
 
-function httpsOrEmpty(v: unknown): true | string {
-  if (!v) return true;
-  return typeof v === 'string' && /^https:\/\/[^\s]+$/.test(v) ? true : 'Use a full https:// address.';
-}
-
-/** Public read, admin-only writes: reference data (districts, subjects…). */
+/**
+ * Public read, admin-only writes: all catalogue metadata (works, authors,
+ * editions, themes, subjects, libraries, places). Librarians only manage the
+ * holdings and PDF files of their own library (Items, Files).
+ */
 const reference = { read: anyone, create: adminOnly, update: adminOnly, delete: adminOnly };
-/** Public read, staff edit, admin delete: catalogue metadata. */
-const catalogue = { read: anyone, create: loggedIn, update: loggedIn, delete: adminOnly };
 
 export const Users: CollectionConfig = {
   slug: 'users',
@@ -195,6 +215,8 @@ export const Files: CollectionConfig = {
       type: 'relationship',
       relationTo: 'users',
       label: 'Uploaded by',
+      // Set once by the beforeChange hook; nobody can reassign it through the API.
+      access: { update: immutableField },
       admin: { readOnly: true, position: 'sidebar' },
     },
   ],
@@ -264,7 +286,7 @@ export const Covers: CollectionConfig = {
       relationTo: 'users',
       label: 'Uploaded by',
       // The cover files are public; who uploaded them is not.
-      access: { read: ({ req }) => Boolean(req.user) },
+      access: { read: ({ req }) => Boolean(req.user), update: immutableField },
       admin: { readOnly: true, position: 'sidebar' },
     },
   ],
@@ -276,7 +298,7 @@ export const Districts: CollectionConfig = {
   admin: { group: 'Places', useAsTitle: 'name' },
   access: reference,
   hooks: revalidateHooks,
-  fields: [textId('Code'), { name: 'name', type: 'text', label: 'Name', required: true }],
+  fields: [textId('Code', 'Two digits.', { re: /^\d{2}$/, message: 'Two digits, e.g. 11.' }), { name: 'name', type: 'text', label: 'Name', required: true }],
 };
 
 export const Municipalities: CollectionConfig = {
@@ -286,8 +308,8 @@ export const Municipalities: CollectionConfig = {
   access: reference,
   hooks: revalidateHooks,
   fields: [
-    textId('Code', 'Illustrative codes in this demo (not the official INE codes).'),
-    { name: 'name', type: 'text', label: 'Nome', required: true },
+    textId('Code', 'Four digits. Illustrative codes in this demo (not the official INE codes).', { re: /^\d{4}$/, message: 'Four digits, e.g. 1106.' }),
+    { name: 'name', type: 'text', label: 'Name', required: true },
     slugField,
     { name: 'districtId', type: 'relationship', relationTo: 'districts', label: 'District', required: true },
   ],
@@ -297,11 +319,11 @@ export const Libraries: CollectionConfig = {
   slug: 'libraries',
   labels: { singular: 'Library', plural: 'Libraries' },
   admin: { group: 'Places', useAsTitle: 'name', defaultColumns: ['name', 'municipalityId', 'email'] },
-  access: { read: anyone, create: adminOnly, update: adminOrOwnLibrary('id'), delete: adminOnly },
+  access: reference,
   hooks: revalidateHooks,
   fields: [
     textId('Identifier', 'E.g. bm-lisboa'),
-    { name: 'name', type: 'text', label: 'Nome', required: true },
+    { name: 'name', type: 'text', label: 'Name', required: true },
     { name: 'municipalityId', type: 'relationship', relationTo: 'municipalities', label: 'Municipality', required: true },
     { name: 'address', type: 'text', label: 'Address', required: true },
     {
@@ -314,7 +336,7 @@ export const Libraries: CollectionConfig = {
     { name: 'hours', type: 'text', label: 'Opening hours', required: true },
     { name: 'phone', type: 'text', label: 'Phone' },
     { name: 'email', type: 'email', label: 'Email' },
-    { name: 'website', type: 'text', label: 'Website' },
+    { name: 'website', type: 'text', label: 'Website', admin: { description: 'https only.' }, validate: httpsOrEmpty },
   ],
 };
 
@@ -322,17 +344,29 @@ export const Persons: CollectionConfig = {
   slug: 'persons',
   labels: { singular: 'Author', plural: 'Authors' },
   admin: { group: 'Catalogue', useAsTitle: 'name', defaultColumns: ['name', 'birthYear', 'deathYear', 'role'] },
-  access: catalogue,
-  hooks: revalidateHooks,
+  access: reference,
+  hooks: {
+    beforeValidate: [
+      ({ data }) => {
+        if (data && !data.slug && data.id) data.slug = String(data.id);
+        return data;
+      },
+    ],
+    ...revalidateHooks,
+  },
   fields: [
     textId('Identifier', 'E.g. eca-de-queiros'),
     { name: 'name', type: 'text', label: 'Name', required: true },
-    slugField,
+    // Unused by the site (author pages are /autor/[id]): hidden, and filled in from the id by
+    // the beforeValidate hook, so nobody has to type it. It stays required (NOT NULL in the
+    // database) on purpose: making it optional would rebuild the persons table, and that
+    // DROP TABLE, run inside Payload's migration transaction, can cascade into works_rels.
+    { ...slugField, admin: { hidden: true } },
     {
       type: 'row',
       fields: [
-        { name: 'birthYear', type: 'number', label: 'Year of birth' },
-        { name: 'deathYear', type: 'number', label: 'Year of death' },
+        { name: 'birthYear', type: 'number', label: 'Year of birth', validate: YEAR },
+        { name: 'deathYear', type: 'number', label: 'Year of death', validate: YEAR },
       ],
     },
     { name: 'role', type: 'text', label: 'Occupation (shown in Portuguese)', required: true },
@@ -347,7 +381,7 @@ export const Subjects: CollectionConfig = {
   access: reference,
   hooks: revalidateHooks,
   fields: [
-    textId('Identifier'),
+    textId('Identifier', 'E.g. literatura-portuguesa'),
     { name: 'label', type: 'text', label: 'Label (in Portuguese)', required: true },
     { name: 'scheme', type: 'select', label: 'Scheme', options: ['CDU'], defaultValue: 'CDU', required: true },
     { name: 'code', type: 'text', label: 'UDC code', required: true },
@@ -358,14 +392,14 @@ export const Works: CollectionConfig = {
   slug: 'works',
   labels: { singular: 'Work', plural: 'Works' },
   admin: { group: 'Catalogue', useAsTitle: 'title', defaultColumns: ['title', 'authorIds', 'firstPublished'] },
-  access: catalogue,
+  access: reference,
   hooks: revalidateHooks,
   fields: [
-    textId('Identifier', 'E.g. w107'),
+    textId('Identifier', 'E.g. w107', { re: /^w\d+$/, message: 'Use w followed by digits, e.g. w107.' }),
     { name: 'title', type: 'text', label: 'Original title', required: true },
     { name: 'authorIds', type: 'relationship', relationTo: 'persons', hasMany: true, label: 'Authors', required: true },
     { name: 'originalLanguage', type: 'select', label: 'Original language', options: LANGUAGES, required: true },
-    { name: 'firstPublished', type: 'number', label: 'Year first published', required: true },
+    { name: 'firstPublished', type: 'number', label: 'Year first published', required: true, validate: YEAR },
     { name: 'subjects', type: 'relationship', relationTo: 'subjects', hasMany: true, label: 'Subjects', required: true },
     {
       name: 'cover',
@@ -391,10 +425,10 @@ export const Editions: CollectionConfig = {
     defaultColumns: ['title', 'year', 'publisher', 'language'],
     description: 'Each edition has its public page at /livro/[id]-[slug].',
   },
-  access: catalogue,
+  access: reference,
   hooks: revalidateHooks,
   fields: [
-    { name: 'id', type: 'number', label: 'Number', required: true },
+    { name: 'id', type: 'number', label: 'Number', required: true, validate: wholeNumber(1) },
     { name: 'workId', type: 'relationship', relationTo: 'works', label: 'Work', required: true },
     { name: 'title', type: 'text', label: 'Title of this edition', required: true },
     { name: 'subtitle', type: 'text', label: 'Subtitle' },
@@ -404,7 +438,7 @@ export const Editions: CollectionConfig = {
       fields: [
         { name: 'publisher', type: 'text', label: 'Publisher', required: true },
         { name: 'place', type: 'text', label: 'Place', required: true },
-        { name: 'year', type: 'number', label: 'Year', required: true, min: 1450, max: 2100 },
+        { name: 'year', type: 'number', label: 'Year', required: true, validate: YEAR },
       ],
     },
     {
@@ -412,10 +446,12 @@ export const Editions: CollectionConfig = {
       type: 'text',
       label: 'ISBN',
       validate: (v: unknown) =>
-        !v || (typeof v === 'string' && /^97[89]-\d{3}-\d{5}-\d-\d$/.test(v)) ? true : 'Format: 978-972-00000-0-0',
+        !v || (typeof v === 'string' && isValidIsbn(v))
+          ? true
+          : 'ISBN-10 (until 2006) or ISBN-13, e.g. 972-10-0129-5 or 978-972-0-00000-0, with a valid check digit',
     },
     { name: 'language', type: 'select', label: 'Language', options: LANGUAGES, required: true },
-    { name: 'pages', type: 'number', label: 'Pages', required: true, min: 1 },
+    { name: 'pages', type: 'number', label: 'Pages', required: true, validate: wholeNumber(1) },
   ],
 };
 
@@ -449,7 +485,7 @@ export const Items: CollectionConfig = {
     ...revalidateHooks,
   },
   fields: [
-    textId('Identifier', 'E.g. i02320'),
+    textId('Identifier', 'E.g. i02320', { re: /^i\d+$/, message: 'Use i followed by digits, e.g. i02320.' }),
     { name: 'editionId', type: 'relationship', relationTo: 'editions', label: 'Edition', required: true },
     { name: 'libraryId', type: 'relationship', relationTo: 'libraries', label: 'Library', required: true },
     {
@@ -507,14 +543,14 @@ export const Themes: CollectionConfig = {
   slug: 'themes',
   labels: { singular: 'Theme', plural: 'Themes' },
   admin: { group: 'Highlights', useAsTitle: 'title', defaultColumns: ['title', 'order'] },
-  access: catalogue,
+  access: reference,
   hooks: revalidateHooks,
   fields: [
     textId('Identifier (URL)', 'Shown at /temas/[identifier]. E.g. geracao-de-70'),
     { name: 'title', type: 'text', label: 'Title (in Portuguese)', required: true },
     { name: 'description', type: 'textarea', label: 'Introduction (in Portuguese)', required: true },
     { name: 'workIds', type: 'relationship', relationTo: 'works', hasMany: true, label: 'Works', required: true },
-    { name: 'order', type: 'number', label: 'Order', defaultValue: 0, admin: { position: 'sidebar' } },
+    { name: 'order', type: 'number', label: 'Order', defaultValue: 0, validate: wholeNumber(0), admin: { position: 'sidebar' } },
   ],
 };
 
@@ -529,7 +565,7 @@ const rankedEditions = (name: string, label: string): Field => ({
       type: 'row',
       fields: [
         { name: 'editionId', type: 'relationship', relationTo: 'editions', label: 'Edition', required: true },
-        { name: 'views', type: 'number', label: 'Views', required: true, min: 0 },
+        { name: 'views', type: 'number', label: 'Views', required: true, validate: wholeNumber(0) },
       ],
     },
   ],

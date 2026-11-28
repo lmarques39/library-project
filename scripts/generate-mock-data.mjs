@@ -8,7 +8,7 @@
 //
 // Deterministic: the same seed always produces the same files.
 // Run with `npm run data:generate`.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 // ---------- seeded PRNG (mulberry32) ----------
 let seed = 20261127;
@@ -333,13 +333,69 @@ for (const [pid, name, birthYear, deathYear, role, bio, workDefs] of AUTHORS) {
   }
 }
 
-function isbn13() {
-  const digits = `978972${String(int(0, 9999999)).padStart(7, '0')}`.slice(0, 12).split('').map(Number);
-  const sum = digits.reduce((s, d, i) => s + d * (i % 2 ? 3 : 1), 0);
-  const check = (10 - (sum % 10)) % 10;
-  const s = [...digits, check].join('');
-  return `${s.slice(0, 3)}-${s.slice(3, 6)}-${s.slice(6, 11)}-${s.slice(11, 12)}-${s.slice(12)}`;
+// ---------- ISBN ----------
+// The ISBN started in 1970 (ISBN-10) and became 13 digits on 1 January 2007.
+// Editions before 1972 (the earliest this catalogue assigns) have none. Each
+// publisher has one fixed registrant and the country's group prefix (Portugal
+// 972; English 0 or 1; French 2; Spanish 84; Italian 88). Title numbers come
+// from a second PRNG, so the main random sequence (and the ids) stay stable.
+let seed2 = 7391025;
+function rand2() {
+  seed2 |= 0;
+  seed2 = (seed2 + 0x6d2b79f5) | 0;
+  let t = Math.imul(seed2 ^ (seed2 >>> 15), 1 | seed2);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 }
+const ISBN_GROUP = {
+  'Harbour Press': '0', 'Northgate Books': '1', 'Éditions du Quai': '2', 'Ediciones Meseta': '84', 'Edizioni Laguna': '88',
+};
+const registrants = new Map();
+const usedIsbn = new Set();
+function registrantOf(publisher) {
+  if (!registrants.has(publisher)) registrants.set(publisher, String(10 + registrants.size * 5).padStart(2, '0'));
+  return registrants.get(publisher);
+}
+function isbn10Check(d9) {
+  const sum = d9.split('').reduce((s, c, i) => s + Number(c) * (10 - i), 0);
+  const c = (11 - (sum % 11)) % 11;
+  return c === 10 ? 'X' : String(c);
+}
+function isbn13Check(d12) {
+  const sum = d12.split('').reduce((s, c, i) => s + Number(c) * (i % 2 ? 3 : 1), 0);
+  return String((10 - (sum % 10)) % 10);
+}
+function makeIsbn(publisher, year) {
+  const group = ISBN_GROUP[publisher] ?? '972';
+  const reg = registrantOf(publisher);
+  const titleLen = 7 - group.length;
+  for (;;) {
+    const title = String(Math.floor(rand2() * 10 ** titleLen)).padStart(titleLen, '0');
+    const body = `${group}${reg}${title}`;
+    const isbn = year >= 2007
+      ? `978-${group}-${reg}-${title}-${isbn13Check(`978${body}`)}`
+      : `${group}-${reg}-${title}-${isbn10Check(body)}`;
+    if (!usedIsbn.has(isbn)) {
+      usedIsbn.add(isbn);
+      return isbn;
+    }
+  }
+}
+
+// Modern-sounding publisher names get a period-appropriate form before 1850.
+const OLD_PUBLISHER = {
+  'Edições Atlântico': 'Tipografia Atlântica',
+  'Casa Editora Tágide': 'Tipografia Tágide',
+  'Editorial Gaivota': 'Tipografia da Gaivota',
+  'Edições Sol Nascente': 'Tipografia do Sol Nascente',
+  'Edições Planície': 'Tipografia da Planície',
+  'Editora Ilha Verde': 'Tipografia da Ilha Verde',
+};
+
+// Works with a free full text (public-domain source): used to keep rights consistent.
+const FREE_WORKS = new Set(
+  existsSync('data/free-texts.json') ? JSON.parse(readFileSync('data/free-texts.json', 'utf8')).map((f) => f.workId) : [],
+);
 
 const TARGET_EDITIONS = 1300;
 const totalWeight = works.reduce((s, w) => s + w._weight, 0);
@@ -364,13 +420,30 @@ for (const w of works) {
     } else if (w._opts.oldTitle && year < 1945) {
       title = w._opts.oldTitle;
     }
-    const [publisher, place] = language === 'pt' ? pick(PUBLISHERS_PT) : pick(PUBLISHERS_FOREIGN[language]);
-    const subtitle = chance(0.22) ? pick(SUBTITLES) : null;
+    let [publisher, place] = language === 'pt' ? pick(PUBLISHERS_PT) : pick(PUBLISHERS_FOREIGN[language]);
+    if (year < 1850 && OLD_PUBLISHER[publisher]) publisher = OLD_PUBLISHER[publisher];
+    const rawSubtitle = chance(0.22) ? pick(SUBTITLES) : null; // drives the rights roll below, as before
+    let subtitle = rawSubtitle;
+    // No critical or commemorative editions before 1900; no Portuguese subtitle on a foreign-language edition.
+    if (year < 1900 && (subtitle === 'edição crítica' || subtitle === 'edição comemorativa')) subtitle = null;
+    if (language !== 'pt') subtitle = null;
     const [minP, maxP] = PAGES[w.subjects[0]];
     let rights = 'unknown';
+    let accessRights = null;
     if (translated) rights = year > 1950 ? 'in_copyright' : 'unknown';
-    else if (subtitle === 'edição crítica' || subtitle === 'com introdução e notas') rights = year > 1955 ? 'in_copyright' : 'public_domain';
-    else if (workPD) rights = chance(0.06) ? 'orphan' : 'public_domain';
+    else if (rawSubtitle === 'edição crítica' || rawSubtitle === 'com introdução e notas') rights = year > 1955 ? 'in_copyright' : 'public_domain';
+    else if (workPD) {
+      // 'orphan' only applies to works whose authors are NOT in the public domain
+      // (life + 70 years). Every author here died more than 70 years ago, so a
+      // modern edition of the text is public domain. The roll is kept, and
+      // decides the access draw below as before, so the random sequence (and
+      // every id) stays the same.
+      accessRights = chance(0.06) ? 'orphan' : 'public_domain';
+      rights = 'public_domain';
+    }
+    // Same rolls as before, in the same order (ids stay stable); the number itself comes from makeIsbn.
+    const hasIsbn = year >= 1972 && chance(0.85);
+    if (hasIsbn) int(0, 9999999);
     const edition = {
       id: eNum,
       workId: w.id,
@@ -380,7 +453,7 @@ for (const w of works) {
       publisher,
       place,
       year,
-      isbn: year >= 1972 && chance(0.85) ? isbn13() : null,
+      isbn: hasIsbn ? makeIsbn(publisher, year) : null,
       language,
       pages: int(minP, maxP),
     };
@@ -393,7 +466,7 @@ for (const w of works) {
       used.add(lib.id);
       iNum += 1;
       let access;
-      if (rights === 'public_domain') access = weightedPick(['pdf', 'local', 'unavailable'], (a) => ({ pdf: 6, local: 3, unavailable: 1 })[a]);
+      if ((accessRights ?? rights) === 'public_domain') access = weightedPick(['pdf', 'local', 'unavailable'], (a) => ({ pdf: 6, local: 3, unavailable: 1 })[a]);
       else access = weightedPick(['local', 'unavailable'], (a) => ({ local: 7, unavailable: 3 })[a]);
       items.push({
         id: `i${String(iNum).padStart(5, '0')}`,
@@ -407,6 +480,18 @@ for (const w of works) {
         checkedAt: `2026-${String(int(1, 10)).padStart(2, '0')}-${String(int(1, 28)).padStart(2, '0')}`,
       });
     }
+  }
+}
+
+// Consistency guard: 'orphan' is only for works whose authors are NOT in the public
+// domain, and a work with a free full text never carries it.
+{
+  const editionWork = new Map(editions.map((e) => [e.id, e.workId]));
+  const workById = new Map(works.map((w) => [w.id, w]));
+  for (const i of items) {
+    if (i.rights !== 'orphan') continue;
+    const w = workById.get(editionWork.get(i.editionId));
+    if (FREE_WORKS.has(w.id) || w._death + 70 < 2026) throw new Error(`Orphan rights on a public-domain work: ${i.id} (${w.title})`);
   }
 }
 

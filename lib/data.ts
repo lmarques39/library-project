@@ -3,6 +3,7 @@
 // lib/schemas.ts. Server-only: never import from a client component.
 import 'server-only';
 import { cache } from 'react';
+import { unstable_cache } from 'next/cache';
 import { getPayload, type CollectionSlug } from 'payload';
 import config from '@payload-config';
 import type * as P from '@/payload-types';
@@ -24,7 +25,11 @@ import type {
   Work,
 } from './schemas';
 import { ACCESS_LABELS, ACCESS_RANK, LANGUAGE_LABELS, PERIODS, periodOf } from './labels';
-import { slugify } from './slug';
+import { BLOB_PREFIX, blobBaseUrl } from './blob';
+import { catalogueTag } from './cache-tags';
+import { surnameKey } from './format';
+import { safeHttpsUrl } from './safe-url';
+import { coverIsOfEdition } from './cover-edition';
 
 // ---------------------------------------------------------------- loading
 
@@ -72,8 +77,18 @@ export interface CoverImage {
   cardSrc: string;
 }
 
-/** Public URL of a cover file; covers are served from our own origin, never hotlinked. */
-const coverUrl = (filename: string) => `/api/covers/file/${encodeURIComponent(filename)}`;
+/**
+ * Public URL of a cover file. With Vercel Blob (BLOB_READ_WRITE_TOKEN) the browser loads it
+ * straight from the public Blob store (no function invocation per image; the host is in the
+ * CSP img-src, lib/security-headers.ts). Locally the files are served by Payload.
+ * Works for the original and for the `sizes` filenames alike.
+ */
+const coverUrl = (filename: string) => {
+  const blob = blobBaseUrl();
+  return blob
+    ? `${blob}/${BLOB_PREFIX.covers}/${encodeURIComponent(filename)}`
+    : `/api/covers/file/${encodeURIComponent(filename)}`;
+};
 
 /** A work as the site uses it: metadata plus where to read or buy it. */
 export interface CatalogueWork extends Work {
@@ -95,24 +110,105 @@ interface Snapshot {
   popularity: Record<PopularityPeriod, { editionId: number; views: number }[]>;
 }
 
-async function fetchSnapshot(): Promise<Snapshot> {
-  const payload = await getPayload({ config });
-  const all = async <S extends CollectionSlug>(collection: S) =>
-    (await payload.find({ collection, pagination: false, depth: 0, overrideAccess: true, sort: 'id' })).docs;
+// Every collection is read once and kept in Next's data cache under its own tag
+// (cms/revalidate.ts expires the tag of the collection that was edited). Pages
+// and the /dados routes built from these reads inherit the tags, so they are
+// regenerated on the next visit after an edit. The one-hour lifetime is only a
+// safety net for changes made without going through the CMS hooks (e.g. a seed
+// run straight against the production database).
+const SAFETY_NET_SECONDS = 3600;
+const listCached = <S extends CollectionSlug>(collection: S) =>
+  unstable_cache(
+    async () => {
+      const payload = await getPayload({ config });
+      return (await payload.find({ collection, pagination: false, depth: 0, overrideAccess: true, sort: 'id' })).docs;
+    },
+    ['catalogue', collection],
+    { tags: [catalogueTag(collection)], revalidate: SAFETY_NET_SECONDS },
+  );
+const cachedDocs = {
+  districts: listCached('districts'),
+  municipalities: listCached('municipalities'),
+  libraries: listCached('libraries'),
+  persons: listCached('persons'),
+  subjects: listCached('subjects'),
+  works: listCached('works'),
+  editions: listCached('editions'),
+  items: listCached('items'),
+  files: listCached('files'),
+  covers: listCached('covers'),
+  themes: listCached('themes'),
+};
+const cachedMostViewed = unstable_cache(
+  async () => (await getPayload({ config })).findGlobal({ slug: 'most-viewed', depth: 0, overrideAccess: true }),
+  ['catalogue', 'most-viewed'],
+  { tags: [catalogueTag('most-viewed')], revalidate: SAFETY_NET_SECONDS },
+);
 
+// Row → domain type. Shared with the single-record download lookups below.
+// URLs typed in the CMS are re-checked (https only) before they can reach an href.
+type FileDoc = Pick<P.File, 'id' | 'filename' | 'filesize'>;
+const fileRef = (f: FileDoc | undefined) =>
+  f?.filename ? { id: f.id, filename: f.filename, filesize: f.filesize ?? 0 } : null;
+
+const toLibrary = (x: P.Library): Library => ({
+  id: x.id,
+  name: x.name,
+  municipalityId: sid(x.municipalityId),
+  address: x.address,
+  lat: x.lat,
+  lon: x.lon,
+  hours: x.hours,
+  phone: x.phone ?? null,
+  email: x.email ?? null,
+  website: safeHttpsUrl(x.website),
+});
+
+const toEdition = (x: P.Edition): Edition => ({
+  id: x.id,
+  workId: sid(x.workId),
+  title: x.title,
+  subtitle: x.subtitle ?? null,
+  slug: x.slug,
+  publisher: x.publisher,
+  place: x.place,
+  year: x.year,
+  isbn: x.isbn ?? null,
+  language: x.language as LanguageCode,
+  pages: x.pages,
+});
+
+const toItem = (x: P.Item, file: FileDoc | undefined): Item => ({
+  id: x.id,
+  editionId: nid(x.editionId),
+  libraryId: sid(x.libraryId),
+  access: x.access as Access,
+  rights: x.rights as Rights,
+  checkedAt: x.checkedAt.slice(0, 10),
+  file: fileRef(file),
+});
+
+function toFreeText(ft: P.Work['freeText'], file: FileDoc | undefined): FreeText | null {
+  const sourceUrl = safeHttpsUrl(ft?.sourceUrl);
+  return ft?.source && (sourceUrl || file)
+    ? { source: ft.source, sourceUrl, license: ft.license ?? null, file: fileRef(file) }
+    : null;
+}
+
+async function fetchSnapshot(): Promise<Snapshot> {
   const [d, m, l, p, s, w, e, i, f, cv, t, mv] = await Promise.all([
-    all('districts'),
-    all('municipalities'),
-    all('libraries'),
-    all('persons'),
-    all('subjects'),
-    all('works'),
-    all('editions'),
-    all('items'),
-    all('files'),
-    all('covers'),
-    all('themes'),
-    payload.findGlobal({ slug: 'most-viewed', depth: 0, overrideAccess: true }),
+    cachedDocs.districts(),
+    cachedDocs.municipalities(),
+    cachedDocs.libraries(),
+    cachedDocs.persons(),
+    cachedDocs.subjects(),
+    cachedDocs.works(),
+    cachedDocs.editions(),
+    cachedDocs.items(),
+    cachedDocs.files(),
+    cachedDocs.covers(),
+    cachedDocs.themes(),
+    cachedMostViewed(),
   ]);
   const files = new Map((f as P.File[]).map((x) => [x.id, x]));
   const covers = new Map((cv as P.Cover[]).map((x) => [x.id, x]));
@@ -125,22 +221,11 @@ async function fetchSnapshot(): Promise<Snapshot> {
       slug: x.slug,
       districtId: sid(x.districtId),
     })),
-    libraries: (l as P.Library[]).map((x) => ({
-      id: x.id,
-      name: x.name,
-      municipalityId: sid(x.municipalityId),
-      address: x.address,
-      lat: x.lat,
-      lon: x.lon,
-      hours: x.hours,
-      phone: x.phone ?? null,
-      email: x.email ?? null,
-      website: x.website ?? null,
-    })),
+    libraries: (l as P.Library[]).map(toLibrary),
     persons: (p as P.Person[]).map((x) => ({
       id: x.id,
       name: x.name,
-      slug: x.slug,
+      slug: x.slug ?? x.id, // optional, unused in the CMS (author pages use the id)
       birthYear: x.birthYear ?? null,
       deathYear: x.deathYear ?? null,
       bio: x.bio,
@@ -164,8 +249,8 @@ async function fetchSnapshot(): Promise<Snapshot> {
                 alt: cv.alt,
                 credit: cv.credit,
                 license: cv.license,
-                licenseUrl: cv.licenseUrl ?? null,
-                sourceUrl: cv.sourceUrl,
+                licenseUrl: safeHttpsUrl(cv.licenseUrl),
+                sourceUrl: safeHttpsUrl(cv.sourceUrl) ?? '',
                 src: coverUrl(cv.filename),
                 width: cv.width,
                 height: cv.height,
@@ -173,48 +258,15 @@ async function fetchSnapshot(): Promise<Snapshot> {
                 cardSrc: coverUrl(cv.sizes?.card?.filename ?? cv.filename),
               }
             : null,
-        freeText:
-          ft?.source && (ft.sourceUrl || ftFile)
-            ? {
-                source: ft.source,
-                sourceUrl: ft.sourceUrl ?? null,
-                license: ft.license ?? null,
-                file: ftFile?.filename ? { id: ftFile.id, filename: ftFile.filename, filesize: ftFile.filesize ?? 0 } : null,
-              }
-            : null,
-        buyLinks: (x.buyLinks ?? []).map((b) => ({
-          title: b.title,
-          publisher: b.publisher,
-          language: b.language as LanguageCode,
-          url: b.url,
-        })),
+        freeText: toFreeText(ft, ftFile),
+        buyLinks: (x.buyLinks ?? []).flatMap((b) => {
+          const url = safeHttpsUrl(b.url);
+          return url ? [{ title: b.title, publisher: b.publisher, language: b.language as LanguageCode, url }] : [];
+        }),
       };
     }),
-    editions: (e as P.Edition[]).map((x) => ({
-      id: x.id,
-      workId: sid(x.workId),
-      title: x.title,
-      subtitle: x.subtitle ?? null,
-      slug: x.slug,
-      publisher: x.publisher,
-      place: x.place,
-      year: x.year,
-      isbn: x.isbn ?? null,
-      language: x.language as LanguageCode,
-      pages: x.pages,
-    })),
-    items: (i as P.Item[]).map((x) => {
-      const file = x.file ? files.get(nid(x.file)) : undefined;
-      return {
-        id: x.id,
-        editionId: nid(x.editionId),
-        libraryId: sid(x.libraryId),
-        access: x.access as Access,
-        rights: x.rights as Rights,
-        checkedAt: x.checkedAt.slice(0, 10),
-        file: file?.filename ? { id: file.id, filename: file.filename, filesize: file.filesize ?? 0 } : null,
-      };
-    }),
+    editions: (e as P.Edition[]).map(toEdition),
+    items: (i as P.Item[]).map((x) => toItem(x, x.file ? files.get(nid(x.file)) : undefined)),
     themes: (t as P.Theme[])
       .map((x) => ({
         id: x.id,
@@ -351,11 +403,6 @@ function bestAccess(holdings: Holding[]): Access {
   return holdings.map((h) => effectiveAccess(h.item)).sort((a, b) => ACCESS_RANK[a] - ACCESS_RANK[b])[0] ?? 'unavailable';
 }
 
-/** Sort key for A–Z author lists: surname (last word), then full name. */
-export function surnameKey(name: string): string {
-  return name.split(' ').at(-1) ?? name;
-}
-
 // ---------------------------------------------------------------- records
 
 export async function getRecord(id: number) {
@@ -374,8 +421,13 @@ export interface Card {
   lang: LanguageCode;
   authors: string;
   year: number;
+  /**
+   * The year as shown, one rule everywhere: a card for an edition says
+   * "Edição de 1836"; a card for a work says "Obra de 1572" (first publication).
+   */
+  yearLabel: string;
   best: Access;
-  /** Card-size cover image, when the work has one. */
+  /** Card-size cover image, only when the image shows this very edition. */
   cover: string | null;
 }
 
@@ -388,9 +440,25 @@ function card(c: Catalogue, e: Edition): Card {
     lang: e.language,
     authors: r.authors.map((a) => a.name).join(', '),
     year: e.year,
+    yearLabel: `Edição de ${e.year}`,
     best: bestAccess(r.holdings),
-    cover: r.work.cover?.cardSrc ?? null,
+    // Covers are per work and usually show the first edition: elsewhere the typographic cover is honest.
+    cover: r.work.cover && coverIsOfEdition(r.work.cover, e, r.work.originalLanguage) ? r.work.cover.cardSrc : null,
   };
+}
+
+/** Card for a work (themes, "more by"): the year is the work's first publication, not an edition's. */
+function workCard(c: Catalogue, e: Edition): Card {
+  return { ...card(c, e), yearLabel: `Obra de ${c.work.get(e.workId)!.firstPublished}` };
+}
+
+/** "12 edições (1836–2020)": the span of editions the catalogue holds for a work. */
+export function editionSpan(editions: Pick<Edition, 'year'>[]): string {
+  const n = editions.length;
+  const years = editions.map((e) => e.year);
+  const from = Math.min(...years);
+  const to = Math.max(...years);
+  return `${n} ${n === 1 ? 'edição' : 'edições'}${n > 1 && from !== to ? ` (${from}–${to})` : ''}`;
 }
 
 /** Other works by the same author(s): one edition per work, preferring a downloadable one. */
@@ -401,7 +469,7 @@ export async function moreByAuthors(rec: CatalogueRecord, limit = 6): Promise<Ca
   return works.slice(0, limit).flatMap((w) => {
     const eds = c.editionsByWork.get(w.id) ?? [];
     const pick = eds.find((e) => bestAccess(holdingsFor(c, e.id)) === 'pdf') ?? eds[0];
-    return pick ? [card(c, pick)] : [];
+    return pick ? [workCard(c, pick)] : [];
   });
 }
 
@@ -439,24 +507,32 @@ export interface Download {
   filename: string;
 }
 
-/** Returns what to stream for /descarregar/[item], or null if not allowed. */
+/**
+ * Returns what to stream for /descarregar/[item], or null if not allowed.
+ * Always reads fresh (a librarian may have just withdrawn the file) and fetches
+ * only what it needs: the holding with its edition, library and file (depth 1),
+ * not the whole catalogue. The rights check is the same `isDownloadable`.
+ */
 export async function getDownload(itemId: string): Promise<Download | null> {
-  // Always read fresh: a librarian may have just withdrawn the file.
-  const c = await load();
-  const item = c.item.get(itemId);
-  if (!item || !isDownloadable(item) || !item.file) return null;
-  const edition = c.edition.get(item.editionId);
-  const library = c.library.get(item.libraryId);
-  if (!edition || !library) return null;
-  return { item, edition, library, filename: item.file.filename };
+  const payload = await getPayload({ config });
+  const doc = await payload.findByID({ collection: 'items', id: itemId, depth: 1, overrideAccess: true, disableErrors: true });
+  if (!doc) return null;
+  // Unpopulated relationships (deleted target) come back as bare ids: not downloadable.
+  const { file, editionId, libraryId } = doc;
+  if (typeof file !== 'object' || file === null) return null;
+  if (typeof editionId !== 'object' || typeof libraryId !== 'object') return null;
+  const item = toItem(doc, file);
+  if (!isDownloadable(item) || !item.file) return null;
+  return { item, edition: toEdition(editionId), library: toLibrary(libraryId), filename: item.file.filename };
 }
 
-/** The complete free PDF of a work (/descarregar/obra/[work]), or null. */
+/** The complete free PDF of a work (/descarregar/obra/[work]), or null. Fresh read of just that work and its file. */
 export async function getWorkDownload(workId: string) {
-  const c = await load();
-  const work = c.work.get(workId);
-  if (!work?.freeText?.file) return null;
-  return { work, filename: work.freeText.file.filename };
+  const payload = await getPayload({ config });
+  const work = await payload.findByID({ collection: 'works', id: workId, depth: 1, overrideAccess: true, disableErrors: true });
+  const file = work?.freeText?.file;
+  if (!work || typeof file !== 'object' || file === null || !file.filename) return null;
+  return { work: { id: work.id, title: work.title }, filename: file.filename };
 }
 
 // ---------------------------------------------------------------- people
@@ -601,7 +677,7 @@ export async function getTheme(id: string) {
     if (!w) return [];
     const eds = c.editionsByWork.get(w.id) ?? [];
     const pick = eds.find((e) => bestAccess(holdingsFor(c, e.id)) === 'pdf') ?? eds[0];
-    return pick ? [{ work: w, card: card(c, pick), editions: eds.length }] : [];
+    return pick ? [{ work: w, card: workCard(c, pick), editions: eds.length, span: editionSpan(eds) }] : [];
   });
   return { theme, works };
 }
@@ -612,14 +688,14 @@ export async function getStats() {
   const c = await catalogue();
   return {
     editions: c.editions.length,
+    // Editions (not copies) with at least one downloadable PDF.
+    editionsWithPdf: new Set(c.items.filter(isDownloadable).map((i) => i.editionId)).size,
     pdfs: c.items.filter(isDownloadable).length,
+    // Works with a free full text (the PDF behind "Descarregar o texto integral").
+    fullTexts: c.works.filter((w) => w.freeText?.file).length,
     libraries: c.libraries.length,
     authors: c.persons.length,
   };
-}
-
-export async function listSubjects(): Promise<Subject[]> {
-  return (await catalogue()).subjects;
 }
 
 /** Builds the slim index the /pesquisa page downloads. */
@@ -650,7 +726,7 @@ export async function buildSearchIndex(): Promise<SearchIndex> {
         best: access[0] ?? 'unavailable',
         library: r.holdings[0]?.library.name ?? '—',
         otherLibraries: Math.max(0, r.holdings.length - 1),
-        cover: r.work.cover?.thumbSrc ?? null,
+        cover: r.work.cover && coverIsOfEdition(r.work.cover, edition, r.work.originalLanguage) ? r.work.cover.thumbSrc : null,
       },
     ];
   });
@@ -697,5 +773,3 @@ export async function exportCatalogue() {
     };
   });
 }
-
-export { slugify };

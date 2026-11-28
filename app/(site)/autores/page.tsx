@@ -9,9 +9,14 @@ import {
   type DirectoryEntry,
   type DirectoryGroup,
 } from '@/components/directory/FilterableDirectory';
+import { pageMeta } from '@/lib/seo';
 import styles from '@/components/directory/Directory.module.css';
 
-export const metadata: Metadata = { title: 'Autores' };
+export const metadata: Metadata = pageMeta({
+  title: 'Autores',
+  description: 'Os autores do catálogo, por ordem alfabética do apelido, com as suas obras e edições.',
+  path: '/autores',
+});
 
 
 function lifespan(a: AuthorSummary) {

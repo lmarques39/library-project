@@ -45,9 +45,11 @@ export function Facets({ result, municipio, idPrefix, onToggle, onMunicipio }: P
                     name={key}
                     value={opt.value}
                     checked={opt.selected}
+                    // Nothing to gain from an option with no results (it stays reachable once selected).
+                    disabled={opt.count === 0 && !opt.selected}
                     onChange={(e) => onToggle(key, opt.value, e.currentTarget.checked)}
                   />
-                  <label htmlFor={id}>
+                  <label htmlFor={id} className={opt.count === 0 && !opt.selected ? styles.optionEmpty : undefined}>
                     {opt.label} <span className={styles.count}>({fmt.format(opt.count)})</span>
                   </label>
                 </li>

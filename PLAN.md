@@ -65,15 +65,15 @@ ink `#EDE8DC` 14.6/13.0 · grey `#B3ADA0` 8.0/7.1 · green `#7FC4A5` 8.8/7.8 (bu
 **Layout:** mobile-first; breakpoints 30em / 48em / 64em / 80em; max container 1200px; book grid `repeat(auto-fill, minmax(min(100%, 14rem), 1fr))`; targets ≥44×44px with ≥8px spacing; header not sticky on small screens / high zoom.
 
 ## 6. Tech stack
-- **Next.js 16 (App Router) + React 19 + TypeScript**, mostly **Server Components**, `output: 'export'` (static) for Phase 1.
+- **Next.js 16 (App Router) + React 19 + TypeScript**, mostly **Server Components**, `output: 'export'` (static) for Phase 1 *(superseded, see §12)*.
 - **Client components only for:** search combobox, filters drawer/facets, map, theme toggle.
 - **Route-change accessibility:** a small `RouteAnnouncer`/focus handler: on navigation, move focus to `<main>`'s h1 (or `#main` with `tabindex="-1"`) and announce the page title in a polite live region; update `<title>` per page via metadata.
 - **Styling:** plain CSS with design tokens (custom properties) + cascade layers; CSS Modules for components. No Tailwind, no heavy UI kit.
 - **A11y primitives:** native `<dialog>`, `<details>`, form controls first; React Aria only for the combobox (and dialog if needed).
 - **Data:** mock JSON + **Zod** schemas; all access through `lib/data.ts` (`getRecord`, `listRecords`, `getLibrary`, …) and `lib/search.ts` (interface) so Phase 2 can swap sources/engines.
-- **Search:** **Pagefind** (post-build index over the static export; Portuguese stemming, diacritic folding; filters via `data-pagefind-filter`). Test queries: "Eça"/"Eca", "ação"/"acção".
+- **Search:** *(superseded by the in-memory index, see §12)* **Pagefind** (post-build index over the static export; Portuguese stemming, diacritic folding; filters via `data-pagefind-filter`). Test queries: "Eça"/"Eca", "ação"/"acção".
 - **Map:** **MapLibre GL** (or react-leaflet) loaded via `next/dynamic` with `ssr: false`, only on library pages; EU tile provider (not OSM's public tile servers in production); keyboard-operable markers; attribution visible; the list is always the primary content.
-- **Hosting:** static, EU-only CDN (Cloudflare Pages EU / Scaleway / OVH / Hetzner). Self-hosted fonts; no third-party requests besides map tiles.
+- **Hosting:** *(superseded, see §12)* static, EU-only CDN (Cloudflare Pages EU / Scaleway / OVH / Hetzner). Self-hosted fonts; no third-party requests besides map tiles.
 - **Phase 2 path:** switch to on-demand rendering + CDN cache on a Node host; Meilisearch/Typesense (OpenSearch if real PT stemming at millions of records); PDF.js reader as a lazy client component with keyboard support and fallback.
 
 ## 7. Accessibility requirements (WCAG 2.1 AA)
@@ -117,13 +117,19 @@ Playwright + `@axe-core/playwright` on every template (light and dark), Pa11y CI
 
 ## 12. Change log: 2026-11-27 (owner's decision)
 - **PDF downloads are in.** PDFs are stored by us (not only linked) and served by `/descarregar/[item]` only when access = PDF, rights = public domain and a file is attached. The CMS refuses "Disponível em PDF" otherwise. In the demo every PDF is a one-page placeholder.
-- **CMS at `/admin`: Payload 3 (MIT, self-hosted, free) + SQLite.** Roles: *administrador* (everything) and *bibliotecário* (only their library's holdings and their own uploads). The public site still has no accounts.
-- **Rendering:** no longer `output: 'export'`. It runs on a Node server (the Phase 2 path in §6). Public pages are still prerendered and regenerated on demand when content changes in /admin (`revalidatePath`).
+- **CMS at `/admin`: Payload 3 (MIT, self-hosted, free) + SQLite.** Roles: *administrador* (everything, including all catalogue metadata) and *bibliotecário* (only their library's holdings and their own PDF uploads; no edits to works, authors, editions, themes or libraries, see the 2026-11-28 update below). The public site still has no accounts.
+- **Rendering:** no longer `output: 'export'`. It runs on a Node server (the Phase 2 path in §6). Public pages are still prerendered and regenerated on demand when content changes in /admin (tag-based revalidation since 2026-11-28).
 - **Search:** the in-memory engine over `/dados/pesquisa.json` (regenerated after edits) replaces Pagefind, whose post-build index would go stale with a CMS. Same `SearchEngine` interface; Meilisearch/Typesense is still the Phase 2 option.
 - **Combobox:** own ARIA APG implementation instead of React Aria (smaller bundle; covered by tests).
 - **Home:** "Os mais vistos" manual carousel (no auto-rotation). View counts are fictional until server-side, cookie-less counting exists.
 - **Map:** MapLibre + OpenFreeMap (EU, free), loaded only when the user presses «Mostrar o mapa».
 - **Hosting:** EU Node host (e.g. Hetzner, Scaleway or OVH) with persistent disk for SQLite and PDFs, or Postgres + S3-compatible EU storage at scale.
+
+- **Update 2026-11-28 (Vercel, Turso, Blob).** The site is deployed on **Vercel** (functions in dub1); the database is **Turso/libSQL** in production (SQLite file locally) and PDFs and covers live in **Vercel Blob** (`@payloadcms/storage-vercel-blob`; locally in `media/`). This supersedes the "persistent disk" hosting note above.
+- **Redirect downloads.** `/descarregar/…` checks access and rights, then redirects (302) to the unguessable Blob URL (`?download=1`) instead of streaming, because Vercel caps a response at 4.5 MB. Locally it still streams. Covers load straight from the public Blob store.
+- **Admin-only catalogue (decision).** Works, authors, editions, themes, subjects, libraries, municipalities and districts can only be created, changed and deleted by administrators. Librarians manage only the holdings and PDF files of their own library.
+- **Caching.** Catalogue reads are cached per collection with tags (`unstable_cache`); an edit in /admin expires only that collection's tag, after the transaction commits (`cms/revalidate.ts`), replacing the earlier site-wide `revalidatePath`.
+- **Superseded:** `output: 'export'` (static) and the CDN-only hosting in §6; **Pagefind** (see Search above; the in-memory index is used); and `next start` on a Node host as the way to run in production (production is Vercel; `next start` is still used by the local test run).
 
 ## 11. Risks
 Most municipal libraries may hold no PDFs (a national e-book lending service with DRM was announced Dec 2024: verify before Phase 2); few library systems expose harvest endpoints (rely on PORBASE); rights errors carry legal exposure; no machine-readable library directory with coordinates; App Router client navigation needs explicit focus/announcement handling.

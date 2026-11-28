@@ -3,6 +3,8 @@ import { slugify } from '@/lib/slug';
 import { notAvailable, pdfResponse } from '@/lib/pdf-response';
 
 export const dynamic = 'force-dynamic';
+// A lookup plus a redirect or a short stream: fail fast instead of holding a function open.
+export const maxDuration = 15;
 
 /** The complete public-domain text of a work (e.g. for an edition that is a protected translation). */
 export async function GET(req: Request, { params }: { params: Promise<{ work: string }> }) {
