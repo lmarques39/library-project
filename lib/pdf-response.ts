@@ -2,6 +2,7 @@ import 'server-only';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { PDF_DIR } from '@/cms/collections';
+import { blobPdfUrl } from '@/lib/blob';
 
 const text = (body: string, status: number, extra: Record<string, string> = {}) =>
   new Response(body, {
@@ -36,7 +37,7 @@ export function contentDisposition(name: string): string {
 }
 
 /**
- * Streams a stored PDF as an attachment. The stored name never escapes the
+ * Streams a stored PDF as an attachment (or, with Vercel Blob, redirects to it). The stored name never escapes the
  * PDF folder. HEAD gets the same headers without the body.
  *
  * Caching: the response may be kept by the browser only (`private`) and must
@@ -44,6 +45,16 @@ export function contentDisposition(name: string): string {
  * file can change in the CMS at any moment.
  */
 export async function pdfResponse(storedName: string, downloadName: string, req?: Request): Promise<Response> {
+  // On Vercel the PDFs live in Blob. A function response is capped at 4.5 MB,
+  // so instead of streaming we redirect to the file's (unguessable) Blob URL;
+  // the caller has already checked access and rights.
+  const remote = blobPdfUrl(storedName);
+  if (remote) {
+    return new Response(null, {
+      status: 302,
+      headers: { Location: remote, 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff' },
+    });
+  }
   const file = path.resolve(PDF_DIR, path.basename(storedName));
   if (!file.startsWith(PDF_DIR + path.sep)) return text('Pedido inválido.', 400);
   let info;

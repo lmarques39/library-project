@@ -91,7 +91,7 @@ desenvolvimento); nunca no *build* de produção.
   aceitam só JPEG, PNG e WebP.
 - SVG, HTML e XML são sempre recusados (podem conter scripts).
 - A extensão tem de corresponder ao conteúdo; o tipo guardado é o detetado.
-- Limite de 60 MB por ficheiro (5 MB nas capas); sem "colar URL" (o servidor não descarrega ficheiros de terceiros).
+- Limite de 60 MB por PDF localmente e 4 MB na Vercel (limite de 4,5 MB por pedido das funções); 4 MB nas capas; sem "colar URL" (o servidor não descarrega ficheiros de terceiros).
 
 ### Capas (`covers`)
 

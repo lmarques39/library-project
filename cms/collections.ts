@@ -15,7 +15,11 @@ export const PDF_DIR = path.resolve(dirname, '../media/pdfs');
 // Payload's copies of the covers. The downloaded originals stay in media/covers/<workId>.<ext> (seed input).
 export const COVERS_DIR = path.resolve(dirname, '../media/cover-files');
 
-const MAX_COVER_BYTES = 5 * 1024 * 1024;
+// Vercel caps a function's request and response body at 4.5 MB. Covers are served
+// through Payload (/api/covers/file/…) and admin uploads pass through a function,
+// so on Vercel both stay under 4 MB; bigger PDFs are loaded with the seed instead.
+const MAX_COVER_BYTES = 4 * 1024 * 1024;
+const MAX_PDF_BYTES = (process.env.VERCEL ? 4 : 60) * 1024 * 1024;
 
 const LANGUAGES = [
   { label: 'Portuguese', value: 'pt' },
@@ -175,7 +179,7 @@ export const Files: CollectionConfig = {
   // checks the file's first bytes). No "paste URL": files come from disk only.
   upload: { staticDir: PDF_DIR, mimeTypes: mimeTypesFor(['pdf']), pasteURL: false },
   hooks: {
-    beforeOperation: [guardUpload(['pdf'])],
+    beforeOperation: [guardUpload(['pdf']), guardSize(MAX_PDF_BYTES)],
     beforeChange: [
       ({ req, data, operation }) => {
         if (operation === 'create' && req.user) data.uploadedBy = req.user.id;

@@ -1,3 +1,4 @@
+import { siteUrl as resolveSiteUrl } from './site-url';
 // HTTP security headers for every route (used by next.config.ts; see SECURITY.md).
 //
 // CSP design. The public pages are statically generated (and regenerated on
@@ -15,7 +16,7 @@
 // styles, so it gets its own, looser policy, scoped to /admin only.
 
 /** Origin of the public site (scheme + host + port), from SITE_URL. */
-export function siteOrigin(siteUrl = process.env.SITE_URL): string | null {
+export function siteOrigin(siteUrl = resolveSiteUrl()): string | null {
   try {
     return siteUrl ? new URL(siteUrl).origin : null;
   } catch {
@@ -29,7 +30,7 @@ export function siteOrigin(siteUrl = process.env.SITE_URL): string | null {
  * upgrade-insecure-requests, or every asset request would be sent to https.
  */
 export const isHttpsProduction = (env: NodeJS.ProcessEnv = process.env) =>
-  env.NODE_ENV === 'production' && siteOrigin(env.SITE_URL)?.startsWith('https://') === true;
+  env.NODE_ENV === 'production' && siteOrigin(resolveSiteUrl(env))?.startsWith('https://') === true;
 
 const MAP_HOST = 'https://tiles.openfreemap.org';
 
@@ -134,12 +135,12 @@ export function securityHeaders(env: NodeJS.ProcessEnv = process.env): { source:
   return [
     {
       source: '/:path*',
-      headers: [...base, { key: 'Content-Security-Policy', value: siteCsp({ dev, https, origin: siteOrigin(env.SITE_URL) }) }],
+      headers: [...base, { key: 'Content-Security-Policy', value: siteCsp({ dev, https, origin: siteOrigin(resolveSiteUrl(env)) }) }],
     },
     // Later entries win for the same header key: /admin gets its own CSP.
     {
       source: '/admin/:path*',
-      headers: [{ key: 'Content-Security-Policy', value: adminCsp({ dev, https, origin: siteOrigin(env.SITE_URL) }) }],
+      headers: [{ key: 'Content-Security-Policy', value: adminCsp({ dev, https, origin: siteOrigin(resolveSiteUrl(env)) }) }],
     },
   ];
 }

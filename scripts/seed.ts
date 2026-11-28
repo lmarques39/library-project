@@ -95,19 +95,22 @@ async function load<T>(label: string, rows: T[], create: (row: T) => Promise<unk
   console.log(`✓ ${label}: ${rows.length}`);
 }
 
-const opts = { context: ctx, overrideAccess: true, depth: 0 } as const;
+// A fresh context object per call: plugins write flags into req.context (the
+// Vercel Blob plugin sets `skipCloudStorage` after an upload), and a shared
+// object would leak that flag into every later create, silently skipping uploads.
+const opts = () => ({ context: { ...ctx }, overrideAccess: true, depth: 0 }) as const;
 
-await load('distritos', data.districts, (d) => payload.create({ collection: 'districts', data: { id: d.code, name: d.name }, ...opts }));
-await load('municípios', data.municipalities, (m) => payload.create({ collection: 'municipalities', data: { ...m, id: m.code }, ...opts }));
+await load('distritos', data.districts, (d) => payload.create({ collection: 'districts', data: { id: d.code, name: d.name }, ...opts() }));
+await load('municípios', data.municipalities, (m) => payload.create({ collection: 'municipalities', data: { ...m, id: m.code }, ...opts() }));
 await load('bibliotecas', data.libraries, (l) =>
-  payload.create({ collection: 'libraries', data: { ...l, phone: l.phone ?? undefined }, ...opts }),
+  payload.create({ collection: 'libraries', data: { ...l, phone: l.phone ?? undefined }, ...opts() }),
 );
-await load('assuntos', data.subjects, (s) => payload.create({ collection: 'subjects', data: s, ...opts }));
+await load('assuntos', data.subjects, (s) => payload.create({ collection: 'subjects', data: s, ...opts() }));
 await load('autores', data.persons, (p) =>
   payload.create({
     collection: 'persons',
     data: { ...p, birthYear: p.birthYear ?? undefined, deathYear: p.deathYear ?? undefined },
-    ...opts,
+    ...opts(),
   }),
 );
 // Complete public-domain PDFs, uploaded once per work.
@@ -121,7 +124,7 @@ for (const ft of data.freeTexts) {
     collection: 'files',
     data: { description: `${work.title} – texto integral (${ft.sourceName})` },
     file: { data: buf, mimetype: 'application/pdf', name: `${ft.workId}-${work.title.normalize('NFD').replace(/[^\w]+/g, '-').toLowerCase()}.pdf`, size: buf.length },
-    ...opts,
+    ...opts(),
   });
   freeFileByWork.set(ft.workId, file.id);
 }
@@ -145,7 +148,7 @@ for (const c of data.covers) {
       sourceUrl: c.sourceUrl,
     },
     file: { data: buf, mimetype: MIME[ext], name: c.file, size: buf.length },
-    ...opts,
+    ...opts(),
   });
   coverByWork.set(c.workId, doc.id);
 }
@@ -165,14 +168,14 @@ await load('obras', data.works, (w) => {
         .filter((b) => b.workId === w.id)
         .map(({ title, publisher, language, url }) => ({ title, publisher, language, url })),
     },
-    ...opts,
+    ...opts(),
   });
 });
 await load('edições', data.editions, (e) =>
   payload.create({
     collection: 'editions',
     data: { ...e, subtitle: e.subtitle ?? undefined, isbn: e.isbn ?? undefined },
-    ...opts,
+    ...opts(),
   }),
 );
 
@@ -187,14 +190,14 @@ await load('exemplares', data.items, async (item) => {
   await payload.create({
     collection: 'items',
     data: { id, editionId, libraryId, access, rights, checkedAt, file: fileId },
-    ...opts,
+    ...opts(),
   });
 });
 
-await load('temas', data.themes, (t) => payload.create({ collection: 'themes', data: t, ...opts }));
+await load('temas', data.themes, (t) => payload.create({ collection: 'themes', data: t, ...opts() }));
 
 const pop = Object.fromEntries(data.popularity.map((p) => [p.period, p.items]));
-await payload.updateGlobal({ slug: 'most-viewed', data: { semana: pop.semana, mes: pop.mes }, ...opts });
+await payload.updateGlobal({ slug: 'most-viewed', data: { semana: pop.semana, mes: pop.mes }, ...opts() });
 console.log('✓ os mais vistos');
 
 const { ADMIN_EMAIL, ADMIN_PASSWORD, LIBRARIAN_EMAIL, LIBRARIAN_PASSWORD } = process.env;

@@ -28,6 +28,7 @@
   "dependencies": {
     "@payloadcms/db-sqlite": "^3.94.2",
     "@payloadcms/next": "^3.94.2",
+    "@payloadcms/storage-vercel-blob": "^3.94.2",
     "@payloadcms/ui": "^3.94.2",
     "graphql": "^16.15.0",
     "maplibre-gl": "^6.20.0",
@@ -36,8 +37,8 @@
     "pdf-lib": "^1.17.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "sharp": "^0.35.5",
     "server-only": "^0.0.1",
+    "sharp": "^0.35.5",
     "zod": "^4.6.7"
   },
   "devDependencies": {

@@ -19,6 +19,7 @@ import { BookGrid } from '@/components/catalogue/BookGrid';
 import { CopyField } from '@/components/catalogue/CopyField';
 import { CoverFigure } from '@/components/catalogue/CoverFigure';
 import styles from './page.module.css';
+import { siteUrl as resolveSiteUrl } from '@/lib/site-url';
 
 // Prerendered at build; editions created later in /admin render on first visit.
 export async function generateStaticParams() {
@@ -71,7 +72,7 @@ export default async function RecordPage({ params }: Props) {
   const more = await moreByAuthors(record);
   const lang = edition.language === 'pt' ? undefined : edition.language;
   const authorNames = authors.map((a) => a.name);
-  const siteUrl = process.env.SITE_URL ?? 'http://localhost:3000';
+  const siteUrl = resolveSiteUrl() ?? 'http://localhost:3000';
   const permalink = `${siteUrl}${recordHref(edition)}`;
   const rights = holdings[0]?.item.rights ?? 'unknown';
   const downloadable = holdings.filter((h) => h.downloadable);

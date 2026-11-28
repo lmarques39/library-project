@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sqliteAdapter } from '@payloadcms/db-sqlite';
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob';
 import { en } from '@payloadcms/translations/languages/en';
 import { buildConfig } from 'payload';
 import sharp from 'sharp';
@@ -19,8 +20,15 @@ import {
   Users,
   Works,
 } from './cms/collections';
+import { BLOB_PREFIX } from './lib/blob';
+import { siteUrl as resolveSiteUrl } from './lib/site-url';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
+
+// On Vercel there is no persistent disk: a local SQLite file would be empty and lost.
+if (process.env.VERCEL && !process.env.DATABASE_URI?.startsWith('libsql://')) {
+  throw new Error('On Vercel, DATABASE_URI must be a Turso URL (libsql://…) with DATABASE_AUTH_TOKEN.');
+}
 
 // The secret signs login tokens and cookies: refuse to start with a missing or weak one.
 const secret = process.env.PAYLOAD_SECRET;
@@ -36,7 +44,7 @@ if (secret.length < 32) {
  * auth cookie (CSRF): the site itself, plus the local dev (3000) and test
  * (4173) servers when the site runs on localhost.
  */
-function trustedOrigins(siteUrl = process.env.SITE_URL): string[] {
+function trustedOrigins(siteUrl = resolveSiteUrl()): string[] {
   const origins = new Set<string>();
   try {
     if (siteUrl) origins.add(new URL(siteUrl).origin);
@@ -50,7 +58,7 @@ function trustedOrigins(siteUrl = process.env.SITE_URL): string[] {
 const origins = trustedOrigins();
 
 export default buildConfig({
-  serverURL: process.env.SITE_URL,
+  serverURL: resolveSiteUrl(),
   // Resizes cover images (the thumbnail and card sizes of the Covers collection).
   sharp,
   secret,
@@ -74,10 +82,34 @@ export default buildConfig({
   collections: [Editions, Items, Files, Covers, Works, Persons, Subjects, Themes, Libraries, Municipalities, Districts, Users],
   globals: [MostViewed],
   db: sqliteAdapter({
-    client: { url: process.env.DATABASE_URI ?? 'file:./db/payload.sqlite' },
+    // Local: a SQLite file. Production (Vercel): Turso/libSQL, `libsql://…` plus an auth token.
+    client: {
+      url: process.env.DATABASE_URI ?? 'file:./db/payload.sqlite',
+      authToken: process.env.DATABASE_AUTH_TOKEN || undefined,
+    },
     migrationDir: path.resolve(dirname, 'migrations'),
     push: false, // schema changes go through migrations/ (npm run setup)
   }),
+  plugins: [
+    // On Vercel the disk is read-only and not shared, so uploads go to Vercel Blob.
+    // Without BLOB_READ_WRITE_TOKEN (local dev, tests) the plugin is off and
+    // files stay in media/. `alwaysInsertFields` keeps the DB schema (the
+    // `prefix` column) identical in both modes, so one set of migrations fits both.
+    vercelBlobStorage({
+      enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+      token: process.env.BLOB_READ_WRITE_TOKEN,
+      alwaysInsertFields: true,
+      // Unguessable file URLs: PDFs are only handed out after the rights check.
+      addRandomSuffix: true,
+      // Uploads pass through the server so cms/upload-guards.ts can check the
+      // real bytes. On Vercel that caps an /admin upload at 4.5 MB.
+      clientUploads: false,
+      collections: {
+        files: { prefix: BLOB_PREFIX.files },
+        covers: { prefix: BLOB_PREFIX.covers },
+      },
+    }),
+  ],
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   graphQL: { disable: true },
   telemetry: false,

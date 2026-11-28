@@ -16,7 +16,8 @@ Documentos: [PLAN.md](PLAN.md) (plano e decisões) · [SECURITY.md](SECURITY.md)
 |---|---|
 | Framework | Next.js 16.4 (App Router, páginas estáticas ISR) |
 | UI | React 19.3, TypeScript 6, Sass |
-| CMS e base de dados | Payload CMS 3.94 (`@payloadcms/next`, `@payloadcms/ui`) + SQLite (`@payloadcms/db-sqlite`), com migrações (`push: false`) |
+| CMS e base de dados | Payload CMS 3.94 (`@payloadcms/next`, `@payloadcms/ui`) + SQLite (`@payloadcms/db-sqlite`), com migrações (`push: false`); em produção, Turso (libSQL) |
+| Alojamento | Vercel (funções em Dublin, `dub1`) + Vercel Blob para PDFs e capas (`@payloadcms/storage-vercel-blob`) |
 | Validação | Zod 4 (dados do seed e esquemas) |
 | Mapa | MapLibre GL 6 + mosaicos OpenFreeMap (só carrega quando a pessoa pede o mapa) |
 | Imagens | sharp (capas) |
@@ -95,6 +96,33 @@ npm run dev                      # http://localhost:3000  ·  CMS: http://localh
 - `npm run db:reset` apaga a BD local, migra e volta a fazer o seed (use-o depois de alterar `data/*.json` ou os PDFs).
 - Para obter os PDFs e capas: `npm run covers:fetch` e `npm run texts:build` (ver acima), depois `npm run db:reset`.
 - Em produção defina `SITE_URL=https://…` antes de `npm run build` (HSTS, `upgrade-insecure-requests`, cookies `Secure`).
+
+## Deploy (Vercel + Turso + Vercel Blob)
+
+Em produção o site corre na **Vercel**, a base de dados é a **Turso** (SQLite/libSQL alojado, Irlanda) e os PDFs e capas ficam no **Vercel Blob** (Dublin). Localmente nada muda: sem `DATABASE_AUTH_TOKEN` e `BLOB_READ_WRITE_TOKEN` usa-se o ficheiro SQLite e a pasta `media/`.
+
+Porquê: as funções da Vercel não têm disco persistente (o SQLite local e `media/` não existiriam) e cada resposta está limitada a 4,5 MB. Por isso:
+
+- **Downloads de PDF** — depois de verificar os direitos, `/descarregar/…` responde com um redirect 302 para o ficheiro no Blob (`?download=1`). Os nomes levam um sufixo aleatório, por isso os URLs não se adivinham.
+- **Capas** — continuam servidas pelo nosso domínio (`/api/covers/file/…`), por isso a CSP não muda; limite de 4 MB.
+- **Uploads no /admin** passam pelo servidor (para verificar os bytes reais do ficheiro), o que na Vercel os limita a 4 MB. PDFs maiores entram pelo seed.
+- `SITE_URL` é opcional na Vercel: sem ele usa-se o domínio de produção do projeto (`VERCEL_PROJECT_PRODUCTION_URL`). Nas *previews* o login no /admin não funciona (outra origem, CSRF) — é intencional.
+
+Variáveis de ambiente (Production, na Vercel): `PAYLOAD_SECRET`, `DATABASE_URI` (`libsql://…`), `DATABASE_AUTH_TOKEN`, `BLOB_READ_WRITE_TOKEN` (criado ao ligar a store Blob). Na Vercel o site recusa arrancar sem um `DATABASE_URI` da Turso.
+
+Primeira vez (a partir da tua máquina, com os segredos de produção num ficheiro ignorado pelo git, p. ex. `.env.vercel-production` — **não** uses `.env.production.local`, que o Next carregaria nos builds locais):
+
+```bash
+turso db create biblioteca-tuga --location aws-eu-west-1
+turso db tokens create biblioteca-tuga          # → DATABASE_AUTH_TOKEN
+vercel link --project <projeto>
+vercel blob create-store <nome> --access public --region dub1 --environment production --yes
+vercel env add PAYLOAD_SECRET production --sensitive   # e DATABASE_URI, DATABASE_AUTH_TOKEN
+set -a; source .env.vercel-production; set +a
+npm run payload -- migrate && npm run seed      # cria as tabelas e envia PDFs/capas para o Blob
+```
+
+Depois, cada `git push` para `main` faz um deploy. Quando houver migrações novas, corre `npm run payload -- migrate` contra a Turso **antes** do push. `npm run db:reset` recusa correr contra a Turso ou com o Blob ativo.
 
 ## Scripts
 

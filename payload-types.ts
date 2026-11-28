@@ -266,6 +266,8 @@ export interface Cover {
    */
   sourceUrl: string;
   uploadedBy?: (number | null) | User;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -385,6 +387,8 @@ export interface File {
   id: number;
   description?: string | null;
   uploadedBy?: (number | null) | User;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -594,6 +598,8 @@ export interface ItemsSelect<T extends boolean = true> {
 export interface FilesSelect<T extends boolean = true> {
   description?: T;
   uploadedBy?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -617,6 +623,8 @@ export interface CoversSelect<T extends boolean = true> {
   licenseUrl?: T;
   sourceUrl?: T;
   uploadedBy?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
