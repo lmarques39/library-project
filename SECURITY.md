@@ -84,11 +84,13 @@ desenvolvimento); nunca no *build* de produção.
 
 ### API REST (`/api`)
 
-- Público (só leitura): catálogo (obras, edições, autores, assuntos, temas, bibliotecas, existências,
-  "mais vistos"). As escritas exigem sessão e respeitam os perfis.
+- **Fechada a anónimos.** Todas as coleções e globais (`works`, `editions`, `persons`, `items`, `covers`,
+  `libraries`, `most-viewed`, `usage`, …) exigem sessão da equipa para leitura; sem sessão a resposta é 403.
+  O site público não usa a API REST: lê tudo pela Local API, no servidor (`lib/data.ts`, `overrideAccess`).
+  Os dados abertos estão em `/dados` (CSV/JSON gerados pelo site). As escritas respeitam os perfis.
+- `maxDepth: 3` limita a profundidade das consultas (a predefinida do Payload é 10).
 - **Nunca públicos:** `users` (e-mails, perfis, *hashes*), `files` (PDF carregados, quem os carregou,
-  URL internos) e o próprio ficheiro em `/api/files/file/…`. Numa existência pública, o PDF aparece só
-  como número (sem nome nem URL).
+  URL internos), o ficheiro em `/api/files/file/…` e `usage` (só administradores).
 - GraphQL desativado.
 
 ### Carregamento de ficheiros (`cms/upload-guards.ts`)
@@ -104,7 +106,7 @@ desenvolvimento); nunca no *build* de produção.
 
 - Imagens com licença livre (domínio público, CC0, CC BY, CC BY-SA). `alt`, autor/crédito, licença e
   página de origem (só `https://`) são obrigatórios e aparecem na página do livro.
-- Leitura pública (o site mostra-as: em produção diretamente do Vercel Blob, cujo anfitrião entra na CSP `img-src` só quando o Blob está configurado; localmente a partir da nossa origem); só a equipa cria,
+- O site mostra-as sempre em `/media/capas/<ficheiro>` (`app/(site)/media/capas/[file]/route.ts`): o servidor lê do Blob ou do disco e envia-as em *streaming* (só JPEG, PNG e WebP, `Cache-Control: public, max-age=31536000, immutable`, `nosniff`, proteção contra *path traversal*). O URL do Blob nunca é divulgado e a CSP `img-src` já não o inclui; a CDN da Vercel guarda a resposta. A leitura pela API REST é só para a equipa; só a equipa cria,
   e só o autor do carregamento ou um administrador altera/apaga. Quem carregou não é público.
 - Cópias redimensionadas com `sharp` (200 e 400 px de largura). Os ficheiros recebidos nunca são
   executados nem interpretados como HTML (`X-Content-Type-Options: nosniff`, sem SVG).
@@ -117,6 +119,36 @@ desenvolvimento); nunca no *build* de produção.
   `X-Content-Type-Options: nosniff`, `Cache-Control: private, no-cache` com `ETag` (o navegador volta a
   confirmar, porque os direitos podem mudar no CMS).
 - Só `GET` e `HEAD`; outros métodos recebem 405.
+- **Streaming, sem redirect.** Na Vercel o servidor vai buscar o PDF ao Blob e reenvia-o (as respostas em
+  *streaming* não estão sujeitas ao limite de 4,5 MB). O URL permanente do Blob nunca chega ao visitante,
+  por isso não pode ser partilhado nem usado em *hotlinking*. Localmente lê-se do disco, também em *streaming*.
+- **Orçamento mensal de transferência** (`lib/budget.ts`, global `usage`, visível só a administradores no
+  /admin): cada descarga soma o tamanho do ficheiro; acima de `DOWNLOAD_BUDGET_MB` (por omissão 6144, dos
+  10 GB grátis do Blob) a resposta é 503 em texto simples, com `Retry-After` e `Cache-Control: no-store`, até
+  ao mês seguinte (UTC). `HEAD` e 304 não contam. É um contador simples (uma leitura e uma escrita por
+  descarga; duas descargas simultâneas podem ultrapassar o limite por um ficheiro). Se o contador falhar, a
+  descarga prossegue (o erro fica no registo).
+
+### Estante privada da família (`/estante`, `cms/shelf.ts`, `lib/session.ts`)
+
+- **Papel `reader`:** conta criada pelo dono em `/admin` (Users). Entra em `/entrar`, mas `access.admin` exclui-a: `/admin` mostra o ecrã de não autorizado. Não escreve em nada (nem na própria conta) e não lê dados da equipa: `staffOnly` passou a ser «admin ou bibliotecário» (já não basta ter sessão), por isso `/api/files`, `/api/works`, etc. dão 403. Só lê a sua própria ficha de utilizador e as três coleções da estante.
+- **Isolamento:** `shelf-books`, `shelf-files` e `shelf-covers` são coleções separadas. Nada em `lib/data.ts`, no sitemap, em `pesquisa.json`, nos `catalogo.*` nem nas contagens as lê, por construção. Leitura: admin ou leitor; escrita: só admin; anónimo: 403.
+- **Páginas e rotas:** dinâmicas, com `X-Robots-Tag: noindex, nofollow`; as páginas com `Cache-Control: private, no-store`. Sem sessão de estante, `/estante` redireciona para `/entrar` e `/estante/[slug]`, `/estante/ficheiro/[id]` e `/estante/capa/[id]` dão **404** (não revelam o que existe). O PDF passa pelo streaming de `lib/pdf-response.ts` (conta para o orçamento mensal, `private, no-store`); a capa tem `private, max-age=3600`. O URL do Blob nunca chega ao visitante.
+- **Login:** `POST /api/users/login` do mesmo site (cookie HttpOnly, SameSite=Strict, bloqueio de 15 min após 5 falhas). `?seguinte=` só aceita caminhos `/estante…` do próprio site (sem redirecionamento aberto). O fim de sessão é um `POST /api/users/logout`, nunca uma ligação GET.
+- **Limite de armazenamento:** antes de cada upload para a estante, `SHELF_STORAGE_LIMIT_MB` (por omissão 850) é comparado com a soma de `filesize` de `files`, `covers` (com as cópias redimensionadas), `shelf-files` e `shelf-covers`; acima disso, 413.
+- **Uploads diretos (`clientUploads`) só para `shelf-files`:** os PDF pessoais passam muitas vezes dos 4,5 MB de um pedido na Vercel, por isso o browser envia-os diretamente para o Blob (segunda instância do plugin, só para esta coleção; o resto continua a passar pelo servidor). O servidor não vê os bytes, por isso: (1) o nome e o tipo declarados são verificados antes; (2) um hook `afterChange` lê o primeiro KB do Blob (pedido `Range`), confirma `%PDF-` e o tamanho real, e se falhar apaga o documento e o ficheiro e recusa o pedido; (3) o acesso ao endpoint de upload é só do admin e só enquanto houver espaço; (4) o objeto fica numa pasta com UUID aleatório. A CSP do `/admin` (só essa) permite ligações a `vercel.com` e ao Blob para isto. Limitação: o token de upload é emitido sem saber o tamanho, por isso o limite de armazenamento só é garantido depois (o ficheiro excedente é apagado).
+- **Sem `mimeTypes` em `shelf-files`:** com essa lista o Payload descarregaria o ficheiro inteiro do Blob para o validar, o que anularia o upload direto.
+- **Limitação conhecida:** o Blob é público (só aceita URLs não adivinháveis); quem tiver o URL exato lê o ficheiro. `GET /api/shelf-files/file/…` (leitor ou admin) não conta para o orçamento.
+
+### Regras de Firewall (Vercel, configuradas pelo dono no dashboard)
+
+No plano Hobby há 3 regras personalizadas, só uma de limite por IP. O tráfego bloqueado pela Firewall não
+conta para o consumo. Recomendado (projeto `bibliotuga`, *Firewall*):
+
+- Uma regra de limite de pedidos por IP (por exemplo 30 pedidos por minuto, resposta 429) para os caminhos
+  `/descarregar`, `/media` e `/api/users/login`.
+- *Bot Protection* ligado (modo *challenge*); *Attack Mode* só durante um ataque.
+- No Blob, o store é público (limitação do plugin do Payload), mas o site já não divulga os seus URLs.
 
 ### Segredos e configuração
 

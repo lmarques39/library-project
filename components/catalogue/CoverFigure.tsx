@@ -11,7 +11,8 @@ export function CoverFigure({
   note = null,
   priority = false,
 }: {
-  cover: CoverImage;
+  /** Without a credit (the private shelf's covers) only the image is shown, no caption. */
+  cover: Pick<CoverImage, 'src' | 'alt' | 'width' | 'height'> & Partial<Pick<CoverImage, 'credit' | 'license' | 'licenseUrl' | 'sourceUrl'>>;
   /** Set when the image shows another edition than the one on the page, e.g. "Folha de rosto da 1.ª edição (1572), não desta edição." */
   note?: string | null;
   priority?: boolean;
@@ -29,15 +30,17 @@ export function CoverFigure({
         fetchPriority={priority ? 'high' : undefined}
         decoding="async"
       />
-      <figcaption className={styles.caption}>
-        {note && <strong className={styles.note}>{note} </strong>}
-        Capa: {cover.credit}.{' '}
-        {cover.licenseUrl ? <a href={cover.licenseUrl} rel="noopener">{cover.license}</a> : cover.license}.{' '}
-        <a href={cover.sourceUrl} rel="noopener" className={styles.source}>
-          Fonte
-          <span className="visually-hidden"> da imagem (sítio externo)</span>
-        </a>
-      </figcaption>
+      {cover.credit && cover.sourceUrl && (
+        <figcaption className={styles.caption}>
+          {note && <strong className={styles.note}>{note} </strong>}
+          Capa: {cover.credit}.{' '}
+          {cover.licenseUrl ? <a href={cover.licenseUrl} rel="noopener">{cover.license}</a> : cover.license}.{' '}
+          <a href={cover.sourceUrl} rel="noopener" className={styles.source}>
+            Fonte
+            <span className="visually-hidden"> da imagem (sítio externo)</span>
+          </a>
+        </figcaption>
+      )}
     </figure>
   );
 }

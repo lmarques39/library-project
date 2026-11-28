@@ -97,6 +97,15 @@ npm run dev                      # http://localhost:3000  ·  CMS: http://localh
 - Para obter os PDFs e capas: `npm run covers:fetch` e `npm run texts:build` (ver acima), depois `npm run db:reset`.
 - Em produção defina `SITE_URL=https://…` antes de `npm run build` (HSTS, `upgrade-insecure-requests`, cookies `Secure`).
 
+## Área da família (estante privada)
+
+Uma estante só para a família, separada do catálogo público. Em `/estante` (ligação «Área da família» no rodapé) há pesquisa por título, autor ou assunto e filtros por autor, língua, assunto e década; cada livro tem página própria e PDF para descarregar, tudo só com sessão iniciada em `/entrar`.
+
+- **Criar a conta da família:** em `/admin`, Users, Create New: email, palavra-passe (12 ou mais caracteres) e o papel **Reader (family shelf only)**. O leitor entra em `/entrar` e **não** consegue abrir o `/admin`. Em alternativa, defina `READER_EMAIL` e `READER_PASSWORD` no `.env` e corra `npm run seed`.
+- **Acrescentar livros:** em `/admin`, grupo **Shelf (private)**: Shelf PDFs e Shelf covers (carregar os ficheiros), depois Shelf books (título, autores, língua, assuntos…, ligando a capa e o PDF). Só o administrador escreve.
+- **Em produção** os PDF vão do browser diretamente para o Vercel Blob (podem passar dos 4,5 MB). O limite total é `SHELF_STORAGE_LIMIT_MB` (850).
+- **Localmente**, `npm run setup` (ou `node scripts/setup-env.mjs` num `.env` existente) acrescenta `READER_*` e `SEED_SHELF_DEMO=1`, e o seed cria dois livros de demonstração. Nunca defina `SEED_SHELF_DEMO` na produção.
+
 ## Deploy (Vercel + Turso + Vercel Blob)
 
 Em produção o site corre na **Vercel**, a base de dados é a **Turso** (SQLite/libSQL alojado, Irlanda) e os PDFs e capas ficam no **Vercel Blob** (Dublin). Localmente nada muda: sem `DATABASE_AUTH_TOKEN` e `BLOB_READ_WRITE_TOKEN` usa-se o ficheiro SQLite e a pasta `media/`.
@@ -104,11 +113,11 @@ Em produção o site corre na **Vercel**, a base de dados é a **Turso** (SQLite
 Porquê: as funções da Vercel não têm disco persistente (o SQLite local e `media/` não existiriam) e cada resposta está limitada a 4,5 MB. Por isso:
 
 - **Downloads de PDF** — depois de verificar os direitos, `/descarregar/…` responde com um redirect 302 para o ficheiro no Blob (`?download=1`). Os nomes levam um sufixo aleatório, por isso os URLs não se adivinham.
-- **Capas** — com o Blob configurado, o navegador carrega-as diretamente do Blob público (o anfitrião é derivado do token e acrescentado a `img-src` na CSP, no *build*); localmente continuam em `/api/covers/file/…`. Limite de 4 MB.
+- **Capas** — servidas sempre em `/media/capas/…` (o servidor lê do Blob ou do disco, com `Cache-Control: immutable` para a CDN as guardar); a CSP `img-src` já não inclui o Blob. Limite de 4 MB.
 - **Uploads no /admin** passam pelo servidor (para verificar os bytes reais do ficheiro), o que na Vercel os limita a 4 MB. PDFs maiores entram pelo seed.
 - `SITE_URL` é opcional na Vercel: sem ele usa-se o domínio de produção do projeto (`VERCEL_PROJECT_PRODUCTION_URL`). Nas *previews* o login no /admin não funciona (outra origem, CSRF) — é intencional.
 
-Variáveis de ambiente (Production, na Vercel): `PAYLOAD_SECRET`, `DATABASE_URI` (`libsql://…`), `DATABASE_AUTH_TOKEN`, `BLOB_READ_WRITE_TOKEN` (criado ao ligar a store Blob). Na Vercel o site recusa arrancar sem um `DATABASE_URI` da Turso.
+Variáveis de ambiente (Production, na Vercel): `PAYLOAD_SECRET`, `DOWNLOAD_BUDGET_MB` (opcional), `DATABASE_URI` (`libsql://…`), `DATABASE_AUTH_TOKEN`, `BLOB_READ_WRITE_TOKEN` (criado ao ligar a store Blob). Na Vercel o site recusa arrancar sem um `DATABASE_URI` da Turso.
 
 Primeira vez (a partir da tua máquina, com os segredos de produção num ficheiro ignorado pelo git, p. ex. `.env.vercel-production` — **não** uses `.env.production.local`, que o Next carregaria nos builds locais):
 

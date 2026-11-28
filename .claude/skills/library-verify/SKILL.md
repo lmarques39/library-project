@@ -69,6 +69,7 @@ node scripts/summarize-e2e.mjs
   - the anonymous API returns 403;
   - CORS/CSRF, the password policy and fake-file uploads;
   - lockout, on a throwaway user.
+- **`shelf.spec.ts` (estante privada):** needs `READER_EMAIL`, `READER_PASSWORD` and `SEED_SHELF_DEMO=1` in `.env` (`node scripts/setup-env.mjs` appends them to an existing `.env`), plus a seeded DB with the two demo shelf books (`npm run seed` adds them even if the catalogue is already loaded). It skips without `READER_PASSWORD`/`ADMIN_PASSWORD`. Covers anonymous 404/403/redirect, UI login, search and filters, PDF headers, reader lockout, isolation from the public data, open redirect, logout, and axe on `/entrar`, `/estante` and a book in both themes. It needs `npm run payload -- migrate` (the `shelf` migration) first.
 - **Flakiness:** for a reliability check, add `--repeat-each=2`.
 
 ## 5. Summarise axe scans per theme

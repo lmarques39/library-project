@@ -139,17 +139,6 @@ export default function OpenDataPage() {
         <code>labels</code>. É um formato de uso interno e pode mudar; para reutilizar os dados, prefira o catálogo.
       </p>
 
-      <h2>API</h2>
-      <p>
-        Os registos também estão disponíveis em JSON, só para leitura, através da API do catálogo. Por exemplo:{' '}
-        {/* A JSON API route, not a page. */}
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-        <a href="/api/editions?limit=10&depth=0">
-          <code>/api/editions?limit=10</code>
-        </a>{' '}
-        (edições), <code>/api/persons</code> (autores) e <code>/api/libraries</code> (bibliotecas). Os ficheiros PDF não estão
-        na API: descarregam-se a partir da página de cada livro.
-      </p>
     </div>
   );
 }

@@ -1,4 +1,3 @@
-import { blobBaseUrl } from './blob';
 import { siteUrl as resolveSiteUrl } from './site-url';
 // HTTP security headers for every route (used by next.config.ts; see SECURITY.md).
 //
@@ -34,20 +33,8 @@ export const isHttpsProduction = (env: NodeJS.ProcessEnv = process.env) =>
   env.NODE_ENV === 'production' && siteOrigin(resolveSiteUrl(env))?.startsWith('https://') === true;
 
 const MAP_HOST = 'https://tiles.openfreemap.org';
-
-/**
- * Origin of the public Vercel Blob store, only when Blob is configured
- * (BLOB_READ_WRITE_TOKEN; derived like lib/blob.ts). Cover images load from it
- * directly (lib/data.ts coverUrl). Evaluated when next.config.ts loads, i.e. at build.
- */
-export function blobOrigin(env: Record<string, string | undefined> = process.env): string | null {
-  const base = blobBaseUrl(env.BLOB_READ_WRITE_TOKEN);
-  try {
-    return base ? new URL(base).origin : null;
-  } catch {
-    return null;
-  }
-}
+/** The Vercel Blob API the browser calls to upload a file directly (admin only; the public site never does). */
+const BLOB_UPLOAD_HOSTS = ['https://vercel.com', 'https://blob.vercel-storage.com', 'https://*.blob.vercel-storage.com'];
 
 type Directives = Record<string, string[]>;
 
@@ -66,7 +53,7 @@ function common(https: boolean): Directives {
   };
 }
 
-export function siteCsp({ dev = false, https = false, origin = siteOrigin(), blob = blobOrigin() } = {}): string {
+export function siteCsp({ dev = false, https = false, origin = siteOrigin() } = {}): string {
   // Payload builds upload URLs from serverURL (SITE_URL); locally the test server
   // (port 4173) and SITE_URL (port 3000) differ. In production both are 'self'.
   const own = origin ? [origin] : [];
@@ -77,8 +64,8 @@ export function siteCsp({ dev = false, https = false, origin = siteOrigin(), blo
     'script-src': ["'self'", "'unsafe-inline'", ...(dev ? ["'unsafe-eval'"] : [])],
     // In dev, Turbopack injects CSS as <style> elements.
     'style-src': ["'self'", ...(dev ? ["'unsafe-inline'"] : [])],
-    // data:/blob: for MapLibre and future cover images uploaded through Payload (same origin).
-    'img-src': ["'self'", ...own, 'data:', 'blob:', MAP_HOST, ...(blob ? [blob] : [])],
+    // data:/blob: for MapLibre. Covers come from the site itself (/media/capas), never from Blob.
+    'img-src': ["'self'", ...own, 'data:', 'blob:', MAP_HOST],
     'font-src': ["'self'"],
     'connect-src': ["'self'", MAP_HOST, ...(dev ? ['ws:', 'wss:'] : [])],
     // MapLibre's worker: /vendor/maplibre-gl-worker.mjs (blob: for its fallback loader).
@@ -101,7 +88,8 @@ export function adminCsp({ dev = false, https = false, origin = siteOrigin() } =
     'style-src': ["'self'", "'unsafe-inline'"],
     'img-src': ["'self'", ...api, 'data:', 'blob:'],
     'font-src': ["'self'", 'data:'],
-    'connect-src': ["'self'", ...api, ...(dev ? ['ws:', 'wss:'] : [])],
+    // BLOB_UPLOAD_HOSTS: big shelf PDFs go from the browser straight to Vercel Blob (client uploads).
+    'connect-src': ["'self'", ...api, ...BLOB_UPLOAD_HOSTS, ...(dev ? ['ws:', 'wss:'] : [])],
     'worker-src': ["'self'", 'blob:'],
     'manifest-src': ["'self'"],
     'media-src': ["'self'", 'blob:'],
@@ -150,12 +138,23 @@ export function securityHeaders(env: NodeJS.ProcessEnv = process.env): { source:
   return [
     {
       source: '/:path*',
-      headers: [...base, { key: 'Content-Security-Policy', value: siteCsp({ dev, https, origin: siteOrigin(resolveSiteUrl(env)), blob: blobOrigin(env) }) }],
+      headers: [...base, { key: 'Content-Security-Policy', value: siteCsp({ dev, https, origin: siteOrigin(resolveSiteUrl(env)) }) }],
     },
     // Later entries win for the same header key: /admin gets its own CSP.
     {
       source: '/admin/:path*',
       headers: [{ key: 'Content-Security-Policy', value: adminCsp({ dev, https, origin: siteOrigin(resolveSiteUrl(env)) }) }],
     },
+    // Private family shelf: never indexed, never cached by a shared cache. The static site CSP above
+    // still applies (connect-src 'self' covers the login and logout fetches). The file and cover
+    // routes set their own Cache-Control (a download: no-store; a cover: private, 1 hour).
+    { source: '/estante/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+    ...['/estante', '/estante/:slug', '/entrar', '/sair'].map((source) => ({
+      source,
+      headers: [
+        { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+        { key: 'Cache-Control', value: 'private, no-store' },
+      ],
+    })),
   ];
 }

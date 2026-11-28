@@ -7,10 +7,11 @@
 // Run through Payload so it uses the same config and DB:
 //   npm run seed       (only if the DB is empty)
 //   npm run db:reset   (delete the local DB + PDFs + covers, migrate, seed again)
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { getPayload } from 'payload';
 import { z } from 'zod';
 import config from '@payload-config';
+import type { ShelfBook } from '../payload-types';
 import {
   District,
   Edition,
@@ -79,8 +80,91 @@ const data = {
 const payload = await getPayload({ config });
 const ctx = { skipRevalidate: true };
 
+/**
+ * Private shelf: the family reader account (READER_EMAIL/READER_PASSWORD) and, only when
+ * SEED_SHELF_DEMO=1 (local .env), two demo books with a generated PDF. Idempotent, and run even
+ * when the catalogue is already loaded, so an existing local database can get them too.
+ * Production sets no SEED_SHELF_DEMO: no fake private books there.
+ */
+// A fresh context per call (see opts() below, which is defined later).
+const shelfOpts = () => ({ context: { skipRevalidate: true }, overrideAccess: true, depth: 0 }) as const;
+
+async function seedShelf() {
+  const { READER_EMAIL, READER_PASSWORD, SEED_SHELF_DEMO } = process.env;
+  if (READER_EMAIL && READER_PASSWORD) {
+    const has = await payload.count({ collection: 'users', where: { email: { equals: READER_EMAIL } }, overrideAccess: true });
+    if (has.totalDocs === 0) {
+      await payload.create({
+        collection: 'users',
+        data: { email: READER_EMAIL, password: READER_PASSWORD, name: 'Família', role: 'reader' },
+        overrideAccess: true,
+      });
+      console.log(`✓ leitor (estante): ${READER_EMAIL}`);
+    }
+  }
+  if (SEED_SHELF_DEMO !== '1') return;
+  const shelf = await payload.count({ collection: 'shelf-books', overrideAccess: true });
+  if (shelf.totalDocs > 0) return;
+  const { PDFDocument } = await import('pdf-lib'); // devDependency: only needed for this local demo
+  const pdf = async (title: string) => {
+    const doc = await PDFDocument.create();
+    doc.addPage().drawText(title, { x: 50, y: 700, size: 18 });
+    return Buffer.from(await doc.save());
+  };
+  const coverFile = existsSync('media/covers') ? readdirSync('media/covers').find((f) => /\.jpe?g$/i.test(f)) : undefined;
+  let coverId: number | undefined;
+  if (coverFile) {
+    const buf = readFileSync(`media/covers/${coverFile}`);
+    const cover = await payload.create({
+      collection: 'shelf-covers',
+      data: { alt: 'Capa de demonstração do livro de receitas' },
+      file: { data: buf, mimetype: 'image/jpeg', name: 'demo-receitas.jpg', size: buf.length },
+      ...shelfOpts(),
+    });
+    coverId = cover.id;
+  }
+  type Demo = Omit<ShelfBook, 'id' | 'slug' | 'updatedAt' | 'createdAt' | 'file'> & { file: string };
+  const demo: Demo[] = [
+    {
+      title: 'Receitas da Avó (livro de demonstração)',
+      subtitle: 'Caderno de família',
+      authors: ['Maria da Conceição Silva'],
+      year: 1987,
+      language: 'pt',
+      publisher: 'Edição de família',
+      subjects: ['culinária', 'família'],
+      description: 'Livro de demonstração, criado só no ambiente local para testar a estante privada.',
+      cover: coverId,
+      file: 'demo-receitas.pdf',
+    },
+    {
+      title: 'Family Letters (demo book)',
+      authors: ['Jane Doe'],
+      year: 1999,
+      language: 'en',
+      publisher: 'Private press',
+      subjects: ['cartas'],
+      description: 'Demo book created only in the local environment.',
+      file: 'demo-letters.pdf',
+    },
+  ];
+  for (const { file, ...book } of demo) {
+    const buf = await pdf(book.title);
+    const doc = await payload.create({
+      collection: 'shelf-files',
+      data: { description: book.title },
+      file: { data: buf, mimetype: 'application/pdf', name: file, size: buf.length },
+      ...shelfOpts(),
+    });
+    // slug '' : the collection's beforeValidate hook makes it from the title
+    await payload.create({ collection: 'shelf-books', data: { ...book, slug: '', file: doc.id }, ...shelfOpts() });
+  }
+  console.log(`✓ estante (demonstração): ${demo.length} livros`);
+}
+
 const existing = await payload.count({ collection: 'editions', overrideAccess: true });
 if (existing.totalDocs > 0) {
+  await seedShelf();
   console.log(`A base de dados já tem ${existing.totalDocs} edições. Para recomeçar: npm run db:reset`);
   process.exit(0);
 }
@@ -242,6 +326,8 @@ if (LIBRARIAN_EMAIL && LIBRARIAN_PASSWORD) {
   });
   console.log(`✓ bibliotecário: ${LIBRARIAN_EMAIL} (Biblioteca Municipal de Lisboa)`);
 }
+
+await seedShelf();
 
 console.log(`Seed concluído em ${Math.round((Date.now() - t0) / 1000)} s.`);
 process.exit(0);

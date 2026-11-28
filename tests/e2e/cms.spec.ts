@@ -66,8 +66,8 @@ test('librarians cannot change works, authors, editions, themes or libraries; ad
   const marker = `teste ${Date.now()}`;
 
   // Read the current values so every change can be undone.
-  const work = await (await request.get(`/api/works/${workId}`)).json();
-  const person = await (await request.get(`/api/persons/${personId}`)).json();
+  const work = await (await request.get(`/api/works/${workId}`, { headers: admin })).json();
+  const person = await (await request.get(`/api/persons/${personId}`, { headers: admin })).json();
 
   for (const [url, data] of [
     [`/api/works/${workId}`, { title: marker }],
@@ -87,7 +87,7 @@ test('librarians cannot change works, authors, editions, themes or libraries; ad
     await request.patch(`/api/works/${workId}`, { headers: admin, data: { title: work.title } });
     await request.patch(`/api/persons/${personId}`, { headers: admin, data: { bio: person.bio } });
   }
-  expect((await (await request.get(`/api/works/${workId}`)).json()).title).toBe(work.title);
+  expect((await (await request.get(`/api/works/${workId}`, { headers: admin })).json()).title).toBe(work.title);
 });
 
 test('librarians only manage their own library, and rights are enforced', async ({ request }) => {
@@ -178,12 +178,10 @@ test.describe('covers collection', () => {
   }
   const status = async (res: Awaited<ReturnType<typeof post>>) => (res.status() === 400 ? 400 : `${res.status()} ${await res.text()}`);
 
-  test('anonymous users cannot upload; public can list', async ({ request }) => {
+  test('anonymous users can neither upload nor list', async ({ request }) => {
     const res = await post(request, {}, { name: 't.png', mimeType: 'image/png', buffer: PNG }, meta);
     expect(res.status()).toBe(403);
-    const list = await request.get('/api/covers');
-    expect(list.status()).toBe(200);
-    expect(JSON.stringify(await list.json())).not.toMatch(/uploadedBy/);
+    expect((await request.get('/api/covers')).status()).toBe(403);
   });
 
   test('SVG, mislabelled files, missing licence data and http sources are refused', async ({ request }) => {

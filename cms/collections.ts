@@ -4,7 +4,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { CollectionConfig, Field, GlobalConfig } from 'payload';
-import { adminOnly, adminOrOwnLibrary, adminOrUploader, anyone, immutableField, isAdmin, libraryOf, loggedIn } from './access';
+import { adminOnly, adminOrOwnLibrary, adminOrUploader, immutableField, isAdmin, isStaff, libraryOf, staffOnly } from './access';
 import { enforcePasswordPolicy } from './password-policy';
 import { globalAfterChangeRevalidate, revalidateHooks } from './revalidate';
 import { guardSize, guardUpload, mimeTypesFor } from './upload-guards';
@@ -17,13 +17,12 @@ export const PDF_DIR = path.resolve(dirname, '../media/pdfs');
 // Payload's copies of the covers. The downloaded originals stay in media/covers/<workId>.<ext> (seed input).
 export const COVERS_DIR = path.resolve(dirname, '../media/cover-files');
 
-// Vercel caps a function's request and response body at 4.5 MB. Covers are served
-// through Payload (/api/covers/file/…) and admin uploads pass through a function,
-// so on Vercel both stay under 4 MB; bigger PDFs are loaded with the seed instead.
+// Vercel caps a function's request and response body at 4.5 MB. Admin uploads pass
+// through a function, so on Vercel both stay under 4 MB; bigger PDFs are loaded with the seed instead.
 const MAX_COVER_BYTES = 4 * 1024 * 1024;
 const MAX_PDF_BYTES = (process.env.VERCEL ? 4 : 60) * 1024 * 1024;
 
-const LANGUAGES = [
+export const LANGUAGES = [
   { label: 'Portuguese', value: 'pt' },
   { label: 'English', value: 'en' },
   { label: 'Spanish', value: 'es' },
@@ -60,7 +59,7 @@ const textId = (
 });
 
 /** Whole number in a range (Payload's number field also accepts decimals). */
-const wholeNumber =
+export const wholeNumber =
   (min: number, max = Number.MAX_SAFE_INTEGER) =>
   (v: unknown, { required }: { required?: boolean }) => {
     if (v === undefined || v === null || v === '') return required ? 'This field is required.' : true;
@@ -70,7 +69,7 @@ const wholeNumber =
         ? `Enter a whole number, ${min} or more.`
         : `Enter a whole number between ${min} and ${max}.`;
   };
-const YEAR = wholeNumber(1000, 2100);
+export const YEAR = wholeNumber(1000, 2100);
 
 /** Where a complete, free copy of the work came from (attribution shown on the site). */
 const freeTextField: Field = {
@@ -125,11 +124,11 @@ const buyLinksField: Field = {
 };
 
 /**
- * Public read, admin-only writes: all catalogue metadata (works, authors,
+ * Read for logged-in staff only (the public site reads through the Local API), admin-only writes: all catalogue metadata (works, authors,
  * editions, themes, subjects, libraries, places). Librarians only manage the
  * holdings and PDF files of their own library (Items, Files).
  */
-const reference = { read: anyone, create: adminOnly, update: adminOnly, delete: adminOnly };
+const reference = { read: staffOnly, create: adminOnly, update: adminOnly, delete: adminOnly };
 
 export const Users: CollectionConfig = {
   slug: 'users',
@@ -150,10 +149,12 @@ export const Users: CollectionConfig = {
   access: {
     read: ({ req }) => (isAdmin(req) ? true : req.user ? { id: { equals: req.user.id } } : false),
     create: adminOnly,
-    update: ({ req }) => (isAdmin(req) ? true : req.user ? { id: { equals: req.user.id } } : false),
+    // Staff edit their own account; family readers change nothing (the admin resets their password).
+    update: ({ req }) => (isAdmin(req) ? true : req.user && isStaff(req) ? { id: { equals: req.user.id } } : false),
     delete: adminOnly,
     unlock: adminOnly,
-    admin: ({ req }) => Boolean(req.user),
+    // Readers log in on the site (/entrar) but get Payload's "unauthorized" screen at /admin.
+    admin: ({ req }) => isStaff(req),
   },
   hooks: { beforeOperation: [enforcePasswordPolicy] },
   fields: [
@@ -169,6 +170,7 @@ export const Users: CollectionConfig = {
       options: [
         { label: 'Administrator', value: 'admin' },
         { label: 'Librarian', value: 'librarian' },
+        { label: 'Reader (family shelf only)', value: 'reader' },
       ],
     },
     {
@@ -194,7 +196,7 @@ export const Files: CollectionConfig = {
   admin: { group: 'Catalogue', useAsTitle: 'filename', defaultColumns: ['filename', 'filesize', 'uploadedBy', 'updatedAt'] },
   // Files are never public through the REST API: downloads go through
   // /descarregar/[item], which checks access and rights first.
-  access: { read: loggedIn, create: loggedIn, update: adminOrUploader, delete: adminOrUploader },
+  access: { read: staffOnly, create: staffOnly, update: adminOrUploader, delete: adminOrUploader },
   // Only real PDFs: the client's Content-Type is not trusted (cms/upload-guards.ts
   // checks the file's first bytes). No "paste URL": files come from disk only.
   upload: { staticDir: PDF_DIR, mimeTypes: mimeTypesFor(['pdf']), pasteURL: false },
@@ -233,8 +235,8 @@ export const Covers: CollectionConfig = {
     description:
       'Covers and title pages shown on the site. Only upload images that are in the public domain or under a free licence (CC0, CC BY, CC BY-SA); the licence, credit and source are required.',
   },
-  // Covers are public images (the site shows them); only staff change them.
-  access: { read: anyone, create: loggedIn, update: adminOrUploader, delete: adminOrUploader },
+  // The site shows covers through /media/capas; the REST API is for staff only.
+  access: { read: staffOnly, create: staffOnly, update: adminOrUploader, delete: adminOrUploader },
   // JPEG, PNG and WebP only (no SVG: it can carry script). Checked against the
   // file's first bytes, not the client's Content-Type. Files come from disk only.
   upload: {
@@ -286,7 +288,7 @@ export const Covers: CollectionConfig = {
       relationTo: 'users',
       label: 'Uploaded by',
       // The cover files are public; who uploaded them is not.
-      access: { read: ({ req }) => Boolean(req.user), update: immutableField },
+      access: { read: ({ req }) => isStaff(req), update: immutableField },
       admin: { readOnly: true, position: 'sidebar' },
     },
   ],
@@ -465,7 +467,7 @@ export const Items: CollectionConfig = {
     description: 'Which library holds each edition, and whether its PDF can be downloaded.',
   },
   access: {
-    read: anyone,
+    read: staffOnly,
     // Create access must be a boolean; the beforeValidate hook pins librarians to their library.
     create: ({ req }) => isAdmin(req) || Boolean(libraryOf(req)),
     update: adminOrOwnLibrary('libraryId'),
@@ -575,7 +577,23 @@ export const MostViewed: GlobalConfig = {
   slug: 'most-viewed',
   label: 'Most viewed',
   admin: { group: 'Highlights', description: 'Home page shelf. Fictional figures in this demo.' },
-  access: { read: anyone, update: adminOnly },
+  access: { read: staffOnly, update: adminOnly },
   hooks: { afterChange: [globalAfterChangeRevalidate] },
   fields: [rankedEditions('semana', 'This week'), rankedEditions('mes', 'This month')],
+};
+
+/** Monthly download counter (lib/budget.ts): the cap that keeps bots from exhausting the free tiers. */
+export const Usage: GlobalConfig = {
+  slug: 'usage',
+  label: 'Download usage',
+  admin: {
+    group: 'Highlights',
+    description: 'Bytes sent by PDF downloads this month. Downloads stop (503) above DOWNLOAD_BUDGET_MB. Resets each month.',
+  },
+  access: { read: adminOnly, update: adminOnly },
+  fields: [
+    { name: 'month', type: 'text', label: 'Month (YYYY-MM)' },
+    { name: 'bytes', type: 'number', label: 'Bytes sent', defaultValue: 0 },
+    { name: 'downloads', type: 'number', label: 'Downloads', defaultValue: 0 },
+  ],
 };

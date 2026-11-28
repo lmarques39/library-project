@@ -39,6 +39,20 @@ const href = (e: Edition) => `/livro/${e.id}-${e.slug}`;
 test.skip(covers.length === 0, 'No cover images downloaded (node scripts/covers/fetch-covers.mjs)');
 
 test.describe('cover images', () => {
+  test('cover files come from /media/capas: image type, immutable cache, no traversal', async ({ page, request }) => {
+    await page.goto(href(sampleEdition));
+    const src = await page.getByRole('img', { name: sample.alt }).getAttribute('src');
+    const res = await request.get(src!);
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toMatch(/^image\/(jpeg|png|webp)$/);
+    expect(res.headers()['cache-control']).toBe('public, max-age=31536000, s-maxage=31536000, immutable');
+    expect(res.headers()['x-content-type-options']).toBe('nosniff');
+    expect(res.headers().location).toBeUndefined();
+    expect((await request.get('/media/capas/..%2F..%2F.env')).status()).toBe(404);
+    expect((await request.get('/media/capas/nao-existe.jpg')).status()).toBe(404);
+    expect((await request.get('/media/capas/ficheiro.svg')).status()).toBe(404);
+  });
+
   test('book page: image has the CMS alt text, real size, own origin and the credit', async ({ page }, testInfo) => {
     const errors = trackErrors(page);
     await page.goto(href(sampleEdition));
@@ -47,7 +61,7 @@ test.describe('cover images', () => {
     // Loaded (not broken), served from our own origin, with explicit size and no inline style.
     expect(await img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
     const src = await img.getAttribute('src');
-    expect(src).toMatch(/^\/api\/covers\/file\/[\w.%-]+$/);
+    expect(src).toMatch(/^\/media\/capas\/[\w.%-]+$/);
     expect(Number(await img.getAttribute('width'))).toBeGreaterThan(0);
     expect(Number(await img.getAttribute('height'))).toBeGreaterThan(0);
     expect(await img.getAttribute('style')).toBeNull();
@@ -86,7 +100,7 @@ test.describe('cover images', () => {
     const card = page.locator('li', { has: page.locator(`a[href="${href(edition)}"]`) }).first();
     const img = card.locator('img');
     await expect(img).toHaveAttribute('alt', '');
-    await expect(img).toHaveAttribute('src', /^\/api\/covers\/file\//);
+    await expect(img).toHaveAttribute('src', /^\/media\/capas\//);
     await img.scrollIntoViewIfNeeded();
     await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
     expect(await img.getAttribute('loading')).toBe('lazy');
@@ -101,7 +115,7 @@ test.describe('cover images', () => {
     await waitForResults(page);
     const card = page.locator('li', { has: page.locator(`a[href="${href(other!)}"]`) }).first();
     await expect(card).toBeVisible();
-    await expect(card.locator('img[src*="/api/covers/file/"]')).toHaveCount(0);
+    await expect(card.locator('img[src*="/media/capas/"]')).toHaveCount(0);
   });
 
   test('home and author pages show covers without hotlinking or inline styles', async ({ page }) => {

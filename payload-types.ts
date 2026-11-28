@@ -79,6 +79,9 @@ export interface Config {
     municipalities: Municipality;
     districts: District;
     users: User;
+    'shelf-books': ShelfBook;
+    'shelf-files': ShelfFile;
+    'shelf-covers': ShelfCover;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -98,6 +101,9 @@ export interface Config {
     municipalities: MunicipalitiesSelect<false> | MunicipalitiesSelect<true>;
     districts: DistrictsSelect<false> | DistrictsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    'shelf-books': ShelfBooksSelect<false> | ShelfBooksSelect<true>;
+    'shelf-files': ShelfFilesSelect<false> | ShelfFilesSelect<true>;
+    'shelf-covers': ShelfCoversSelect<false> | ShelfCoversSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -109,9 +115,11 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     'most-viewed': MostViewed;
+    usage: Usage;
   };
   globalsSelect: {
     'most-viewed': MostViewedSelect<false> | MostViewedSelect<true>;
+    usage: UsageSelect<false> | UsageSelect<true>;
   };
   locale: null;
   widgets: {
@@ -305,7 +313,7 @@ export interface Cover {
 export interface User {
   id: number;
   name?: string | null;
-  role: 'admin' | 'librarian';
+  role: 'admin' | 'librarian' | 'reader';
   /**
    * Librarians can only manage the holdings and PDFs of this library.
    */
@@ -450,6 +458,96 @@ export interface Theme {
   createdAt: string;
 }
 /**
+ * Books of the family shelf, visible at /estante to the owner and the reader accounts only.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "shelf-books".
+ */
+export interface ShelfBook {
+  id: number;
+  title: string;
+  subtitle?: string | null;
+  /**
+   * Type a name and press Enter; one entry per author, in the order shown on the site.
+   */
+  authors?: string[] | null;
+  year?: number | null;
+  language?: ('pt' | 'en' | 'es' | 'fr' | 'it' | 'la') | null;
+  publisher?: string | null;
+  /**
+   * Free tags, e.g. “romance”, “história”. Type and press Enter.
+   */
+  subjects?: string[] | null;
+  description?: string | null;
+  /**
+   * Optional. Without one the site draws a typographic cover.
+   */
+  cover?: (number | null) | ShelfCover;
+  file?: (number | null) | ShelfFile;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Private covers for the family shelf. No licence needed: they are never published.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "shelf-covers".
+ */
+export interface ShelfCover {
+  id: number;
+  /**
+   * Describe the cover for screen-reader users. E.g. “Capa azul de Os Maias”.
+   */
+  alt: string;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    card?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
+}
+/**
+ * Private PDFs for the family shelf (/estante). Never part of the public catalogue.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "shelf-files".
+ */
+export interface ShelfFile {
+  id: number;
+  description?: string | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -520,6 +618,18 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'users';
         value: number | User;
+      } | null)
+    | ({
+        relationTo: 'shelf-books';
+        value: number | ShelfBook;
+      } | null)
+    | ({
+        relationTo: 'shelf-files';
+        value: number | ShelfFile;
+      } | null)
+    | ({
+        relationTo: 'shelf-covers';
+        value: number | ShelfCover;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -807,6 +917,79 @@ export interface UsersSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "shelf-books_select".
+ */
+export interface ShelfBooksSelect<T extends boolean = true> {
+  title?: T;
+  subtitle?: T;
+  authors?: T;
+  year?: T;
+  language?: T;
+  publisher?: T;
+  subjects?: T;
+  description?: T;
+  cover?: T;
+  file?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "shelf-files_select".
+ */
+export interface ShelfFilesSelect<T extends boolean = true> {
+  description?: T;
+  prefix?: T;
+  _objectKey?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "shelf-covers_select".
+ */
+export interface ShelfCoversSelect<T extends boolean = true> {
+  alt?: T;
+  prefix?: T;
+  _objectKey?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+  sizes?:
+    | T
+    | {
+        card?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -871,6 +1054,20 @@ export interface MostViewed {
   createdAt?: string | null;
 }
 /**
+ * Bytes sent by PDF downloads this month. Downloads stop (503) above DOWNLOAD_BUDGET_MB. Resets each month.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "usage".
+ */
+export interface Usage {
+  id: number;
+  month?: string | null;
+  bytes?: number | null;
+  downloads?: number | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "most-viewed_select".
  */
@@ -889,6 +1086,18 @@ export interface MostViewedSelect<T extends boolean = true> {
         views?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "usage_select".
+ */
+export interface UsageSelect<T extends boolean = true> {
+  month?: T;
+  bytes?: T;
+  downloads?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

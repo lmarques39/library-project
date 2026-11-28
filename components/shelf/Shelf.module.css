@@ -1,0 +1,24 @@
+@layer components {
+  .form {
+    display: grid;
+    gap: var(--space-4);
+    max-inline-size: 26rem;
+  }
+  .error {
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--error);
+    border-inline-start-width: 0.25rem;
+    border-radius: var(--radius);
+    background: var(--card);
+    color: var(--ink);
+  }
+  .error:focus-visible {
+    outline-offset: 2px;
+  }
+  .logout {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+}

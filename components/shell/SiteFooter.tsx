@@ -59,6 +59,12 @@ export function SiteFooter() {
                   <Link href="/dados-abertos">Dados abertos</Link>
                 </li>
                 <li>
+                  {/* Dynamic, private page: no prefetch (it would run the session check for every visitor). */}
+                  <Link href="/estante" prefetch={false}>
+                    Área da família
+                  </Link>
+                </li>
+                <li>
                   {/* /admin has its own root layout (Payload): a full page load is intended. */}
                   {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
                   <a href="/admin">Área reservada</a>

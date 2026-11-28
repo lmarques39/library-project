@@ -16,7 +16,7 @@ public/vendor/
 
 # Local data: SQLite database and uploaded / generated PDFs.
 db/
-media/
+/media/
 
 # Vercel CLI link (project/org ids) and pulled env files
 .vercel

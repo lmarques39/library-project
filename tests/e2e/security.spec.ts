@@ -1,6 +1,7 @@
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
 import { PDFDocument } from 'pdf-lib';
-import { blobOrigin, siteCsp } from '../../lib/security-headers';
+import { applyDownload, budgetBytes, monthOf, secondsUntilNextMonth } from '../../lib/budget-core';
+import { siteCsp } from '../../lib/security-headers';
 import { mockMapTiles, seed, trackErrors, waitForResults } from './helpers';
 
 // Security headers, CSP (zero violations on real pages), REST API exposure,
@@ -79,6 +80,7 @@ test.describe('HTTP security headers', () => {
     expect(h['content-disposition']).toMatch(/^attachment; filename="[A-Za-z0-9._-]+\.pdf"; filename\*=UTF-8''[\w.%-]+\.pdf$/);
     expect(h['cache-control']).toBe('private, no-cache');
     expect(h.etag).toBeTruthy();
+    expect(h.location).toBeUndefined(); // streamed by the site, never a redirect to Blob
     expect((await res.body()).subarray(0, 5).toString()).toBe('%PDF-');
 
     const again = await request.get(url, { headers: { 'If-None-Match': h.etag! } });
@@ -187,11 +189,7 @@ test.describe('REST API exposure (anonymous)', () => {
       expect((await request.get(path)).status(), path).toBe(403);
     }
     const { item } = seed.pdfRecord();
-    const holding = await (await request.get(`/api/items/${item.id}?depth=2`)).json();
-    // The holding is public, its file is not: only the id comes back (no URL, filename or uploader).
-    expect(typeof holding.file === 'number' || typeof holding.file === 'string').toBe(true);
-    // (Library e-mails are public contact data; staff accounts never appear.)
-    expect(JSON.stringify(holding)).not.toMatch(/uploadedBy|"url"|"filename"|"filesize"|"hash"|"salt"|"role"/);
+    expect((await request.get(`/api/items/${item.id}?depth=2`)).status()).toBe(403);
 
     const strong = { email: `intruso-${Date.now()}@example.org`, password: 'uma-frase-longa-e-segura-123' };
     expect((await request.post('/api/users', { data: { ...strong, role: 'admin' } })).status()).toBe(403);
@@ -201,10 +199,16 @@ test.describe('REST API exposure (anonymous)', () => {
     expect((await request.post('/api/graphql', { data: { query: '{ Users { docs { email } } }' } })).status()).toBe(404);
   });
 
+  test('the catalogue API is closed to anonymous users', async ({ request }) => {
+    for (const path of ['/api/works', '/api/editions', '/api/items', '/api/covers', '/api/libraries', '/api/persons', '/api/subjects', '/api/globals/most-viewed', '/api/globals/usage']) {
+      expect((await request.get(path)).status(), path).toBe(403);
+    }
+  });
+
   test('CORS: only trusted origins get credentials', async ({ request }) => {
-    const evil = await request.get('/api/editions?limit=1', { headers: { Origin: 'https://evil.example' } });
+    const evil = await request.get('/api/users/me', { headers: { Origin: 'https://evil.example' } });
     expect(evil.headers()['access-control-allow-origin']).toBeUndefined();
-    const ours = await request.get('/api/editions?limit=1', { headers: { Origin: 'http://localhost:4173' } });
+    const ours = await request.get('/api/users/me', { headers: { Origin: 'http://localhost:4173' } });
     expect(ours.headers()['access-control-allow-origin']).toBe('http://localhost:4173');
   });
 });
@@ -310,17 +314,43 @@ test.describe('staff accounts and uploads', () => {
   });
 });
 
-test.describe('CSP img-src and Vercel Blob (pure, no server)', () => {
-  const blob = 'https://abc123.public.blob.vercel-storage.com';
+test.describe('CSP img-src without Blob (pure, no server)', () => {
+  test('covers are same-origin: no Blob host in img-src', () => {
+    const img = directives(siteCsp({ origin: 'http://localhost:3000' }))['img-src']!;
+    expect(img).toContain("'self'");
+    expect(img.join(' ')).not.toMatch(/blob\.vercel-storage\.com/);
+  });
+});
 
-  test('the Blob host is allowed for images only when Blob is configured', () => {
-    expect(directives(siteCsp({ blob }))['img-src']).toContain(blob);
-    expect(directives(siteCsp({ blob: null }))['img-src']).not.toContain(blob);
-    expect(directives(siteCsp({ blob }))['script-src']).not.toContain(blob);
+test.describe('monthly download budget (pure, no server)', () => {
+  const MB = 1024 * 1024;
+  const limit = 100 * MB;
+
+  test('counts downloads and bytes within the month', () => {
+    const first = applyDownload(null, 10 * MB, limit, '2026-11');
+    expect(first).toEqual({ allowed: true, next: { month: '2026-11', bytes: 10 * MB, downloads: 1 } });
+    const second = applyDownload(first.next, 5 * MB, limit, '2026-11');
+    expect(second.next).toEqual({ month: '2026-11', bytes: 15 * MB, downloads: 2 });
   });
 
-  test('the origin is derived from the token, like lib/blob.ts', () => {
-    expect(blobOrigin({ BLOB_READ_WRITE_TOKEN: 'vercel_blob_rw_ABC123_secret456' })).toBe(blob);
-    expect(blobOrigin({})).toBeNull();
+  test('refuses a download that would pass the limit, without counting it', () => {
+    const stored = { month: '2026-11', bytes: 95 * MB, downloads: 7 };
+    const over = applyDownload(stored, 6 * MB, limit, '2026-11');
+    expect(over.allowed).toBe(false);
+    expect(over.next).toEqual(stored);
+    expect(applyDownload(stored, 5 * MB, limit, '2026-11').allowed).toBe(true); // exactly the limit
+  });
+
+  test('a new month starts from zero', () => {
+    const r = applyDownload({ month: '2026-11', bytes: limit, downloads: 50 }, MB, limit, '2026-12');
+    expect(r).toEqual({ allowed: true, next: { month: '2026-12', bytes: MB, downloads: 1 } });
+  });
+
+  test('budget from the environment, with a safe default', () => {
+    expect(budgetBytes({ DOWNLOAD_BUDGET_MB: '10' })).toBe(10 * MB);
+    expect(budgetBytes({})).toBe(6144 * MB);
+    expect(budgetBytes({ DOWNLOAD_BUDGET_MB: 'abc' })).toBe(6144 * MB);
+    expect(monthOf(new Date('2026-03-31T23:59:59Z'))).toBe('2026-03');
+    expect(secondsUntilNextMonth(new Date('2026-11-30T23:00:00Z'))).toBe(3600);
   });
 });

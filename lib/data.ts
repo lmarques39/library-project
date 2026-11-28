@@ -25,7 +25,6 @@ import type {
   Work,
 } from './schemas';
 import { ACCESS_LABELS, ACCESS_RANK, LANGUAGE_LABELS, PERIODS, periodOf } from './labels';
-import { BLOB_PREFIX, blobBaseUrl } from './blob';
 import { catalogueTag } from './cache-tags';
 import { surnameKey } from './format';
 import { safeHttpsUrl } from './safe-url';
@@ -78,17 +77,11 @@ export interface CoverImage {
 }
 
 /**
- * Public URL of a cover file. With Vercel Blob (BLOB_READ_WRITE_TOKEN) the browser loads it
- * straight from the public Blob store (no function invocation per image; the host is in the
- * CSP img-src, lib/security-headers.ts). Locally the files are served by Payload.
- * Works for the original and for the `sizes` filenames alike.
+ * Public URL of a cover file: always the site's own /media/capas route (app/(site)/media/capas),
+ * which streams it from Blob or disk. The Blob URL itself is never exposed. Works for the
+ * original and for the `sizes` filenames alike.
  */
-const coverUrl = (filename: string) => {
-  const blob = blobBaseUrl();
-  return blob
-    ? `${blob}/${BLOB_PREFIX.covers}/${encodeURIComponent(filename)}`
-    : `/api/covers/file/${encodeURIComponent(filename)}`;
-};
+const coverUrl = (filename: string) => `/media/capas/${encodeURIComponent(filename)}`;
 
 /** A work as the site uses it: metadata plus where to read or buy it. */
 export interface CatalogueWork extends Work {

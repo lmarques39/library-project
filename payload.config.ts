@@ -17,9 +17,12 @@ import {
   Persons,
   Subjects,
   Themes,
+  Usage,
   Users,
   Works,
 } from './cms/collections';
+import { isAdmin } from './cms/access';
+import { ShelfBooks, ShelfCovers, ShelfFiles, shelfStorageLimitBytes, storedBytes } from './cms/shelf';
 import { BLOB_PREFIX } from './lib/blob';
 import { siteUrl as resolveSiteUrl } from './lib/site-url';
 
@@ -62,6 +65,9 @@ export default buildConfig({
   // Resizes cover images (the thumbnail and card sizes of the Covers collection).
   sharp,
   secret,
+  // The public site reads through the Local API; these limits only bound what staff (REST/admin) can ask for.
+  maxDepth: 3,
+  defaultDepth: 1,
   cors: origins,
   csrf: origins,
   // PDFs are a few MB (the largest is ~6 MB); anything above 60 MB is refused with 413.
@@ -79,8 +85,8 @@ export default buildConfig({
   },
   // Admin UI in English; the public site is pt-PT.
   i18n: { supportedLanguages: { en }, fallbackLanguage: 'en' },
-  collections: [Editions, Items, Files, Covers, Works, Persons, Subjects, Themes, Libraries, Municipalities, Districts, Users],
-  globals: [MostViewed],
+  collections: [Editions, Items, Files, Covers, Works, Persons, Subjects, Themes, Libraries, Municipalities, Districts, Users, ShelfBooks, ShelfFiles, ShelfCovers],
+  globals: [MostViewed, Usage],
   db: sqliteAdapter({
     // Local: a SQLite file. Production (Vercel): Turso/libSQL, `libsql://…` plus an auth token.
     client: {
@@ -107,7 +113,24 @@ export default buildConfig({
       collections: {
         files: { prefix: BLOB_PREFIX.files },
         covers: { prefix: BLOB_PREFIX.covers },
+        'shelf-covers': { prefix: BLOB_PREFIX.shelfCovers },
       },
+    }),
+    // Second instance, only for the family shelf's PDFs: `clientUploads` is a plugin-wide option, so
+    // it needs its own instance (the plugin supports several, each with its own upload endpoint).
+    // The browser sends the file straight to Blob (a personal PDF is often over the 4.5 MB request
+    // limit of a Vercel function). The server then never sees the bytes at upload time: the type
+    // is checked afterwards (cms/shelf.ts verifyClientUpload) and the storage limit up front.
+    vercelBlobStorage({
+      enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+      token: process.env.BLOB_READ_WRITE_TOKEN,
+      alwaysInsertFields: true,
+      addRandomSuffix: true,
+      clientUploads: {
+        // Only the owner, and only while there is room left in the store.
+        access: async ({ req }) => isAdmin(req) && (await storedBytes(req)) < shelfStorageLimitBytes(),
+      },
+      collections: { 'shelf-files': { prefix: BLOB_PREFIX.shelfFiles } },
     }),
   ],
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },

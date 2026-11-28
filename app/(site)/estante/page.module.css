@@ -1,0 +1,35 @@
+@layer components {
+  .head > * + * {
+    margin-block-start: var(--space-2);
+  }
+  .who {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: var(--space-3) var(--space-4);
+    margin-block: var(--space-5);
+    padding: var(--space-4);
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+  }
+  .wide {
+    grid-column: 1 / -1;
+  }
+  .actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .count {
+    font-size: var(--step-2);
+    margin-block-end: var(--space-4);
+  }
+}

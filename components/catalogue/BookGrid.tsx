@@ -12,11 +12,14 @@ export function BookGrid({
   headingLevel = 'h3',
   label,
   extra,
+  showAccess = () => true,
 }: {
   cards: Card[];
   headingLevel?: HeadingLevel;
   label?: string;
   extra?: (card: Card) => React.ReactNode;
+  /** The private shelf shows the badge only for books that have a PDF. */
+  showAccess?: (card: Card) => boolean;
 }) {
   const H = headingLevel;
   return (
@@ -34,7 +37,7 @@ export function BookGrid({
             {c.yearLabel}
             {extra?.(c)}
           </p>
-          <AccessBadge access={c.best} />
+          {showAccess(c) && <AccessBadge access={c.best} />}
         </li>
       ))}
     </ul>
