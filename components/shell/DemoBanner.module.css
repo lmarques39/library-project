@@ -1,0 +1,14 @@
+@layer components {
+  .banner {
+    background: var(--sunk);
+    border-block-end: 1px solid var(--hairline);
+    font-size: var(--step--1);
+  }
+  .banner p {
+    max-inline-size: none;
+    padding-block: var(--space-2);
+  }
+  .banner strong {
+    color: var(--oxblood);
+  }
+}

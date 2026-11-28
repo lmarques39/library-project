@@ -1,0 +1,47 @@
+@layer components {
+  /* Not sticky: on small screens / high zoom it would hide focused content. */
+  .header {
+    background: var(--paper);
+    border-block-end: 1px solid var(--hairline);
+  }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+    padding-block: var(--space-3);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-block-size: var(--target);
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: var(--step-2);
+    line-height: var(--leading-tight);
+    color: var(--ink);
+    text-decoration: none;
+    margin-inline-end: auto;
+  }
+  .brand:hover {
+    text-decoration: underline;
+  }
+  .brandMark {
+    display: grid;
+    place-items: center;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    font-size: var(--step-2);
+  }
+  .brandTail {
+    color: var(--oxblood);
+  }
+  @media (min-width: 64em) {
+    .bar {
+      flex-wrap: nowrap;
+    }
+  }
+}

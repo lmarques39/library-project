@@ -1,0 +1,608 @@
+[
+ {
+  "code": "0101",
+  "name": "Aveiro",
+  "slug": "aveiro",
+  "districtId": "01"
+ },
+ {
+  "code": "0102",
+  "name": "Águeda",
+  "slug": "agueda",
+  "districtId": "01"
+ },
+ {
+  "code": "0103",
+  "name": "Ovar",
+  "slug": "ovar",
+  "districtId": "01"
+ },
+ {
+  "code": "0104",
+  "name": "Santa Maria da Feira",
+  "slug": "santa-maria-da-feira",
+  "districtId": "01"
+ },
+ {
+  "code": "0105",
+  "name": "Ílhavo",
+  "slug": "ilhavo",
+  "districtId": "01"
+ },
+ {
+  "code": "0201",
+  "name": "Beja",
+  "slug": "beja",
+  "districtId": "02"
+ },
+ {
+  "code": "0202",
+  "name": "Moura",
+  "slug": "moura",
+  "districtId": "02"
+ },
+ {
+  "code": "0203",
+  "name": "Serpa",
+  "slug": "serpa",
+  "districtId": "02"
+ },
+ {
+  "code": "0204",
+  "name": "Odemira",
+  "slug": "odemira",
+  "districtId": "02"
+ },
+ {
+  "code": "0205",
+  "name": "Mértola",
+  "slug": "mertola",
+  "districtId": "02"
+ },
+ {
+  "code": "0301",
+  "name": "Braga",
+  "slug": "braga",
+  "districtId": "03"
+ },
+ {
+  "code": "0302",
+  "name": "Guimarães",
+  "slug": "guimaraes",
+  "districtId": "03"
+ },
+ {
+  "code": "0303",
+  "name": "Barcelos",
+  "slug": "barcelos",
+  "districtId": "03"
+ },
+ {
+  "code": "0304",
+  "name": "Vila Nova de Famalicão",
+  "slug": "vila-nova-de-famalicao",
+  "districtId": "03"
+ },
+ {
+  "code": "0305",
+  "name": "Fafe",
+  "slug": "fafe",
+  "districtId": "03"
+ },
+ {
+  "code": "0401",
+  "name": "Bragança",
+  "slug": "braganca",
+  "districtId": "04"
+ },
+ {
+  "code": "0402",
+  "name": "Mirandela",
+  "slug": "mirandela",
+  "districtId": "04"
+ },
+ {
+  "code": "0403",
+  "name": "Miranda do Douro",
+  "slug": "miranda-do-douro",
+  "districtId": "04"
+ },
+ {
+  "code": "0404",
+  "name": "Macedo de Cavaleiros",
+  "slug": "macedo-de-cavaleiros",
+  "districtId": "04"
+ },
+ {
+  "code": "0501",
+  "name": "Castelo Branco",
+  "slug": "castelo-branco",
+  "districtId": "05"
+ },
+ {
+  "code": "0502",
+  "name": "Covilhã",
+  "slug": "covilha",
+  "districtId": "05"
+ },
+ {
+  "code": "0503",
+  "name": "Fundão",
+  "slug": "fundao",
+  "districtId": "05"
+ },
+ {
+  "code": "0504",
+  "name": "Idanha-a-Nova",
+  "slug": "idanha-a-nova",
+  "districtId": "05"
+ },
+ {
+  "code": "0601",
+  "name": "Coimbra",
+  "slug": "coimbra",
+  "districtId": "06"
+ },
+ {
+  "code": "0602",
+  "name": "Figueira da Foz",
+  "slug": "figueira-da-foz",
+  "districtId": "06"
+ },
+ {
+  "code": "0603",
+  "name": "Cantanhede",
+  "slug": "cantanhede",
+  "districtId": "06"
+ },
+ {
+  "code": "0604",
+  "name": "Lousã",
+  "slug": "lousa",
+  "districtId": "06"
+ },
+ {
+  "code": "0605",
+  "name": "Montemor-o-Velho",
+  "slug": "montemor-o-velho",
+  "districtId": "06"
+ },
+ {
+  "code": "0701",
+  "name": "Évora",
+  "slug": "evora",
+  "districtId": "07"
+ },
+ {
+  "code": "0702",
+  "name": "Estremoz",
+  "slug": "estremoz",
+  "districtId": "07"
+ },
+ {
+  "code": "0703",
+  "name": "Montemor-o-Novo",
+  "slug": "montemor-o-novo",
+  "districtId": "07"
+ },
+ {
+  "code": "0704",
+  "name": "Vila Viçosa",
+  "slug": "vila-vicosa",
+  "districtId": "07"
+ },
+ {
+  "code": "0705",
+  "name": "Reguengos de Monsaraz",
+  "slug": "reguengos-de-monsaraz",
+  "districtId": "07"
+ },
+ {
+  "code": "0801",
+  "name": "Faro",
+  "slug": "faro",
+  "districtId": "08"
+ },
+ {
+  "code": "0802",
+  "name": "Lagos",
+  "slug": "lagos",
+  "districtId": "08"
+ },
+ {
+  "code": "0803",
+  "name": "Tavira",
+  "slug": "tavira",
+  "districtId": "08"
+ },
+ {
+  "code": "0804",
+  "name": "Loulé",
+  "slug": "loule",
+  "districtId": "08"
+ },
+ {
+  "code": "0805",
+  "name": "Portimão",
+  "slug": "portimao",
+  "districtId": "08"
+ },
+ {
+  "code": "0806",
+  "name": "Silves",
+  "slug": "silves",
+  "districtId": "08"
+ },
+ {
+  "code": "0901",
+  "name": "Guarda",
+  "slug": "guarda",
+  "districtId": "09"
+ },
+ {
+  "code": "0902",
+  "name": "Seia",
+  "slug": "seia",
+  "districtId": "09"
+ },
+ {
+  "code": "0903",
+  "name": "Gouveia",
+  "slug": "gouveia",
+  "districtId": "09"
+ },
+ {
+  "code": "0904",
+  "name": "Trancoso",
+  "slug": "trancoso",
+  "districtId": "09"
+ },
+ {
+  "code": "0905",
+  "name": "Pinhel",
+  "slug": "pinhel",
+  "districtId": "09"
+ },
+ {
+  "code": "1001",
+  "name": "Leiria",
+  "slug": "leiria",
+  "districtId": "10"
+ },
+ {
+  "code": "1002",
+  "name": "Alcobaça",
+  "slug": "alcobaca",
+  "districtId": "10"
+ },
+ {
+  "code": "1003",
+  "name": "Caldas da Rainha",
+  "slug": "caldas-da-rainha",
+  "districtId": "10"
+ },
+ {
+  "code": "1004",
+  "name": "Pombal",
+  "slug": "pombal",
+  "districtId": "10"
+ },
+ {
+  "code": "1005",
+  "name": "Nazaré",
+  "slug": "nazare",
+  "districtId": "10"
+ },
+ {
+  "code": "1006",
+  "name": "Batalha",
+  "slug": "batalha",
+  "districtId": "10"
+ },
+ {
+  "code": "1101",
+  "name": "Lisboa",
+  "slug": "lisboa",
+  "districtId": "11"
+ },
+ {
+  "code": "1102",
+  "name": "Sintra",
+  "slug": "sintra",
+  "districtId": "11"
+ },
+ {
+  "code": "1103",
+  "name": "Cascais",
+  "slug": "cascais",
+  "districtId": "11"
+ },
+ {
+  "code": "1104",
+  "name": "Oeiras",
+  "slug": "oeiras",
+  "districtId": "11"
+ },
+ {
+  "code": "1105",
+  "name": "Loures",
+  "slug": "loures",
+  "districtId": "11"
+ },
+ {
+  "code": "1106",
+  "name": "Torres Vedras",
+  "slug": "torres-vedras",
+  "districtId": "11"
+ },
+ {
+  "code": "1107",
+  "name": "Mafra",
+  "slug": "mafra",
+  "districtId": "11"
+ },
+ {
+  "code": "1201",
+  "name": "Portalegre",
+  "slug": "portalegre",
+  "districtId": "12"
+ },
+ {
+  "code": "1202",
+  "name": "Elvas",
+  "slug": "elvas",
+  "districtId": "12"
+ },
+ {
+  "code": "1203",
+  "name": "Marvão",
+  "slug": "marvao",
+  "districtId": "12"
+ },
+ {
+  "code": "1204",
+  "name": "Ponte de Sor",
+  "slug": "ponte-de-sor",
+  "districtId": "12"
+ },
+ {
+  "code": "1301",
+  "name": "Porto",
+  "slug": "porto",
+  "districtId": "13"
+ },
+ {
+  "code": "1302",
+  "name": "Vila Nova de Gaia",
+  "slug": "vila-nova-de-gaia",
+  "districtId": "13"
+ },
+ {
+  "code": "1303",
+  "name": "Matosinhos",
+  "slug": "matosinhos",
+  "districtId": "13"
+ },
+ {
+  "code": "1304",
+  "name": "Penafiel",
+  "slug": "penafiel",
+  "districtId": "13"
+ },
+ {
+  "code": "1305",
+  "name": "Amarante",
+  "slug": "amarante",
+  "districtId": "13"
+ },
+ {
+  "code": "1306",
+  "name": "Póvoa de Varzim",
+  "slug": "povoa-de-varzim",
+  "districtId": "13"
+ },
+ {
+  "code": "1401",
+  "name": "Santarém",
+  "slug": "santarem",
+  "districtId": "14"
+ },
+ {
+  "code": "1402",
+  "name": "Tomar",
+  "slug": "tomar",
+  "districtId": "14"
+ },
+ {
+  "code": "1403",
+  "name": "Abrantes",
+  "slug": "abrantes",
+  "districtId": "14"
+ },
+ {
+  "code": "1404",
+  "name": "Torres Novas",
+  "slug": "torres-novas",
+  "districtId": "14"
+ },
+ {
+  "code": "1405",
+  "name": "Ourém",
+  "slug": "ourem",
+  "districtId": "14"
+ },
+ {
+  "code": "1501",
+  "name": "Setúbal",
+  "slug": "setubal",
+  "districtId": "15"
+ },
+ {
+  "code": "1502",
+  "name": "Almada",
+  "slug": "almada",
+  "districtId": "15"
+ },
+ {
+  "code": "1503",
+  "name": "Barreiro",
+  "slug": "barreiro",
+  "districtId": "15"
+ },
+ {
+  "code": "1504",
+  "name": "Sesimbra",
+  "slug": "sesimbra",
+  "districtId": "15"
+ },
+ {
+  "code": "1505",
+  "name": "Grândola",
+  "slug": "grandola",
+  "districtId": "15"
+ },
+ {
+  "code": "1506",
+  "name": "Sines",
+  "slug": "sines",
+  "districtId": "15"
+ },
+ {
+  "code": "1601",
+  "name": "Viana do Castelo",
+  "slug": "viana-do-castelo",
+  "districtId": "16"
+ },
+ {
+  "code": "1602",
+  "name": "Ponte de Lima",
+  "slug": "ponte-de-lima",
+  "districtId": "16"
+ },
+ {
+  "code": "1603",
+  "name": "Caminha",
+  "slug": "caminha",
+  "districtId": "16"
+ },
+ {
+  "code": "1604",
+  "name": "Arcos de Valdevez",
+  "slug": "arcos-de-valdevez",
+  "districtId": "16"
+ },
+ {
+  "code": "1605",
+  "name": "Valença",
+  "slug": "valenca",
+  "districtId": "16"
+ },
+ {
+  "code": "1701",
+  "name": "Vila Real",
+  "slug": "vila-real",
+  "districtId": "17"
+ },
+ {
+  "code": "1702",
+  "name": "Chaves",
+  "slug": "chaves",
+  "districtId": "17"
+ },
+ {
+  "code": "1703",
+  "name": "Peso da Régua",
+  "slug": "peso-da-regua",
+  "districtId": "17"
+ },
+ {
+  "code": "1704",
+  "name": "Montalegre",
+  "slug": "montalegre",
+  "districtId": "17"
+ },
+ {
+  "code": "1801",
+  "name": "Viseu",
+  "slug": "viseu",
+  "districtId": "18"
+ },
+ {
+  "code": "1802",
+  "name": "Lamego",
+  "slug": "lamego",
+  "districtId": "18"
+ },
+ {
+  "code": "1803",
+  "name": "Tondela",
+  "slug": "tondela",
+  "districtId": "18"
+ },
+ {
+  "code": "1804",
+  "name": "Mangualde",
+  "slug": "mangualde",
+  "districtId": "18"
+ },
+ {
+  "code": "1805",
+  "name": "São Pedro do Sul",
+  "slug": "sao-pedro-do-sul",
+  "districtId": "18"
+ },
+ {
+  "code": "2001",
+  "name": "Ponta Delgada",
+  "slug": "ponta-delgada",
+  "districtId": "20"
+ },
+ {
+  "code": "2002",
+  "name": "Angra do Heroísmo",
+  "slug": "angra-do-heroismo",
+  "districtId": "20"
+ },
+ {
+  "code": "2003",
+  "name": "Horta",
+  "slug": "horta",
+  "districtId": "20"
+ },
+ {
+  "code": "2004",
+  "name": "Ribeira Grande",
+  "slug": "ribeira-grande",
+  "districtId": "20"
+ },
+ {
+  "code": "3001",
+  "name": "Funchal",
+  "slug": "funchal",
+  "districtId": "30"
+ },
+ {
+  "code": "3002",
+  "name": "Machico",
+  "slug": "machico",
+  "districtId": "30"
+ },
+ {
+  "code": "3003",
+  "name": "Câmara de Lobos",
+  "slug": "camara-de-lobos",
+  "districtId": "30"
+ },
+ {
+  "code": "3004",
+  "name": "Santa Cruz",
+  "slug": "santa-cruz",
+  "districtId": "30"
+ },
+ {
+  "code": "3005",
+  "name": "Porto Santo",
+  "slug": "porto-santo",
+  "districtId": "30"
+ }
+]

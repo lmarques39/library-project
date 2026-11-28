@@ -1,0 +1,58 @@
+@layer components {
+  .wrap {
+    margin-block: var(--space-5);
+  }
+  .title {
+    font-size: var(--step-2);
+    margin-block-end: var(--space-2);
+  }
+  .note {
+    color: var(--grey);
+    font-size: var(--step--1);
+    margin-block-end: var(--space-3);
+  }
+  .map {
+    inline-size: 100%;
+    block-size: clamp(18rem, 55vh, 32rem);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    margin-block: var(--space-2);
+  }
+  .small {
+    block-size: 16rem;
+  }
+  .skip {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target);
+  }
+  .error {
+    color: var(--error);
+    font-weight: 700;
+  }
+  .marker {
+    display: grid;
+    place-items: center;
+    inline-size: 28px;
+    block-size: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .marker span {
+    inline-size: 16px;
+    block-size: 16px;
+    border-radius: 50%;
+    background: #1f4a3a;
+    border: 3px solid #ffffff;
+    box-shadow: 0 0 0 1px #1f4a3a;
+  }
+  .marker:hover span,
+  .marker:focus-visible span {
+    background: #7a2230;
+    transform: scale(1.25);
+  }
+  .marker:focus-visible {
+    outline: 3px solid #0b57d0;
+    outline-offset: 1px;
+  }
+}

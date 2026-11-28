@@ -1,0 +1,19 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+test-results/
+playwright-report/
+.DS_Store
+reports/
+public/vendor/
+
+# Secrets: every .env file stays local; only the placeholder template is committed.
+.env
+.env.*
+!.env.example
+
+# Local data: SQLite database and uploaded / generated PDFs.
+db/
+media/

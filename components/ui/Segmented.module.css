@@ -1,0 +1,52 @@
+@layer components {
+  .legend {
+    font-weight: 700;
+    margin-block-end: var(--space-2);
+  }
+  .options {
+    display: inline-flex;
+    flex-wrap: wrap;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .option {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target);
+    padding-inline: var(--space-4);
+    cursor: pointer;
+    background: var(--card);
+  }
+  .option + .option {
+    border-inline-start: 1px solid var(--rule);
+  }
+  .option input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    cursor: pointer;
+  }
+  .option:has(input:checked) {
+    background: var(--green);
+    color: var(--on-green);
+    font-weight: 700;
+  }
+  .option:has(input:checked) span::before {
+    content: '✓ ' / '';
+  }
+  .option:has(input:focus-visible) {
+    outline: var(--focus-ring);
+    outline-offset: -5px;
+  }
+  @media (forced-colors: active) {
+    .option:has(input:checked) {
+      outline: 2px solid Highlight;
+      outline-offset: -4px;
+    }
+  }
+}

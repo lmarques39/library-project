@@ -1,0 +1,1283 @@
+[
+ {
+  "id": "w001",
+  "title": "Os Lusíadas",
+  "originalLanguage": "pt",
+  "firstPublished": 1572,
+  "subjects": [
+   "poesia",
+   "historia"
+  ],
+  "authorIds": [
+   "camoes"
+  ]
+ },
+ {
+  "id": "w002",
+  "title": "Rimas",
+  "originalLanguage": "pt",
+  "firstPublished": 1595,
+  "subjects": [
+   "poesia"
+  ],
+  "authorIds": [
+   "camoes"
+  ]
+ },
+ {
+  "id": "w003",
+  "title": "Auto de Filodemo",
+  "originalLanguage": "pt",
+  "firstPublished": 1587,
+  "subjects": [
+   "teatro"
+  ],
+  "authorIds": [
+   "camoes"
+  ]
+ },
+ {
+  "id": "w004",
+  "title": "Auto dos Enfatriões",
+  "originalLanguage": "pt",
+  "firstPublished": 1587,
+  "subjects": [
+   "teatro"
+  ],
+  "authorIds": [
+   "camoes"
+  ]
+ },
+ {
+  "id": "w005",
+  "title": "El-Rei Seleuco",
+  "originalLanguage": "pt",
+  "firstPublished": 1645,
+  "subjects": [
+   "teatro"
+  ],
+  "authorIds": [
+   "camoes"
+  ]
+ },
+ {
+  "id": "w006",
+  "title": "O Crime do Padre Amaro",
+  "originalLanguage": "pt",
+  "firstPublished": 1875,
+  "subjects": [
+   "romance"
+  ],
+  "authorIds": [
+   "eca-de-queiros"
+  ]
+ },
+ {
+  "id": "w007",
+  "title": "O Primo Basílio",
+  "originalLanguage": "pt",
+  "firstPublished": 1878,
+  "subjects": [
+   "romance"
+  ],
+  "authorIds": [
+   "eca-de-queiros"
+  ]
+ },
+ {
+  "id": "w008",
+  "title": "Os Maias",
+  "originalLanguage": "pt",
+  "firstPublished": 1888,
+  "subjects": [
+   "romance"
+  ],
+  "authorIds": [
+   "eca-de-queiros"
+  ]
+ },
+ {
+  "id": "w009",
+  "title": "A Relíquia",
+  "originalLanguage": "pt",
+  "firstPublished": 1887,
+  "subjects": [
+   "romance"
+  ],
+  "authorIds": [
+   "eca-de-queiros"
+  ]
+ },
+ {
+  "id": "w010",
+  "title": "O Mandarim",
+  "originalLanguage": "pt",
+  "firstPublished": 1880,
+  "subjects": [
+   "romance"
+  ],
+  "authorIds": [
+   "eca-de-queiros"
+  ]
+ },
+ {
+  "id": "w011",
+  "title": "A Ilustre Casa de Ramires",
+  "originalLanguage": "pt",
+  "firstPublished": 1900,
+  "subjects": [
+   "romance"
+  ],
+  "authorIds": [
+   "eca-de-queiros"
+  ]
+ },
+ {
+  "id": "w012",
+  "title": "A Cidade e as Serras",
+  "originalLanguage": "pt",
+  "firstPublished": 1901,
+  "subjects": [
+   "romance"
+  ],
+  "authorIds": [
+   "eca-de-queiros"
+  ]
+ },
+ {
+  "id": "w013",
+  "title": "Contos",
+  "originalLanguage": "pt",
+  "firstPublished": 1902,
+  "subjects": [
+   "conto"
+  ],
+  "authorIds": [
+   "eca-de-queiros"
+  ]
+ },
+ {
+  "id": "w014",
+  "title": "A Correspondência de Fradique Mendes",
+  "originalLanguage": "pt",
+  "firstPublished": 1900,
+  "subjects": [
+   "romance",
+   "memorias"
+  ],
+  "authorIds": [
+   "eca-de-queiros"
+  ]
+ },
+ {
+  "id": "w015",
+  "title": "O Mistério da Estrada de Sintra",
+  "originalLanguage": "pt",
+  "firstPublished": 1870,
+  "subjects": [
+   "romance"
+  ],
+  "authorIds": [
+   "eca-de-queiros",
+   "ramalho-ortigao"
+  ]
+ },
+ {
+  "id": "w016",
+  "title": "Amor de Perdição",
+  "originalLanguage": "pt",
+  "firstPublished": 1862,
+  "subjects": [
+   "romance"
+  ],
+  "authorIds": [
+   "camilo-castelo-branco"
+  ]
+ },
+ {
+  "id": "w017",
+  "title": "A Queda dum Anjo",
+  "originalLanguage": "pt",
+  "firstPublished": 1866,
+  "subjects": [
+   "romance"
+  ],
+  "authorIds": [
+   "camilo-castelo-branco"
+  ]
+ },
+ {
+  "id": "w018",
+  "title": "Coração, Cabeça e Estômago",
+  "originalLanguage": "pt",
+  "firstPublished": 1862,
+  "subjects": [
+   "romance"
+  ],
+  "authorIds": [
+   "camilo-castelo-branco"
+  ]
+ },
+ {
+  "id": "w019",
+  "title": "Novelas do Minho",
+  "originalLanguage": "pt",
+  "firstPublished": 1875,
+  "subjects": [
+   "conto"
+  ],
+  "authorIds": [
+   "camilo-castelo-branco"
+  ]
+ },
+ {
+  "id": "w020",
+  "title": "Eusébio Macário",
+  "originalLanguage": "pt",
+  "firstPublished": 1879,
+  "subjects": [
+   "romance"
+  ],
+  "authorIds": [
+   "camilo-castelo-branco"
+  ]
+ },
+ {
+  "id": "w021",
+  "title": "A Brasileira de Prazins",
+  "originalLanguage": "pt",
+  "firstPublished": 1882,
+  "subjects": [
+   "romance"
+  ],
+  "authorIds": [
+   "camilo-castelo-branco"
+  ]
+ },
+ {
+  "id": "w022",
+  "title": "Memórias do Cárcere",
+  "originalLanguage": "pt",
+  "firstPublished": 1862,
+  "subjects": [
+   "memorias"
+  ],
+  "authorIds": [
+   "camilo-castelo-branco"
+  ]
+ },
+ {
+  "id": "w023",
+  "title": "Livro de Consolação",
+  "originalLanguage": "pt",
+  "firstPublished": 1872,
+  "subjects": [
+   "romance"
+  ],
+  "authorIds": [
+   "camilo-castelo-branco"
+  ]
+ },
+ {
+  "id": "w024",
+  "title": "Mensagem",
+  "originalLanguage": "pt",
+  "firstPublished": 1934,
+  "subjects": [
+   "poesia"
+  ],
+  "authorIds": [
+   "fernando-pessoa"
+  ]
+ },
+ {
+  "id": "w025",
+  "title": "Livro do Desassossego",
+  "originalLanguage": "pt",
+  "firstPublished": 1982,
+  "subjects": [
+   "romance"
+  ],
+  "authorIds": [
+   "fernando-pessoa"
+  ]
+ },
+ {
+  "id": "w026",
+  "title": "Poemas de Alberto Caeiro",
+  "originalLanguage": "pt",
+  "firstPublished": 1946,
+  "subjects": [
+   "poesia"
+  ],
+  "authorIds": [
+   "fernando-pessoa"
+  ]
+ },
+ {
+  "id": "w027",
+  "title": "Odes de Ricardo Reis",
+  "originalLanguage": "pt",
+  "firstPublished": 1946,
+  "subjects": [
+   "poesia"
+  ],
+  "authorIds": [
+   "fernando-pessoa"
+  ]
+ },
+ {
+  "id": "w028",
+  "title": "Poesias de Álvaro de Campos",
+  "originalLanguage": "pt",
+  "firstPublished": 1944,
+  "subjects": [
+   "poesia"
+  ],
+  "authorIds": [
+   "fernando-pessoa"
+  ]
+ },
+ {
+  "id": "w029",
+  "title": "35 Sonnets",
+  "originalLanguage": "en",
+  "firstPublished": 1918,
+  "subjects": [
+   "poesia"
+  ],
+  "authorIds": [
+   "fernando-pessoa"
+  ]
+ },
+ {
+  "id": "w030",
+  "title": "English Poems I–II",
+  "originalLanguage": "en",
+  "firstPublished": 1921,
+  "subjects": [
+   "poesia"
+  ],
+  "authorIds": [
+   "fernando-pessoa"
+  ]
+ },
+ {
+  "id": "w031",
+  "title": "O Banqueiro Anarquista",
+  "originalLanguage": "pt",
+  "firstPublished": 1922,
+  "subjects": [
+   "conto"
+  ],
+  "authorIds": [
+   "fernando-pessoa"
+  ]
+ },
+ {
+  "id": "w032",
+  "title": "As Pupilas do Senhor Reitor",
+  "originalLanguage": "pt",
+  "firstPublished": 1867,
+  "subjects": [
+   "romance"
+  ],
+  "authorIds": [
+   "julio-dinis"
+  ]
+ },
+ {
+  "id": "w033",
+  "title": "A Morgadinha dos Canaviais",
+  "originalLanguage": "pt",
+  "firstPublished": 1868,
+  "subjects": [
+   "romance"
+  ],
+  "authorIds": [
+   "julio-dinis"
+  ]
+ },
+ {
+  "id": "w034",
+  "title": "Uma Família Inglesa",
+  "originalLanguage": "pt",
+  "firstPublished": 1868,
+  "subjects": [
+   "romance"
+  ],
+  "authorIds": [
+   "julio-dinis"
+  ]
+ },
+ {
+  "id": "w035",
+  "title": "Os Fidalgos da Casa Mourisca",
+  "originalLanguage": "pt",
+  "firstPublished": 1871,
+  "subjects": [
+   "romance"
+  ],
+  "authorIds": [
+   "julio-dinis"
+  ]
+ },
+ {
+  "id": "w036",
+  "title": "Serões da Província",
+  "originalLanguage": "pt",
+  "firstPublished": 1870,
+  "subjects": [
+   "conto"
+  ],
+  "authorIds": [
+   "julio-dinis"
+  ]
+ },
+ {
+  "id": "w037",
+  "title": "Livro de Mágoas",
+  "originalLanguage": "pt",
+  "firstPublished": 1919,
+  "subjects": [
+   "poesia"
+  ],
+  "authorIds": [
+   "florbela-espanca"
+  ]
+ },
+ {
+  "id": "w038",
+  "title": "Livro de Sóror Saudade",
+  "originalLanguage": "pt",
+  "firstPublished": 1923,
+  "subjects": [
+   "poesia"
+  ],
+  "authorIds": [
+   "florbela-espanca"
+  ]
+ },
+ {
+  "id": "w039",
+  "title": "Charneca em Flor",
+  "originalLanguage": "pt",
+  "firstPublished": 1931,
+  "subjects": [
+   "poesia"
+  ],
+  "authorIds": [
+   "florbela-espanca"
+  ]
+ },
+ {
+  "id": "w040",
+  "title": "As Máscaras do Destino",
+  "originalLanguage": "pt",
+  "firstPublished": 1931,
+  "subjects": [
+   "conto"
+  ],
+  "authorIds": [
+   "florbela-espanca"
+  ]
+ },
+ {
+  "id": "w041",
+  "title": "O Dominó Preto",
+  "originalLanguage": "pt",
+  "firstPublished": 1982,
+  "subjects": [
+   "conto"
+  ],
+  "authorIds": [
+   "florbela-espanca"
+  ]
+ },
+ {
+  "id": "w042",
+  "title": "Viagens na Minha Terra",
+  "originalLanguage": "pt",
+  "firstPublished": 1846,
+  "subjects": [
+   "romance",
+   "viagens"
+  ],
+  "authorIds": [
+   "almeida-garrett"
+  ]
+ },
+ {
+  "id": "w043",
+  "title": "Frei Luís de Sousa",
+  "originalLanguage": "pt",
+  "firstPublished": 1844,
+  "subjects": [
+   "teatro"
+  ],
+  "authorIds": [
+   "almeida-garrett"
+  ]
+ },
+ {
+  "id": "w044",
+  "title": "Folhas Caídas",
+  "originalLanguage": "pt",
+  "firstPublished": 1853,
+  "subjects": [
+   "poesia"
+  ],
+  "authorIds": [
+   "almeida-garrett"
+  ]
+ },
+ {
+  "id": "w045",
+  "title": "Camões",
+  "originalLanguage": "pt",
+  "firstPublished": 1825,
+  "subjects": [
+   "poesia"
+  ],
+  "authorIds": [
+   "almeida-garrett"
+  ]
+ },
+ {
+  "id": "w046",
+  "title": "O Arco de Sant'Ana",
+  "originalLanguage": "pt",
+  "firstPublished": 1845,
+  "subjects": [
+   "romance"
+  ],
+  "authorIds": [
+   "almeida-garrett"
+  ]
+ },
+ {
+  "id": "w047",
+  "title": "Da Educação",
+  "originalLanguage": "pt",
+  "firstPublished": 1829,
+  "subjects": [
+   "ensaio"
+  ],
+  "authorIds": [
+   "almeida-garrett"
+  ]
+ },
+ {
+  "id": "w048",
+  "title": "Eurico, o Presbítero",
+  "originalLanguage": "pt",
+  "firstPublished": 1844,
+  "subjects": [
+   "romance"
+  ],
+  "authorIds": [
+   "alexandre-herculano"
+  ]
+ },
+ {
+  "id": "w049",
+  "title": "O Monge de Cister",
+  "originalLanguage": "pt",
+  "firstPublished": 1848,
+  "subjects": [
+   "romance"
+  ],
+  "authorIds": [
+   "alexandre-herculano"
+  ]
+ },
+ {
+  "id": "w050",
+  "title": "Lendas e Narrativas",
+  "originalLanguage": "pt",
+  "firstPublished": 1851,
+  "subjects": [
+   "conto"
+  ],
+  "authorIds": [
+   "alexandre-herculano"
+  ]
+ },
+ {
+  "id": "w051",
+  "title": "O Bobo",
+  "originalLanguage": "pt",
+  "firstPublished": 1878,
+  "subjects": [
+   "romance"
+  ],
+  "authorIds": [
+   "alexandre-herculano"
+  ]
+ },
+ {
+  "id": "w052",
+  "title": "História de Portugal",
+  "originalLanguage": "pt",
+  "firstPublished": 1846,
+  "subjects": [
+   "historia"
+  ],
+  "authorIds": [
+   "alexandre-herculano"
+  ]
+ },
+ {
+  "id": "w053",
+  "title": "Sonetos",
+  "originalLanguage": "pt",
+  "firstPublished": 1886,
+  "subjects": [
+   "poesia"
+  ],
+  "authorIds": [
+   "antero-de-quental"
+  ]
+ },
+ {
+  "id": "w054",
+  "title": "Odes Modernas",
+  "originalLanguage": "pt",
+  "firstPublished": 1865,
+  "subjects": [
+   "poesia"
+  ],
+  "authorIds": [
+   "antero-de-quental"
+  ]
+ },
+ {
+  "id": "w055",
+  "title": "Primaveras Românticas",
+  "originalLanguage": "pt",
+  "firstPublished": 1872,
+  "subjects": [
+   "poesia"
+  ],
+  "authorIds": [
+   "antero-de-quental"
+  ]
+ },
+ {
+  "id": "w056",
+  "title": "Causas da Decadência dos Povos Peninsulares",
+  "originalLanguage": "pt",
+  "firstPublished": 1871,
+  "subjects": [
+   "ensaio",
+   "historia"
+  ],
+  "authorIds": [
+   "antero-de-quental"
+  ]
+ },
+ {
+  "id": "w057",
+  "title": "O Livro de Cesário Verde",
+  "originalLanguage": "pt",
+  "firstPublished": 1887,
+  "subjects": [
+   "poesia"
+  ],
+  "authorIds": [
+   "cesario-verde"
+  ]
+ },
+ {
+  "id": "w058",
+  "title": "Auto da Barca do Inferno",
+  "originalLanguage": "pt",
+  "firstPublished": 1517,
+  "subjects": [
+   "teatro"
+  ],
+  "authorIds": [
+   "gil-vicente"
+  ]
+ },
+ {
+  "id": "w059",
+  "title": "Auto da Índia",
+  "originalLanguage": "pt",
+  "firstPublished": 1509,
+  "subjects": [
+   "teatro"
+  ],
+  "authorIds": [
+   "gil-vicente"
+  ]
+ },
+ {
+  "id": "w060",
+  "title": "Farsa de Inês Pereira",
+  "originalLanguage": "pt",
+  "firstPublished": 1523,
+  "subjects": [
+   "teatro"
+  ],
+  "authorIds": [
+   "gil-vicente"
+  ]
+ },
+ {
+  "id": "w061",
+  "title": "Auto da Lusitânia",
+  "originalLanguage": "pt",
+  "firstPublished": 1532,
+  "subjects": [
+   "teatro"
+  ],
+  "authorIds": [
+   "gil-vicente"
+  ]
+ },
+ {
+  "id": "w062",
+  "title": "Auto de la Sibila Casandra",
+  "originalLanguage": "es",
+  "firstPublished": 1513,
+  "subjects": [
+   "teatro"
+  ],
+  "authorIds": [
+   "gil-vicente"
+  ]
+ },
+ {
+  "id": "w063",
+  "title": "Auto da Alma",
+  "originalLanguage": "pt",
+  "firstPublished": 1518,
+  "subjects": [
+   "teatro",
+   "religiao"
+  ],
+  "authorIds": [
+   "gil-vicente"
+  ]
+ },
+ {
+  "id": "w064",
+  "title": "Sermão de Santo António aos Peixes",
+  "originalLanguage": "pt",
+  "firstPublished": 1654,
+  "subjects": [
+   "religiao"
+  ],
+  "authorIds": [
+   "antonio-vieira"
+  ]
+ },
+ {
+  "id": "w065",
+  "title": "Sermão da Sexagésima",
+  "originalLanguage": "pt",
+  "firstPublished": 1655,
+  "subjects": [
+   "religiao"
+  ],
+  "authorIds": [
+   "antonio-vieira"
+  ]
+ },
+ {
+  "id": "w066",
+  "title": "Sermões",
+  "originalLanguage": "pt",
+  "firstPublished": 1679,
+  "subjects": [
+   "religiao"
+  ],
+  "authorIds": [
+   "antonio-vieira"
+  ]
+ },
+ {
+  "id": "w067",
+  "title": "História do Futuro",
+  "originalLanguage": "pt",
+  "firstPublished": 1718,
+  "subjects": [
+   "religiao",
+   "historia"
+  ],
+  "authorIds": [
+   "antonio-vieira"
+  ]
+ },
+ {
+  "id": "w068",
+  "title": "Sermão de Ação de Graças",
+  "originalLanguage": "pt",
+  "firstPublished": 1688,
+  "subjects": [
+   "religiao"
+  ],
+  "authorIds": [
+   "antonio-vieira"
+  ]
+ },
+ {
+  "id": "w069",
+  "title": "Crónica de D. João I",
+  "originalLanguage": "pt",
+  "firstPublished": 1644,
+  "subjects": [
+   "historia"
+  ],
+  "authorIds": [
+   "fernao-lopes"
+  ]
+ },
+ {
+  "id": "w070",
+  "title": "Crónica de D. Pedro I",
+  "originalLanguage": "pt",
+  "firstPublished": 1735,
+  "subjects": [
+   "historia"
+  ],
+  "authorIds": [
+   "fernao-lopes"
+  ]
+ },
+ {
+  "id": "w071",
+  "title": "Crónica de D. Fernando",
+  "originalLanguage": "pt",
+  "firstPublished": 1816,
+  "subjects": [
+   "historia"
+  ],
+  "authorIds": [
+   "fernao-lopes"
+  ]
+ },
+ {
+  "id": "w072",
+  "title": "Peregrinação",
+  "originalLanguage": "pt",
+  "firstPublished": 1614,
+  "subjects": [
+   "viagens"
+  ],
+  "authorIds": [
+   "fernao-mendes-pinto"
+  ]
+ },
+ {
+  "id": "w073",
+  "title": "Rimas",
+  "originalLanguage": "pt",
+  "firstPublished": 1791,
+  "subjects": [
+   "poesia"
+  ],
+  "authorIds": [
+   "bocage"
+  ]
+ },
+ {
+  "id": "w074",
+  "title": "As Farpas",
+  "originalLanguage": "pt",
+  "firstPublished": 1871,
+  "subjects": [
+   "cronica"
+  ],
+  "authorIds": [
+   "ramalho-ortigao"
+  ]
+ },
+ {
+  "id": "w075",
+  "title": "As Praias de Portugal",
+  "originalLanguage": "pt",
+  "firstPublished": 1876,
+  "subjects": [
+   "viagens"
+  ],
+  "authorIds": [
+   "ramalho-ortigao"
+  ]
+ },
+ {
+  "id": "w076",
+  "title": "A Holanda",
+  "originalLanguage": "pt",
+  "firstPublished": 1883,
+  "subjects": [
+   "viagens"
+  ],
+  "authorIds": [
+   "ramalho-ortigao"
+  ]
+ },
+ {
+  "id": "w077",
+  "title": "A Velhice do Padre Eterno",
+  "originalLanguage": "pt",
+  "firstPublished": 1885,
+  "subjects": [
+   "poesia"
+  ],
+  "authorIds": [
+   "guerra-junqueiro"
+  ]
+ },
+ {
+  "id": "w078",
+  "title": "Os Simples",
+  "originalLanguage": "pt",
+  "firstPublished": 1892,
+  "subjects": [
+   "poesia"
+  ],
+  "authorIds": [
+   "guerra-junqueiro"
+  ]
+ },
+ {
+  "id": "w079",
+  "title": "Pátria",
+  "originalLanguage": "pt",
+  "firstPublished": 1896,
+  "subjects": [
+   "poesia"
+  ],
+  "authorIds": [
+   "guerra-junqueiro"
+  ]
+ },
+ {
+  "id": "w080",
+  "title": "Só",
+  "originalLanguage": "pt",
+  "firstPublished": 1892,
+  "subjects": [
+   "poesia"
+  ],
+  "authorIds": [
+   "antonio-nobre"
+  ]
+ },
+ {
+  "id": "w081",
+  "title": "Clepsidra",
+  "originalLanguage": "pt",
+  "firstPublished": 1920,
+  "subjects": [
+   "poesia"
+  ],
+  "authorIds": [
+   "camilo-pessanha"
+  ]
+ },
+ {
+  "id": "w082",
+  "title": "Dispersão",
+  "originalLanguage": "pt",
+  "firstPublished": 1914,
+  "subjects": [
+   "poesia"
+  ],
+  "authorIds": [
+   "sa-carneiro"
+  ]
+ },
+ {
+  "id": "w083",
+  "title": "A Confissão de Lúcio",
+  "originalLanguage": "pt",
+  "firstPublished": 1914,
+  "subjects": [
+   "romance"
+  ],
+  "authorIds": [
+   "sa-carneiro"
+  ]
+ },
+ {
+  "id": "w084",
+  "title": "Céu em Fogo",
+  "originalLanguage": "pt",
+  "firstPublished": 1915,
+  "subjects": [
+   "conto"
+  ],
+  "authorIds": [
+   "sa-carneiro"
+  ]
+ },
+ {
+  "id": "w085",
+  "title": "Indícios de Oiro",
+  "originalLanguage": "pt",
+  "firstPublished": 1937,
+  "subjects": [
+   "poesia"
+  ],
+  "authorIds": [
+   "sa-carneiro"
+  ]
+ },
+ {
+  "id": "w086",
+  "title": "Húmus",
+  "originalLanguage": "pt",
+  "firstPublished": 1917,
+  "subjects": [
+   "romance"
+  ],
+  "authorIds": [
+   "raul-brandao"
+  ]
+ },
+ {
+  "id": "w087",
+  "title": "Os Pescadores",
+  "originalLanguage": "pt",
+  "firstPublished": 1923,
+  "subjects": [
+   "cronica",
+   "viagens"
+  ],
+  "authorIds": [
+   "raul-brandao"
+  ]
+ },
+ {
+  "id": "w088",
+  "title": "A Morte do Palhaço",
+  "originalLanguage": "pt",
+  "firstPublished": 1896,
+  "subjects": [
+   "conto"
+  ],
+  "authorIds": [
+   "raul-brandao"
+  ]
+ },
+ {
+  "id": "w089",
+  "title": "Os Gatos",
+  "originalLanguage": "pt",
+  "firstPublished": 1889,
+  "subjects": [
+   "cronica"
+  ],
+  "authorIds": [
+   "fialho-de-almeida"
+  ]
+ },
+ {
+  "id": "w090",
+  "title": "O País das Uvas",
+  "originalLanguage": "pt",
+  "firstPublished": 1893,
+  "subjects": [
+   "conto"
+  ],
+  "authorIds": [
+   "fialho-de-almeida"
+  ]
+ },
+ {
+  "id": "w091",
+  "title": "Os Meus Amores",
+  "originalLanguage": "pt",
+  "firstPublished": 1891,
+  "subjects": [
+   "conto"
+  ],
+  "authorIds": [
+   "trindade-coelho"
+  ]
+ },
+ {
+  "id": "w092",
+  "title": "Menina e Moça",
+  "originalLanguage": "pt",
+  "firstPublished": 1554,
+  "subjects": [
+   "romance"
+  ],
+  "authorIds": [
+   "bernardim-ribeiro"
+  ]
+ },
+ {
+  "id": "w093",
+  "title": "Crónica do Felicíssimo Rei D. Manuel",
+  "originalLanguage": "pt",
+  "firstPublished": 1566,
+  "subjects": [
+   "historia"
+  ],
+  "authorIds": [
+   "damiao-de-gois"
+  ]
+ },
+ {
+  "id": "w094",
+  "title": "Urbis Olisiponis Descriptio",
+  "originalLanguage": "la",
+  "firstPublished": 1554,
+  "subjects": [
+   "historia"
+  ],
+  "authorIds": [
+   "damiao-de-gois"
+  ]
+ },
+ {
+  "id": "w095",
+  "title": "Crónica da Tomada de Ceuta",
+  "originalLanguage": "pt",
+  "firstPublished": 1644,
+  "subjects": [
+   "historia"
+  ],
+  "authorIds": [
+   "zurara"
+  ]
+ },
+ {
+  "id": "w096",
+  "title": "Crónica dos Feitos da Guiné",
+  "originalLanguage": "pt",
+  "firstPublished": 1841,
+  "subjects": [
+   "historia"
+  ],
+  "authorIds": [
+   "zurara"
+  ]
+ },
+ {
+  "id": "w097",
+  "title": "Contos Tradicionais do Povo Português",
+  "originalLanguage": "pt",
+  "firstPublished": 1883,
+  "subjects": [
+   "conto"
+  ],
+  "authorIds": [
+   "teofilo-braga"
+  ]
+ },
+ {
+  "id": "w098",
+  "title": "História da Literatura Portuguesa",
+  "originalLanguage": "pt",
+  "firstPublished": 1870,
+  "subjects": [
+   "ensaio"
+  ],
+  "authorIds": [
+   "teofilo-braga"
+  ]
+ },
+ {
+  "id": "w099",
+  "title": "História de Portugal",
+  "originalLanguage": "pt",
+  "firstPublished": 1879,
+  "subjects": [
+   "historia"
+  ],
+  "authorIds": [
+   "oliveira-martins"
+  ]
+ },
+ {
+  "id": "w100",
+  "title": "História da Civilização Ibérica",
+  "originalLanguage": "pt",
+  "firstPublished": 1879,
+  "subjects": [
+   "historia",
+   "ensaio"
+  ],
+  "authorIds": [
+   "oliveira-martins"
+  ]
+ },
+ {
+  "id": "w101",
+  "title": "Portugal Contemporâneo",
+  "originalLanguage": "pt",
+  "firstPublished": 1881,
+  "subjects": [
+   "historia"
+  ],
+  "authorIds": [
+   "oliveira-martins"
+  ]
+ },
+ {
+  "id": "w102",
+  "title": "O Barão de Lavos",
+  "originalLanguage": "pt",
+  "firstPublished": 1891,
+  "subjects": [
+   "romance"
+  ],
+  "authorIds": [
+   "abel-botelho"
+  ]
+ },
+ {
+  "id": "w103",
+  "title": "Corte na Aldeia",
+  "originalLanguage": "pt",
+  "firstPublished": 1619,
+  "subjects": [
+   "ensaio"
+  ],
+  "authorIds": [
+   "rodrigues-lobo"
+  ]
+ },
+ {
+  "id": "w104",
+  "title": "Poesias",
+  "originalLanguage": "pt",
+  "firstPublished": 1595,
+  "subjects": [
+   "poesia"
+  ],
+  "authorIds": [
+   "sa-de-miranda"
+  ]
+ },
+ {
+  "id": "w105",
+  "title": "Luz Coada por Ferros",
+  "originalLanguage": "pt",
+  "firstPublished": 1863,
+  "subjects": [
+   "conto"
+  ],
+  "authorIds": [
+   "ana-placido"
+  ]
+ },
+ {
+  "id": "w106",
+  "title": "Cartas a uma Noiva",
+  "originalLanguage": "pt",
+  "firstPublished": 1891,
+  "subjects": [
+   "memorias"
+  ],
+  "authorIds": [
+   "vaz-de-carvalho"
+  ]
+ }
+]

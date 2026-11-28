@@ -1,0 +1,92 @@
+[
+ {
+  "period": "semana",
+  "items": [
+   {
+    "editionId": 22,
+    "views": 650
+   },
+   {
+    "editionId": 117,
+    "views": 602
+   },
+   {
+    "editionId": 804,
+    "views": 541
+   },
+   {
+    "editionId": 252,
+    "views": 537
+   },
+   {
+    "editionId": 362,
+    "views": 532
+   },
+   {
+    "editionId": 462,
+    "views": 473
+   },
+   {
+    "editionId": 600,
+    "views": 473
+   },
+   {
+    "editionId": 392,
+    "views": 462
+   },
+   {
+    "editionId": 623,
+    "views": 458
+   },
+   {
+    "editionId": 69,
+    "views": 448
+   }
+  ]
+ },
+ {
+  "period": "mes",
+  "items": [
+   {
+    "editionId": 18,
+    "views": 2753
+   },
+   {
+    "editionId": 129,
+    "views": 2593
+   },
+   {
+    "editionId": 346,
+    "views": 2273
+   },
+   {
+    "editionId": 806,
+    "views": 2229
+   },
+   {
+    "editionId": 262,
+    "views": 2228
+   },
+   {
+    "editionId": 470,
+    "views": 2000
+   },
+   {
+    "editionId": 91,
+    "views": 1998
+   },
+   {
+    "editionId": 77,
+    "views": 1992
+   },
+   {
+    "editionId": 614,
+    "views": 1989
+   },
+   {
+    "editionId": 590,
+    "views": 1985
+   }
+  ]
+ }
+]

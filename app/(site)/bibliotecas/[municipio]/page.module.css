@@ -1,0 +1,56 @@
+@layer components {
+  .page > * + * {
+    margin-block-start: var(--space-5);
+  }
+  .back a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target);
+    font-size: var(--step--1);
+  }
+  .lead {
+    font-size: var(--step-1);
+    color: var(--grey);
+    margin-block-start: var(--space-2) !important;
+  }
+  .columns {
+    display: grid;
+    gap: var(--space-6);
+  }
+  @media (min-width: 48em) {
+    .columns {
+      grid-template-columns: 3fr 2fr;
+    }
+  }
+  .h2 {
+    font-size: var(--step-3);
+    margin-block-end: var(--space-3);
+  }
+  .meta {
+    display: grid;
+    grid-template-columns: minmax(6rem, max-content) minmax(0, 1fr);
+    gap: var(--space-2) var(--space-4);
+  }
+  .meta dt {
+    font-weight: 700;
+  }
+  .demo {
+    margin-block-start: var(--space-3);
+    color: var(--grey);
+    font-size: var(--step--1);
+  }
+  .stats {
+    padding: var(--space-5);
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    align-self: start;
+  }
+  .stats > * + * {
+    margin-block-start: var(--space-3);
+  }
+  .stats strong {
+    font-family: var(--font-serif);
+    font-size: var(--step-2);
+  }
+}

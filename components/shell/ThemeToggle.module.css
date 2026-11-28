@@ -1,0 +1,16 @@
+@layer components {
+  .toggle {
+    font-weight: 400;
+  }
+  .toggle[aria-pressed='true'] {
+    background: var(--green-tint);
+    border-color: var(--green);
+  }
+  .icon {
+    flex: none;
+  }
+  /* No JS: the toggle cannot work, so hide it (theme follows the system). */
+  :root:not([data-theme]) .toggle {
+    display: none;
+  }
+}

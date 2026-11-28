@@ -1,0 +1,420 @@
+[
+  {
+    "workId": "w001",
+    "source": "gutenberg",
+    "ref": 3333,
+    "sourceName": "Project Gutenberg",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/3333",
+    "license": "Domínio público; inclui a licença do Project Gutenberg"
+  },
+  {
+    "workId": "w003",
+    "source": "wikisource",
+    "ref": "Auto de Filodemo",
+    "sourceName": "Wikisource",
+    "sourceUrl": "https://pt.wikisource.org/wiki/Auto_de_Filodemo",
+    "license": "Texto em domínio público; transcrição do Wikisource sob CC BY-SA 4.0"
+  },
+  {
+    "workId": "w006",
+    "source": "gutenberg",
+    "ref": 31971,
+    "sourceName": "Project Gutenberg",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/31971",
+    "license": "Domínio público; inclui a licença do Project Gutenberg"
+  },
+  {
+    "workId": "w007",
+    "source": "wikisource",
+    "ref": "O Primo Basílio (Lello & Irmão)",
+    "sourceName": "Wikisource",
+    "sourceUrl": "https://pt.wikisource.org/wiki/O_Primo_Bas%C3%ADlio_(Lello_%26_Irm%C3%A3o)",
+    "license": "Texto em domínio público; transcrição do Wikisource sob CC BY-SA 4.0"
+  },
+  {
+    "workId": "w008",
+    "source": "gutenberg",
+    "ref": 40409,
+    "sourceName": "Project Gutenberg",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/40409",
+    "license": "Domínio público; inclui a licença do Project Gutenberg"
+  },
+  {
+    "workId": "w009",
+    "source": "gutenberg",
+    "ref": 17515,
+    "sourceName": "Project Gutenberg",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/17515",
+    "license": "Domínio público; inclui a licença do Project Gutenberg"
+  },
+  {
+    "workId": "w010",
+    "source": "gutenberg",
+    "ref": 16384,
+    "sourceName": "Project Gutenberg",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/16384",
+    "license": "Domínio público; inclui a licença do Project Gutenberg"
+  },
+  {
+    "workId": "w011",
+    "source": "wikisource",
+    "ref": "A Ilustre Casa de Ramires",
+    "sourceName": "Wikisource",
+    "sourceUrl": "https://pt.wikisource.org/wiki/A_Ilustre_Casa_de_Ramires",
+    "license": "Texto em domínio público; transcrição do Wikisource sob CC BY-SA 4.0"
+  },
+  {
+    "workId": "w012",
+    "source": "gutenberg",
+    "ref": 18220,
+    "sourceName": "Project Gutenberg",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/18220",
+    "license": "Domínio público; inclui a licença do Project Gutenberg"
+  },
+  {
+    "workId": "w013",
+    "source": "gutenberg",
+    "ref": 31347,
+    "sourceName": "Project Gutenberg",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/31347",
+    "license": "Domínio público; inclui a licença do Project Gutenberg"
+  },
+  {
+    "workId": "w014",
+    "source": "gutenberg",
+    "ref": 27637,
+    "sourceName": "Project Gutenberg",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/27637",
+    "license": "Domínio público; inclui a licença do Project Gutenberg"
+  },
+  {
+    "workId": "w015",
+    "source": "wikisource",
+    "ref": "O Mysterio da Estrada de Cintra",
+    "sourceName": "Wikisource",
+    "sourceUrl": "https://pt.wikisource.org/wiki/O_Mysterio_da_Estrada_de_Cintra",
+    "license": "Texto em domínio público; transcrição do Wikisource sob CC BY-SA 4.0"
+  },
+  {
+    "workId": "w016",
+    "source": "gutenberg",
+    "ref": 16425,
+    "sourceName": "Project Gutenberg",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/16425",
+    "license": "Domínio público; inclui a licença do Project Gutenberg"
+  },
+  {
+    "workId": "w019",
+    "source": "gutenberg",
+    "ref": 21406,
+    "sourceName": "Project Gutenberg",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/21406",
+    "license": "Domínio público; inclui a licença do Project Gutenberg"
+  },
+  {
+    "workId": "w021",
+    "source": "wikisource",
+    "ref": "A Brasileira de Prazins",
+    "sourceName": "Wikisource",
+    "sourceUrl": "https://pt.wikisource.org/wiki/A_Brasileira_de_Prazins",
+    "license": "Texto em domínio público; transcrição do Wikisource sob CC BY-SA 4.0"
+  },
+  {
+    "workId": "w023",
+    "source": "gutenberg",
+    "ref": 34756,
+    "sourceName": "Project Gutenberg",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/34756",
+    "license": "Domínio público; inclui a licença do Project Gutenberg"
+  },
+  {
+    "workId": "w024",
+    "source": "wikisource",
+    "ref": "Mensagem (Fernando Pessoa)",
+    "sourceName": "Wikisource",
+    "sourceUrl": "https://pt.wikisource.org/wiki/Mensagem_(Fernando_Pessoa)",
+    "license": "Texto em domínio público; transcrição do Wikisource sob CC BY-SA 4.0",
+    "follow": "links"
+  },
+  {
+    "workId": "w029",
+    "source": "gutenberg",
+    "ref": 19978,
+    "sourceName": "Project Gutenberg",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/19978",
+    "license": "Domínio público; inclui a licença do Project Gutenberg"
+  },
+  {
+    "workId": "w031",
+    "source": "wikisource",
+    "ref": "O Banqueiro Anarquista",
+    "sourceName": "Wikisource",
+    "sourceUrl": "https://pt.wikisource.org/wiki/O_Banqueiro_Anarquista",
+    "license": "Texto em domínio público; transcrição do Wikisource sob CC BY-SA 4.0"
+  },
+  {
+    "workId": "w032",
+    "source": "wikisource",
+    "ref": "As Pupilas do Senhor Reitor",
+    "sourceName": "Wikisource",
+    "sourceUrl": "https://pt.wikisource.org/wiki/As_Pupilas_do_Senhor_Reitor",
+    "license": "Texto em domínio público; transcrição do Wikisource sob CC BY-SA 4.0"
+  },
+  {
+    "workId": "w033",
+    "source": "wikisource",
+    "ref": "A Morgadinha dos Canaviais",
+    "sourceName": "Wikisource",
+    "sourceUrl": "https://pt.wikisource.org/wiki/A_Morgadinha_dos_Canaviais",
+    "license": "Texto em domínio público; transcrição do Wikisource sob CC BY-SA 4.0"
+  },
+  {
+    "workId": "w035",
+    "source": "gutenberg",
+    "ref": 16428,
+    "sourceName": "Project Gutenberg",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/16428",
+    "license": "Domínio público; inclui a licença do Project Gutenberg"
+  },
+  {
+    "workId": "w037",
+    "source": "wikisource",
+    "ref": "Livro das Mágoas",
+    "sourceName": "Wikisource",
+    "sourceUrl": "https://pt.wikisource.org/wiki/Livro_das_M%C3%A1goas",
+    "license": "Texto em domínio público; transcrição do Wikisource sob CC BY-SA 4.0",
+    "follow": "links"
+  },
+  {
+    "workId": "w038",
+    "source": "gutenberg",
+    "ref": 68691,
+    "sourceName": "Project Gutenberg",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/68691",
+    "license": "Domínio público; inclui a licença do Project Gutenberg"
+  },
+  {
+    "workId": "w039",
+    "source": "wikisource",
+    "ref": "Charneca em Flor",
+    "sourceName": "Wikisource",
+    "sourceUrl": "https://pt.wikisource.org/wiki/Charneca_em_Flor",
+    "license": "Texto em domínio público; transcrição do Wikisource sob CC BY-SA 4.0"
+  },
+  {
+    "workId": "w042",
+    "source": "gutenberg",
+    "ref": 24401,
+    "sourceName": "Project Gutenberg",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/24401",
+    "license": "Domínio público; inclui a licença do Project Gutenberg"
+  },
+  {
+    "workId": "w044",
+    "source": "wikisource",
+    "ref": "Folhas Caídas",
+    "sourceName": "Wikisource",
+    "sourceUrl": "https://pt.wikisource.org/wiki/Folhas_Ca%C3%ADdas",
+    "license": "Texto em domínio público; transcrição do Wikisource sob CC BY-SA 4.0",
+    "follow": "links"
+  },
+  {
+    "workId": "w048",
+    "source": "wikisource",
+    "ref": "Eurico, o Presbítero",
+    "sourceName": "Wikisource",
+    "sourceUrl": "https://pt.wikisource.org/wiki/Eurico%2C_o_Presb%C3%ADtero",
+    "license": "Texto em domínio público; transcrição do Wikisource sob CC BY-SA 4.0"
+  },
+  {
+    "workId": "w050",
+    "source": "gutenberg",
+    "ref": [
+      9654,
+      17005
+    ],
+    "sourceName": "Project Gutenberg",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/9654",
+    "license": "Domínio público; inclui a licença do Project Gutenberg"
+  },
+  {
+    "workId": "w051",
+    "source": "wikisource",
+    "ref": "O Bobo",
+    "sourceName": "Wikisource",
+    "sourceUrl": "https://pt.wikisource.org/wiki/O_Bobo",
+    "license": "Texto em domínio público; transcrição do Wikisource sob CC BY-SA 4.0"
+  },
+  {
+    "workId": "w053",
+    "source": "gutenberg",
+    "ref": 19046,
+    "sourceName": "Project Gutenberg",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/19046",
+    "license": "Domínio público; inclui a licença do Project Gutenberg"
+  },
+  {
+    "workId": "w057",
+    "source": "gutenberg",
+    "ref": 8698,
+    "sourceName": "Project Gutenberg",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/8698",
+    "license": "Domínio público; inclui a licença do Project Gutenberg"
+  },
+  {
+    "workId": "w058",
+    "source": "wikisource",
+    "ref": "Auto da Barca do Inferno",
+    "sourceName": "Wikisource",
+    "sourceUrl": "https://pt.wikisource.org/wiki/Auto_da_Barca_do_Inferno",
+    "license": "Texto em domínio público; transcrição do Wikisource sob CC BY-SA 4.0"
+  },
+  {
+    "workId": "w059",
+    "source": "wikisource",
+    "ref": "Auto da Índia",
+    "sourceName": "Wikisource",
+    "sourceUrl": "https://pt.wikisource.org/wiki/Auto_da_%C3%8Dndia",
+    "license": "Texto em domínio público; transcrição do Wikisource sob CC BY-SA 4.0"
+  },
+  {
+    "workId": "w060",
+    "source": "wikisource",
+    "ref": "Farsa de Inês Pereira",
+    "sourceName": "Wikisource",
+    "sourceUrl": "https://pt.wikisource.org/wiki/Farsa_de_In%C3%AAs_Pereira",
+    "license": "Texto em domínio público; transcrição do Wikisource sob CC BY-SA 4.0"
+  },
+  {
+    "workId": "w063",
+    "source": "wikisource",
+    "ref": "Auto da Alma",
+    "sourceName": "Wikisource",
+    "sourceUrl": "https://pt.wikisource.org/wiki/Auto_da_Alma",
+    "license": "Texto em domínio público; transcrição do Wikisource sob CC BY-SA 4.0"
+  },
+  {
+    "workId": "w064",
+    "source": "wikisource",
+    "ref": "Sermão de Santo António (1654)",
+    "sourceName": "Wikisource",
+    "sourceUrl": "https://pt.wikisource.org/wiki/Serm%C3%A3o_de_Santo_Ant%C3%B3nio_(1654)",
+    "license": "Texto em domínio público; transcrição do Wikisource sob CC BY-SA 4.0"
+  },
+  {
+    "workId": "w065",
+    "source": "wikisource",
+    "ref": "Sermões do padre Antonio Vieira/Sermão da Sexagesima",
+    "sourceName": "Wikisource",
+    "sourceUrl": "https://pt.wikisource.org/wiki/Serm%C3%B5es_do_padre_Antonio_Vieira/Serm%C3%A3o_da_Sexagesima",
+    "license": "Texto em domínio público; transcrição do Wikisource sob CC BY-SA 4.0"
+  },
+  {
+    "workId": "w067",
+    "source": "wikisource",
+    "ref": "História do Futuro",
+    "sourceName": "Wikisource",
+    "sourceUrl": "https://pt.wikisource.org/wiki/Hist%C3%B3ria_do_Futuro",
+    "license": "Texto em domínio público; transcrição do Wikisource sob CC BY-SA 4.0"
+  },
+  {
+    "workId": "w077",
+    "source": "gutenberg",
+    "ref": 23526,
+    "sourceName": "Project Gutenberg",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/23526",
+    "license": "Domínio público; inclui a licença do Project Gutenberg"
+  },
+  {
+    "workId": "w078",
+    "source": "gutenberg",
+    "ref": 17534,
+    "sourceName": "Project Gutenberg",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/17534",
+    "license": "Domínio público; inclui a licença do Project Gutenberg"
+  },
+  {
+    "workId": "w079",
+    "source": "gutenberg",
+    "ref": 21209,
+    "sourceName": "Project Gutenberg",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/21209",
+    "license": "Domínio público; inclui a licença do Project Gutenberg"
+  },
+  {
+    "workId": "w080",
+    "source": "gutenberg",
+    "ref": 17193,
+    "sourceName": "Project Gutenberg",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/17193",
+    "license": "Domínio público; inclui a licença do Project Gutenberg"
+  },
+  {
+    "workId": "w081",
+    "source": "wikisource",
+    "ref": "Clepsydra",
+    "sourceName": "Wikisource",
+    "sourceUrl": "https://pt.wikisource.org/wiki/Clepsydra",
+    "license": "Texto em domínio público; transcrição do Wikisource sob CC BY-SA 4.0",
+    "follow": "links"
+  },
+  {
+    "workId": "w082",
+    "source": "gutenberg",
+    "ref": 21799,
+    "sourceName": "Project Gutenberg",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/21799",
+    "license": "Domínio público; inclui a licença do Project Gutenberg"
+  },
+  {
+    "workId": "w083",
+    "source": "gutenberg",
+    "ref": 68807,
+    "sourceName": "Project Gutenberg",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/68807",
+    "license": "Domínio público; inclui a licença do Project Gutenberg"
+  },
+  {
+    "workId": "w086",
+    "source": "gutenberg",
+    "ref": 39618,
+    "sourceName": "Project Gutenberg",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/39618",
+    "license": "Domínio público; inclui a licença do Project Gutenberg"
+  },
+  {
+    "workId": "w091",
+    "source": "gutenberg",
+    "ref": 17503,
+    "sourceName": "Project Gutenberg",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/17503",
+    "license": "Domínio público; inclui a licença do Project Gutenberg"
+  },
+  {
+    "workId": "w092",
+    "source": "gutenberg",
+    "ref": 27725,
+    "sourceName": "Project Gutenberg",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/27725",
+    "license": "Domínio público; inclui a licença do Project Gutenberg"
+  },
+  {
+    "workId": "w097",
+    "source": "wikisource",
+    "ref": "Contos Tradicionaes do Povo Portuguez",
+    "sourceName": "Wikisource",
+    "sourceUrl": "https://pt.wikisource.org/wiki/Contos_Tradicionaes_do_Povo_Portuguez",
+    "license": "Texto em domínio público; transcrição do Wikisource sob CC BY-SA 4.0"
+  },
+  {
+    "workId": "w103",
+    "source": "gutenberg",
+    "ref": [
+      37757,
+      72793
+    ],
+    "sourceName": "Project Gutenberg",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/37757",
+    "license": "Domínio público; inclui a licença do Project Gutenberg"
+  }
+]

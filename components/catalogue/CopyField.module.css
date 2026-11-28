@@ -1,0 +1,22 @@
+@layer components {
+  .field {
+    max-inline-size: 48rem;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: start;
+  }
+  .text {
+    flex: 1 1 16rem;
+    font-size: var(--step--1);
+    resize: vertical;
+  }
+  .status {
+    min-block-size: 1.5em;
+    font-size: var(--step--1);
+    color: var(--success);
+    font-weight: 700;
+  }
+}

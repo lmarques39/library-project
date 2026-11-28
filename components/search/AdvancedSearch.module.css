@@ -1,0 +1,58 @@
+@layer components {
+  .form {
+    display: grid;
+    gap: var(--space-5);
+    max-inline-size: 40rem;
+    margin-block-start: var(--space-5);
+  }
+  .summary {
+    padding: var(--space-4) var(--space-5);
+    border: 3px solid var(--error);
+    border-radius: var(--radius);
+    background: var(--card);
+  }
+  .summary h2 {
+    font-size: var(--step-2);
+    color: var(--error);
+    margin-block-end: var(--space-2);
+  }
+  .summary ul {
+    padding-inline-start: var(--space-5);
+  }
+  .summary a {
+    color: var(--error);
+    font-weight: 700;
+  }
+  .group {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .group legend {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: var(--step-2);
+    margin-block-end: var(--space-3);
+  }
+  .years {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+  .year {
+    inline-size: 8ch;
+    min-inline-size: 6rem;
+  }
+  .error {
+    color: var(--error);
+    font-weight: 700;
+    margin-block-end: var(--space-2);
+  }
+  .field input[aria-invalid='true'] {
+    border: 2px solid var(--error);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+}

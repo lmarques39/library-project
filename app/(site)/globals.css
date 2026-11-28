@@ -1,0 +1,396 @@
+/*
+ * Biblioteca Geral da Tuga: global styles.
+ * Cascade layers: reset < tokens < base < layout < components < utilities.
+ * Component CSS Modules put their rules in @layer components.
+ */
+@layer reset, tokens, base, layout, components, utilities;
+
+/* ---------------------------------------------------------------- reset */
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  body,
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  figure,
+  blockquote,
+  dl,
+  dd,
+  ol,
+  ul,
+  fieldset {
+    margin: 0;
+  }
+  fieldset {
+    padding: 0;
+    border: 0;
+    min-inline-size: 0;
+  }
+  legend {
+    padding: 0;
+  }
+  ol[role='list'],
+  ul[role='list'] {
+    list-style: none;
+    padding: 0;
+  }
+  img,
+  svg {
+    display: block;
+    max-inline-size: 100%;
+  }
+  input,
+  button,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  /* Text-spacing (WCAG 1.4.12) and zoom: never fix heights on text boxes. */
+}
+
+/* --------------------------------------------------------------- tokens */
+@layer tokens {
+  :root {
+    color-scheme: light;
+
+    /* Palette: light (contrast ratios in PLAN.md §5) */
+    --paper: #faf7f0;
+    --card: #ffffff;
+    --sunk: #f0ebdf;
+    --ink: #1f1b16;
+    --grey: #5c554b;
+    --rule: #8a8275; /* UI borders: ≥3:1 */
+    --hairline: #dcd4c4; /* decorative separators only, never the sole boundary of a control */
+    --green: #1f4a3a;
+    --on-green: #ffffff;
+    --green-tint: #e3ece6;
+    --oxblood: #7a2230;
+    --gold: #8a5a00;
+    --focus: #0b57d0;
+    --error: #b3261e;
+    --success: #1b6b3a;
+
+    /* Typography */
+    --font-serif: 'Source Serif 4', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    --font-sans: 'Atkinson Hyperlegible Next', 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --step--1: 0.875rem;
+    --step-0: 1rem;
+    --step-1: 1.125rem;
+    --step-2: 1.25rem;
+    --step-3: 1.5rem;
+    --step-4: 1.875rem;
+    --step-5: clamp(1.875rem, 1.4rem + 1.6vw, 2.375rem);
+    --leading: 1.6;
+    --leading-tight: 1.25;
+    --measure: 70ch;
+
+    /* Space (rem-based so it scales with text zoom) */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-8: 4rem;
+
+    --radius: 4px;
+    --container: 75rem; /* 1200px */
+    --gutter: clamp(1rem, 0.5rem + 2.5vw, 2rem);
+    --target: 2.75rem; /* 44px minimum target */
+    --focus-ring: 3px solid var(--focus);
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --paper: #14181a;
+    --card: #1d2326;
+    --sunk: #101315;
+    --ink: #ede8dc;
+    --grey: #b3ada0;
+    --rule: #7d8588;
+    --hairline: #333b3e;
+    --green: #7fc4a5;
+    --on-green: #14181a;
+    --green-tint: #1f2e29;
+    --oxblood: #e0a8b0;
+    --gold: #e0b060;
+    --focus: #8ab4f8;
+    --error: #f2a099;
+    --success: #8fd3a4;
+  }
+
+  /* No JS: follow the system preference (the inline script sets data-theme otherwise). */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      color-scheme: dark;
+      --paper: #14181a;
+      --card: #1d2326;
+      --sunk: #101315;
+      --ink: #ede8dc;
+      --grey: #b3ada0;
+      --rule: #7d8588;
+      --hairline: #333b3e;
+      --green: #7fc4a5;
+      --on-green: #14181a;
+      --green-tint: #1f2e29;
+      --oxblood: #e0a8b0;
+      --gold: #e0b060;
+      --focus: #8ab4f8;
+      --error: #f2a099;
+      --success: #8fd3a4;
+    }
+  }
+}
+
+/* ----------------------------------------------------------------- base */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    background: var(--paper);
+  }
+  body {
+    min-block-size: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: var(--step-0);
+    line-height: var(--leading);
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    line-height: var(--leading-tight);
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: var(--step-5);
+  }
+  h2 {
+    font-size: var(--step-3);
+  }
+  h3 {
+    font-size: var(--step-2);
+  }
+
+  p,
+  li,
+  dd {
+    max-inline-size: var(--measure);
+  }
+
+  a {
+    color: var(--green);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* Focus: 3px ring, offset 2px so it sits on the page colour, never on the green. */
+  :focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+  }
+  /* Programmatic focus targets (main, headings) show no ring for mouse users. */
+  [tabindex='-1']:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  ::selection {
+    background: var(--green);
+    color: var(--on-green);
+  }
+
+  hr {
+    border: 0;
+    border-block-start: 1px solid var(--hairline);
+    margin-block: var(--space-6);
+  }
+
+  button,
+  select,
+  input {
+    min-block-size: var(--target);
+  }
+  input[type='checkbox'],
+  input[type='radio'] {
+    min-block-size: auto;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    accent-color: var(--green);
+    margin: 0;
+    flex: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* --------------------------------------------------------------- layout */
+@layer layout {
+  .container {
+    inline-size: 100%;
+    max-inline-size: calc(var(--container) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  main {
+    flex: 1;
+    padding-block: var(--space-6) var(--space-8);
+  }
+  main:focus {
+    outline: none;
+  }
+  .stack > * + * {
+    margin-block-start: var(--space-4);
+  }
+  .prose {
+    font-size: var(--step-1);
+  }
+  .prose > * + * {
+    margin-block-start: var(--space-4);
+  }
+}
+
+/* ----------------------------------------------------------- components */
+@layer components {
+  /* Shared button styles (also used by CSS Modules via composition of class names). */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-block-size: var(--target);
+    min-inline-size: var(--target);
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--card);
+    color: var(--ink);
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn:hover {
+    border-color: var(--ink);
+  }
+  .btn-primary {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--on-green);
+  }
+  .btn-primary:hover {
+    background: color-mix(in srgb, var(--green) 88%, var(--ink));
+  }
+  .btn-link {
+    border-color: transparent;
+    background: transparent;
+    color: var(--green);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    padding-inline: var(--space-2);
+  }
+  .btn[aria-disabled='true'] {
+    cursor: not-allowed;
+    background: var(--sunk);
+    color: var(--grey);
+    border-style: dashed;
+  }
+
+  .field-label {
+    display: block;
+    font-weight: 700;
+    margin-block-end: var(--space-1);
+  }
+  .field-hint {
+    display: block;
+    color: var(--grey);
+    font-size: var(--step--1);
+    margin-block-end: var(--space-2);
+  }
+  .input,
+  .select {
+    inline-size: 100%;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--card);
+    color: var(--ink);
+  }
+  .input:hover,
+  .select:hover {
+    border-color: var(--ink);
+  }
+}
+
+/* ------------------------------------------------------------ utilities */
+@layer utilities {
+  .visually-hidden:not(:focus):not(:active) {
+    position: absolute !important;
+    inline-size: 1px !important;
+    block-size: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+  .muted {
+    color: var(--grey);
+  }
+  /* Small page-level spacing helpers (no inline style attributes: the CSP has no style 'unsafe-inline'). */
+  .page-intro {
+    margin-block-start: var(--space-3);
+  }
+  .page-intro-spaced {
+    margin-block: var(--space-3) var(--space-5);
+  }
+  .back-link-row {
+    font-size: var(--step--1);
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target);
+  }
+}
+
+/* Windows High Contrast / forced colours: keep boundaries and focus visible. */
+@media (forced-colors: active) {
+  .btn,
+  .input,
+  .select {
+    border: 1px solid ButtonText;
+  }
+  :focus-visible {
+    outline-color: Highlight;
+  }
+}

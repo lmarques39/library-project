@@ -1,0 +1,138 @@
+[
+ {
+  "id": "leituras-do-secundario",
+  "title": "Leituras do secundário",
+  "description": "As obras que acompanham gerações de estudantes, do auto vicentino ao modernismo.",
+  "workIds": [
+   "w058",
+   "w060",
+   "w001",
+   "w002",
+   "w064",
+   "w043",
+   "w042",
+   "w016",
+   "w008",
+   "w057",
+   "w024"
+  ],
+  "order": 0
+ },
+ {
+  "id": "geracao-de-70",
+  "title": "Geração de 70",
+  "description": "Os escritores que, a partir das Conferências do Casino, quiseram pôr Portugal a par da Europa.",
+  "workIds": [
+   "w006",
+   "w007",
+   "w008",
+   "w009",
+   "w010",
+   "w011",
+   "w012",
+   "w013",
+   "w014",
+   "w015",
+   "w053",
+   "w054",
+   "w055",
+   "w056",
+   "w074",
+   "w075",
+   "w076",
+   "w077",
+   "w078",
+   "w079",
+   "w097",
+   "w098",
+   "w099",
+   "w100",
+   "w101"
+  ],
+  "order": 1
+ },
+ {
+  "id": "vozes-femininas",
+  "title": "Vozes femininas",
+  "description": "Poesia, contos e cartas de escritoras portuguesas dos séculos XIX e XX.",
+  "workIds": [
+   "w037",
+   "w038",
+   "w039",
+   "w040",
+   "w041",
+   "w105",
+   "w106"
+  ],
+  "order": 2
+ },
+ {
+  "id": "modernismo-e-orpheu",
+  "title": "Modernismo e Orpheu",
+  "description": "Pessoa, Sá-Carneiro e os poetas que anunciaram o século XX.",
+  "workIds": [
+   "w024",
+   "w025",
+   "w026",
+   "w027",
+   "w028",
+   "w029",
+   "w030",
+   "w031",
+   "w081",
+   "w082",
+   "w083",
+   "w084",
+   "w085"
+  ],
+  "order": 3
+ },
+ {
+  "id": "cronicas-do-reino",
+  "title": "Crónicas do reino",
+  "description": "Fernão Lopes, Zurara, Damião de Góis e a escrita da história de Portugal.",
+  "workIds": [
+   "w069",
+   "w070",
+   "w071",
+   "w093",
+   "w094",
+   "w095",
+   "w096",
+   "w052"
+  ],
+  "order": 4
+ },
+ {
+  "id": "viagens-e-descobertas",
+  "title": "Viagens e descobertas",
+  "description": "Do Oriente de Mendes Pinto às praias e às gentes do litoral português.",
+  "workIds": [
+   "w072",
+   "w042",
+   "w096",
+   "w075",
+   "w076",
+   "w087"
+  ],
+  "order": 5
+ },
+ {
+  "id": "palcos-portugueses",
+  "title": "Palcos portugueses",
+  "description": "Autos, farsas e dramas: cinco séculos de teatro em português.",
+  "workIds": [
+   "w003",
+   "w004",
+   "w005",
+   "w043",
+   "w058",
+   "w059",
+   "w060",
+   "w061",
+   "w062",
+   "w063"
+  ],
+  "order": 6
+ }
+]

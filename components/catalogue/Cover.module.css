@@ -1,0 +1,61 @@
+@layer components {
+  .cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-2);
+    aspect-ratio: 2 / 3;
+    padding: var(--space-2);
+    color: var(--paper);
+    font-family: var(--font-serif);
+    text-align: center;
+    overflow: hidden;
+    border-radius: 2px;
+    box-shadow: inset 4px 0 0 rgb(0 0 0 / 0.18);
+  }
+  .photo {
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--sunk);
+    outline: 1px solid var(--hairline);
+    outline-offset: -1px;
+  }
+  .photo img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  .green { background: var(--green); }
+  .oxblood { background: var(--oxblood); }
+  .gold { background: var(--gold); }
+  .ink { background: var(--ink); }
+  .author {
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .rule {
+    display: block;
+    block-size: 1px;
+    inline-size: 40%;
+    margin-inline: auto;
+    background: currentColor;
+  }
+  .title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  @media (forced-colors: active) {
+    .cover {
+      border: 1px solid CanvasText;
+    }
+  }
+}

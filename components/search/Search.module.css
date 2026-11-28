@@ -1,0 +1,369 @@
+@layer components {
+  /* ---------- search form ---------- */
+  .searchForm {
+    max-inline-size: 48rem;
+    margin-block: var(--space-5) var(--space-6);
+  }
+  .searchRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .advanced {
+    margin-block-start: var(--space-2);
+    font-size: var(--step--1);
+  }
+  .advanced a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target);
+  }
+
+  /* ---------- layout ---------- */
+  .layout {
+    display: grid;
+    gap: var(--space-6);
+  }
+  @media (min-width: 64em) {
+    .layout {
+      grid-template-columns: 17rem minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+  .sidebar {
+    border-inline-end: 1px solid var(--hairline);
+    padding-inline-end: var(--space-5);
+  }
+  .sidebarTitle {
+    font-size: var(--step-2);
+    margin-block-end: var(--space-4);
+  }
+  .main {
+    min-inline-size: 0;
+  }
+  .resultsTitle {
+    font-size: var(--step-3);
+  }
+  .resultsTitle span {
+    font-style: italic;
+  }
+
+  /* ---------- facets ---------- */
+  .facets {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .facet {
+    border-block-start: 1px solid var(--hairline);
+    padding-block-start: var(--space-3);
+  }
+  .legend {
+    font-weight: 700;
+    font-size: var(--step-0);
+    margin-block-end: var(--space-2);
+    float: left; /* lets the border sit above the legend consistently */
+    inline-size: 100%;
+  }
+  .options {
+    clear: both;
+    display: grid;
+    gap: var(--space-1);
+  }
+  .options li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-block-size: var(--target);
+  }
+  .options label {
+    flex: 1;
+    padding-block: var(--space-2);
+    cursor: pointer;
+  }
+  .count {
+    color: var(--grey);
+    font-variant-numeric: tabular-nums;
+  }
+  .municipio {
+    margin-block-start: var(--space-4);
+  }
+
+  /* ---------- toolbar ---------- */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: var(--space-3) var(--space-5);
+    margin-block: var(--space-3) var(--space-4);
+  }
+  .resultCount {
+    font-weight: 700;
+  }
+  .toolbarControls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--space-3);
+  }
+  .sort {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .sortLabel {
+    font-weight: 700;
+  }
+  .sort select {
+    inline-size: auto;
+    max-inline-size: 100%;
+  }
+
+  /* ---------- chips ---------- */
+  .chipsBar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    margin-block-end: var(--space-5);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-block-size: var(--target);
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--green);
+    border-radius: 999px;
+    background: var(--green-tint);
+    color: var(--ink);
+    cursor: pointer;
+    text-align: start;
+  }
+  .chip:hover {
+    border-color: var(--ink);
+  }
+  .chip svg {
+    flex: none;
+    color: var(--green);
+  }
+
+  /* ---------- results ---------- */
+  .results {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: var(--space-4);
+    padding: var(--space-4);
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    max-inline-size: none;
+  }
+  .card:hover {
+    border-color: var(--rule);
+  }
+  .cardBody {
+    display: grid;
+    gap: var(--space-1);
+    justify-items: start;
+    align-content: start;
+  }
+  .cardTitle {
+    font-size: var(--step-2);
+  }
+  .titleLink {
+    color: var(--ink);
+    text-decoration-color: var(--rule);
+  }
+  .titleLink:hover {
+    color: var(--green);
+  }
+  /* Stretch the single link across the whole card. */
+  .titleLink::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+  }
+  .titleLink:focus-visible {
+    outline: none;
+  }
+  .titleLink:focus-visible::after {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+  }
+  .subtitle {
+    color: var(--grey);
+    font-style: italic;
+  }
+  .authors {
+    font-weight: 700;
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
+    font-size: var(--step--1);
+    color: var(--grey);
+    margin-block-end: var(--space-2);
+  }
+  .facts div {
+    display: flex;
+    gap: var(--space-1);
+  }
+  .facts dt::after {
+    content: ':';
+  }
+  .facts dd {
+    color: var(--ink);
+  }
+  @media (min-width: 30em) {
+    .card {
+      grid-template-columns: 5.5rem minmax(0, 1fr);
+    }
+  }
+
+  /* ---------- pagination ---------- */
+  .pagination {
+    margin-block-start: var(--space-6);
+  }
+  .pageList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+  }
+  .pageLink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    min-inline-size: var(--target);
+    min-block-size: var(--target);
+    padding-inline: var(--space-3);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--card);
+    text-decoration: none;
+  }
+  .pageLink:hover {
+    border-color: var(--ink);
+    text-decoration: underline;
+  }
+  .pageLink[aria-current='page'] {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--on-green);
+    font-weight: 700;
+  }
+  .pageGap {
+    padding-inline: var(--space-2);
+    color: var(--grey);
+  }
+
+  /* ---------- empty / error ---------- */
+  .empty {
+    padding: var(--space-5);
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+  }
+  .empty > * + * {
+    margin-block-start: var(--space-3);
+  }
+  .empty ul {
+    padding-inline-start: var(--space-5);
+  }
+  .empty li {
+    margin-block: var(--space-1);
+  }
+  .emptyLead {
+    font-size: var(--step-1);
+    font-weight: 700;
+  }
+  .error {
+    padding: var(--space-5);
+    border: 2px solid var(--error);
+    border-radius: var(--radius);
+    background: var(--card);
+  }
+  .error h2 {
+    color: var(--error);
+    font-size: var(--step-2);
+  }
+  .loading {
+    color: var(--grey);
+  }
+  /* Without JS (no data-theme set) the catalogue never loads: say so only via <noscript>. */
+  :root:not([data-theme]) .loading {
+    display: none;
+  }
+
+  /* ---------- drawer (<dialog>) ---------- */
+  .drawer {
+    margin: 0 0 0 auto;
+    padding: 0;
+    inline-size: min(100%, 26rem);
+    max-inline-size: 100%;
+    block-size: 100dvh;
+    max-block-size: 100dvh;
+    border: 0;
+    border-inline-start: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .drawer::backdrop {
+    background: rgb(20 24 26 / 0.55);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .drawer[open] {
+      animation: slide-in 160ms ease-out;
+    }
+  }
+  .drawerInner {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 100%;
+  }
+  .drawerHead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border-block-end: 1px solid var(--hairline);
+  }
+  .drawerHead h2 {
+    font-size: var(--step-2);
+  }
+  .drawerBody {
+    flex: 1;
+    padding: var(--space-4);
+  }
+  .drawerFoot {
+    padding: var(--space-4);
+    border-block-start: 1px solid var(--hairline);
+    background: var(--paper);
+  }
+  .drawerFoot .btn,
+  .drawerFoot button {
+    inline-size: 100%;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}

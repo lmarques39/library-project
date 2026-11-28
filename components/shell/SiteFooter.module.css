@@ -1,0 +1,197 @@
+@layer components {
+  /*
+   * Footer has its own colour scope (contrast on #1F4A3A: text 9.35, labels
+   * 6.17; dark #0E2620: text 13.0, labels 7.85). The global blue focus ring
+   * would be 1.57:1 on the green, so the footer uses a light ring instead.
+   */
+  .footer {
+    --f-bg: #1f4a3a;
+    --f-ink: #faf7f0;
+    --f-label: #a8d5c0;
+    --f-rule: #7fa897;
+    --focus: #faf7f0;
+    --focus-ring: 3px solid var(--focus); /* re-resolve here: the :root value is already computed */
+    background: var(--f-bg);
+    color: var(--f-ink);
+    padding-block: var(--space-8) var(--space-4);
+    margin-block-start: var(--space-6);
+  }
+  :root[data-theme='dark'] .footer {
+    --f-bg: #0e2620;
+    --f-ink: #ede8dc;
+    --f-label: #7fc4a5;
+    --f-rule: #5e8a78;
+    --focus: #8ab4f8;
+    border-block-start: 1px solid var(--hairline);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .footer {
+      --f-bg: #0e2620;
+      --f-ink: #ede8dc;
+      --f-label: #7fc4a5;
+      --f-rule: #5e8a78;
+      --focus: #8ab4f8;
+    }
+  }
+
+  .footer a {
+    color: var(--f-ink);
+    text-decoration: none;
+  }
+  .footer a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .footer ::selection {
+    background: var(--f-ink);
+    color: var(--f-bg);
+  }
+
+  /* Closing call to action */
+  .cta {
+    max-inline-size: 46rem;
+    padding-block-end: var(--space-7);
+  }
+  .ctaTitle {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: var(--step-4);
+    line-height: var(--leading-tight);
+    text-wrap: balance;
+  }
+  .ctaText {
+    color: var(--f-label);
+    margin-block: var(--space-3) var(--space-4);
+  }
+  .footer .ctaLink {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-block-size: var(--target);
+    padding-inline: var(--space-4);
+    border: 1px solid var(--f-ink);
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  .footer .ctaLink:hover {
+    background: var(--f-ink);
+    color: var(--f-bg);
+    text-decoration: none;
+  }
+
+  /* Info columns */
+  .grid {
+    display: grid;
+    gap: var(--space-6) var(--space-5);
+    grid-template-columns: 1fr;
+  }
+  .navs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5);
+  }
+  .label {
+    color: var(--f-label);
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-block-end: var(--space-3);
+  }
+  .text {
+    max-inline-size: 32ch;
+  }
+  .contacts {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .contacts dt {
+    color: var(--f-label);
+    font-size: var(--step--1);
+  }
+  .contacts a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target);
+    word-break: break-all;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target);
+  }
+  @media (min-width: 48em) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 64em) {
+    .grid {
+      grid-template-columns: 1.2fr 1fr 2fr;
+    }
+  }
+
+  /* Full-width, single-line outlined wordmark (SVG). The fill is the footer
+     colour and the stroke is painted first, so only a crisp outer hairline
+     shows and the font's overlapping contours stay hidden. */
+  .wordmark {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    margin-block: var(--space-8) var(--space-5);
+    overflow: visible;
+  }
+  .wordmarkText {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 100px;
+    letter-spacing: -1.5px;
+    fill: var(--f-bg);
+    stroke: var(--f-label);
+    stroke-width: 2.5px;
+    stroke-linejoin: round;
+    paint-order: stroke fill;
+    vector-effect: non-scaling-stroke;
+  }
+  .wordmarkItalic {
+    font-style: italic;
+    stroke: var(--f-ink);
+  }
+  /* Finer hairline when the wordmark is small. */
+  @media (max-width: 48em) {
+    .wordmarkText {
+      stroke-width: 1.6px;
+    }
+  }
+
+  /* Legal bar */
+  .bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-5);
+    padding-block-start: var(--space-4);
+    border-block-start: 1px solid var(--f-rule);
+    font-size: var(--step--1);
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-5);
+  }
+
+  @media (forced-colors: active) {
+    .footer {
+      border-block-start: 1px solid CanvasText;
+    }
+    .wordmarkText,
+    .wordmarkItalic {
+      fill: Canvas;
+      stroke: CanvasText;
+    }
+    .footer .ctaLink {
+      border-color: LinkText;
+    }
+  }
+}

@@ -1,0 +1,299 @@
+[
+ {
+  "id": "camoes",
+  "name": "Luís Vaz de Camões",
+  "slug": "luis-vaz-de-camoes",
+  "birthYear": 1524,
+  "deathYear": 1580,
+  "bio": "Poeta do Renascimento, autor da epopeia nacional Os Lusíadas e de uma vasta obra lírica.",
+  "role": "Poeta"
+ },
+ {
+  "id": "eca-de-queiros",
+  "name": "José Maria de Eça de Queirós",
+  "slug": "jose-maria-de-eca-de-queiros",
+  "birthYear": 1845,
+  "deathYear": 1900,
+  "bio": "Romancista e diplomata, figura maior do realismo português.",
+  "role": "Romancista"
+ },
+ {
+  "id": "camilo-castelo-branco",
+  "name": "Camilo Castelo Branco",
+  "slug": "camilo-castelo-branco",
+  "birthYear": 1825,
+  "deathYear": 1890,
+  "bio": "Autor de mais de uma centena de obras, mestre do romance passional.",
+  "role": "Romancista"
+ },
+ {
+  "id": "fernando-pessoa",
+  "name": "Fernando Pessoa",
+  "slug": "fernando-pessoa",
+  "birthYear": 1888,
+  "deathYear": 1935,
+  "bio": "Poeta e escritor modernista, criador dos heterónimos Caeiro, Reis e Campos.",
+  "role": "Poeta"
+ },
+ {
+  "id": "julio-dinis",
+  "name": "Júlio Dinis",
+  "slug": "julio-dinis",
+  "birthYear": 1839,
+  "deathYear": 1871,
+  "bio": "Médico e romancista portuense, retratou a vida rural do Norte.",
+  "role": "Romancista"
+ },
+ {
+  "id": "florbela-espanca",
+  "name": "Florbela Espanca",
+  "slug": "florbela-espanca",
+  "birthYear": 1894,
+  "deathYear": 1930,
+  "bio": "Poetisa alentejana, voz central do soneto português do século XX.",
+  "role": "Poetisa"
+ },
+ {
+  "id": "almeida-garrett",
+  "name": "Almeida Garrett",
+  "slug": "almeida-garrett",
+  "birthYear": 1799,
+  "deathYear": 1854,
+  "bio": "Introdutor do Romantismo em Portugal e renovador do teatro nacional.",
+  "role": "Escritor e dramaturgo"
+ },
+ {
+  "id": "alexandre-herculano",
+  "name": "Alexandre Herculano",
+  "slug": "alexandre-herculano",
+  "birthYear": 1810,
+  "deathYear": 1877,
+  "bio": "Historiador e romancista, fundador do romance histórico português.",
+  "role": "Historiador e romancista"
+ },
+ {
+  "id": "antero-de-quental",
+  "name": "Antero de Quental",
+  "slug": "antero-de-quental",
+  "birthYear": 1842,
+  "deathYear": 1891,
+  "bio": "Poeta e pensador açoriano, figura da Geração de 70.",
+  "role": "Poeta"
+ },
+ {
+  "id": "cesario-verde",
+  "name": "Cesário Verde",
+  "slug": "cesario-verde",
+  "birthYear": 1855,
+  "deathYear": 1886,
+  "bio": "Poeta da cidade de Lisboa, precursor da poesia moderna.",
+  "role": "Poeta"
+ },
+ {
+  "id": "gil-vicente",
+  "name": "Gil Vicente",
+  "slug": "gil-vicente",
+  "birthYear": 1465,
+  "deathYear": 1536,
+  "bio": "Pai do teatro português, autor de autos e farsas para a corte.",
+  "role": "Dramaturgo"
+ },
+ {
+  "id": "antonio-vieira",
+  "name": "Padre António Vieira",
+  "slug": "padre-antonio-vieira",
+  "birthYear": 1608,
+  "deathYear": 1697,
+  "bio": "Jesuíta, orador e missionário, um dos mestres da prosa barroca.",
+  "role": "Orador e missionário"
+ },
+ {
+  "id": "fernao-lopes",
+  "name": "Fernão Lopes",
+  "slug": "fernao-lopes",
+  "birthYear": 1380,
+  "deathYear": 1460,
+  "bio": "Guarda-mor da Torre do Tombo e primeiro grande cronista do reino.",
+  "role": "Cronista"
+ },
+ {
+  "id": "fernao-mendes-pinto",
+  "name": "Fernão Mendes Pinto",
+  "slug": "fernao-mendes-pinto",
+  "birthYear": 1510,
+  "deathYear": 1583,
+  "bio": "Aventureiro e viajante no Oriente, autor da Peregrinação.",
+  "role": "Viajante e escritor"
+ },
+ {
+  "id": "bocage",
+  "name": "Manuel Maria Barbosa du Bocage",
+  "slug": "manuel-maria-barbosa-du-bocage",
+  "birthYear": 1765,
+  "deathYear": 1805,
+  "bio": "Poeta setubalense, mestre do soneto e da sátira.",
+  "role": "Poeta"
+ },
+ {
+  "id": "ramalho-ortigao",
+  "name": "Ramalho Ortigão",
+  "slug": "ramalho-ortigao",
+  "birthYear": 1836,
+  "deathYear": 1915,
+  "bio": "Cronista da Geração de 70, coautor de As Farpas.",
+  "role": "Escritor e cronista"
+ },
+ {
+  "id": "guerra-junqueiro",
+  "name": "Guerra Junqueiro",
+  "slug": "guerra-junqueiro",
+  "birthYear": 1850,
+  "deathYear": 1923,
+  "bio": "Poeta satírico e republicano de Freixo de Espada à Cinta.",
+  "role": "Poeta"
+ },
+ {
+  "id": "antonio-nobre",
+  "name": "António Nobre",
+  "slug": "antonio-nobre",
+  "birthYear": 1867,
+  "deathYear": 1900,
+  "bio": "Poeta portuense, autor de Só, livro maior do saudosismo.",
+  "role": "Poeta"
+ },
+ {
+  "id": "camilo-pessanha",
+  "name": "Camilo Pessanha",
+  "slug": "camilo-pessanha",
+  "birthYear": 1867,
+  "deathYear": 1926,
+  "bio": "Poeta simbolista que viveu em Macau, autor de Clepsidra.",
+  "role": "Poeta"
+ },
+ {
+  "id": "sa-carneiro",
+  "name": "Mário de Sá-Carneiro",
+  "slug": "mario-de-sa-carneiro",
+  "birthYear": 1890,
+  "deathYear": 1916,
+  "bio": "Poeta e ficcionista do grupo de Orpheu.",
+  "role": "Poeta e ficcionista"
+ },
+ {
+  "id": "raul-brandao",
+  "name": "Raul Brandão",
+  "slug": "raul-brandao",
+  "birthYear": 1867,
+  "deathYear": 1930,
+  "bio": "Escritor e jornalista, autor de Húmus e Os Pescadores.",
+  "role": "Escritor"
+ },
+ {
+  "id": "fialho-de-almeida",
+  "name": "Fialho de Almeida",
+  "slug": "fialho-de-almeida",
+  "birthYear": 1857,
+  "deathYear": 1911,
+  "bio": "Contista e panfletário alentejano.",
+  "role": "Escritor"
+ },
+ {
+  "id": "trindade-coelho",
+  "name": "Trindade Coelho",
+  "slug": "trindade-coelho",
+  "birthYear": 1861,
+  "deathYear": 1908,
+  "bio": "Contista transmontano, autor de Os Meus Amores.",
+  "role": "Contista"
+ },
+ {
+  "id": "bernardim-ribeiro",
+  "name": "Bernardim Ribeiro",
+  "slug": "bernardim-ribeiro",
+  "birthYear": 1482,
+  "deathYear": 1552,
+  "bio": "Autor da novela sentimental Menina e Moça.",
+  "role": "Poeta e novelista"
+ },
+ {
+  "id": "damiao-de-gois",
+  "name": "Damião de Góis",
+  "slug": "damiao-de-gois",
+  "birthYear": 1502,
+  "deathYear": 1574,
+  "bio": "Humanista, cronista e guarda-mor da Torre do Tombo.",
+  "role": "Humanista e cronista"
+ },
+ {
+  "id": "zurara",
+  "name": "Gomes Eanes de Zurara",
+  "slug": "gomes-eanes-de-zurara",
+  "birthYear": 1410,
+  "deathYear": 1474,
+  "bio": "Cronista da expansão portuguesa no século XV.",
+  "role": "Cronista"
+ },
+ {
+  "id": "teofilo-braga",
+  "name": "Teófilo Braga",
+  "slug": "teofilo-braga",
+  "birthYear": 1843,
+  "deathYear": 1924,
+  "bio": "Historiador da literatura e presidente da República.",
+  "role": "Escritor e político"
+ },
+ {
+  "id": "oliveira-martins",
+  "name": "Joaquim Pedro de Oliveira Martins",
+  "slug": "joaquim-pedro-de-oliveira-martins",
+  "birthYear": 1845,
+  "deathYear": 1894,
+  "bio": "Historiador e ensaísta da Geração de 70.",
+  "role": "Historiador"
+ },
+ {
+  "id": "abel-botelho",
+  "name": "Abel Botelho",
+  "slug": "abel-botelho",
+  "birthYear": 1855,
+  "deathYear": 1917,
+  "bio": "Romancista naturalista, autor de O Barão de Lavos.",
+  "role": "Romancista"
+ },
+ {
+  "id": "rodrigues-lobo",
+  "name": "Francisco Rodrigues Lobo",
+  "slug": "francisco-rodrigues-lobo",
+  "birthYear": 1580,
+  "deathYear": 1621,
+  "bio": "Escritor de Leiria, autor de Corte na Aldeia.",
+  "role": "Escritor"
+ },
+ {
+  "id": "sa-de-miranda",
+  "name": "Francisco de Sá de Miranda",
+  "slug": "francisco-de-sa-de-miranda",
+  "birthYear": 1481,
+  "deathYear": 1558,
+  "bio": "Introdutor do dolce stil nuovo e do soneto em Portugal.",
+  "role": "Poeta"
+ },
+ {
+  "id": "ana-placido",
+  "name": "Ana Plácido",
+  "slug": "ana-placido",
+  "birthYear": 1831,
+  "deathYear": 1895,
+  "bio": "Escritora portuense, autora de Luz Coada por Ferros.",
+  "role": "Escritora"
+ },
+ {
+  "id": "vaz-de-carvalho",
+  "name": "Maria Amália Vaz de Carvalho",
+  "slug": "maria-amalia-vaz-de-carvalho",
+  "birthYear": 1847,
+  "deathYear": 1921,
+  "bio": "Escritora e primeira mulher admitida na Academia das Ciências de Lisboa.",
+  "role": "Escritora"
+ }
+]

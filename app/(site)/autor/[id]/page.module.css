@@ -1,0 +1,56 @@
+@layer components {
+  .page > * + * {
+    margin-block-start: var(--space-5);
+  }
+  .back a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target);
+    font-size: var(--step--1);
+  }
+  .head > * + * {
+    margin-block-start: var(--space-3);
+  }
+  .dates {
+    font-size: var(--step-1);
+    color: var(--grey);
+  }
+  .bio {
+    font-size: var(--step-1);
+  }
+  .h2 {
+    font-size: var(--step-3);
+  }
+  .works {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .work {
+    display: grid;
+    gap: var(--space-2);
+    padding-block-end: var(--space-5);
+    border-block-end: 1px solid var(--hairline);
+    max-inline-size: none;
+  }
+  .work h3 {
+    font-size: var(--step-2);
+  }
+  .editions {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .edition {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-3);
+    min-block-size: var(--target);
+    max-inline-size: none;
+  }
+  .all a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target);
+    font-weight: 700;
+  }
+}

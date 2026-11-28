@@ -1,0 +1,62 @@
+[
+ {
+  "id": "poesia",
+  "label": "Poesia",
+  "scheme": "CDU",
+  "code": "821.134.3-1"
+ },
+ {
+  "id": "teatro",
+  "label": "Teatro",
+  "scheme": "CDU",
+  "code": "821.134.3-2"
+ },
+ {
+  "id": "romance",
+  "label": "Romance e novela",
+  "scheme": "CDU",
+  "code": "821.134.3-31"
+ },
+ {
+  "id": "conto",
+  "label": "Conto",
+  "scheme": "CDU",
+  "code": "821.134.3-32"
+ },
+ {
+  "id": "ensaio",
+  "label": "Ensaio",
+  "scheme": "CDU",
+  "code": "821.134.3-4"
+ },
+ {
+  "id": "cronica",
+  "label": "Crónica",
+  "scheme": "CDU",
+  "code": "821.134.3-92"
+ },
+ {
+  "id": "memorias",
+  "label": "Memórias e correspondência",
+  "scheme": "CDU",
+  "code": "821.134.3-94"
+ },
+ {
+  "id": "historia",
+  "label": "História de Portugal",
+  "scheme": "CDU",
+  "code": "94(469)"
+ },
+ {
+  "id": "viagens",
+  "label": "Viagens",
+  "scheme": "CDU",
+  "code": "910.4"
+ },
+ {
+  "id": "religiao",
+  "label": "Sermões e religião",
+  "scheme": "CDU",
+  "code": "252"
+ }
+]

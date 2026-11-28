@@ -1,0 +1,20 @@
+@layer components {
+  .figure {
+    inline-size: min(100%, 15rem);
+  }
+  .image {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    background: var(--sunk);
+    border-radius: 2px;
+    outline: 1px solid var(--hairline);
+    outline-offset: -1px;
+  }
+  .caption {
+    margin-block-start: var(--space-2);
+    font-size: var(--step--1);
+    color: var(--grey);
+    overflow-wrap: anywhere;
+  }
+}
