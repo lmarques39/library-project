@@ -62,17 +62,39 @@ test.describe('home: "Os mais vistos" shelf', () => {
 });
 
 test.describe('footer', () => {
-  test('structure: labelled nav, headings, contacts, wordmark', async ({ page }) => {
+  test('structure: labelled nav, headings, no fake contacts, one-line wordmark', async ({ page }) => {
     await page.goto('/');
     const footer = page.getByRole('contentinfo');
     const nav = footer.getByRole('navigation', { name: 'Rodapé' });
     await expect(nav.getByRole('heading', { level: 2, name: 'Menu' })).toBeVisible();
     await expect(nav.getByRole('link', { name: 'Declaração de Acessibilidade' })).toBeVisible();
-    await expect(footer.getByRole('link', { name: 'acessibilidade@example.org' })).toHaveAttribute(
-      'href',
-      'mailto:acessibilidade@example.org',
-    );
-    await expect(footer.getByText('Biblioteca Geral da Tuga', { exact: true })).toBeVisible();
+    await expect(footer.getByRole('link', { name: /Saiba como aderir/ })).toHaveAttribute('href', '/sobre');
+    // The demo has no real e-mail addresses: no mailto links anywhere in the footer.
+    await expect(footer.locator('a[href^="mailto:"]')).toHaveCount(0);
+    // The wordmark repeats the site name for decoration only: hidden from assistive tech, one line, no overflow.
+    const mark = footer.locator('[data-wordmark]');
+    await expect(mark).toHaveAttribute('aria-hidden', 'true');
+    await mark.scrollIntoViewIfNeeded();
+    const fit = await mark.evaluate((el) => {
+      const line = el.firstElementChild as HTMLElement;
+      const r = line.getBoundingClientRect();
+      return { lines: Math.round(r.height / parseFloat(getComputedStyle(line).lineHeight)), fill: r.width / el.clientWidth };
+    });
+    expect(fit.lines).toBe(1);
+    expect(fit.fill).toBeGreaterThan(0.95);
+    expect(fit.fill).toBeLessThanOrEqual(1.01);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+
+  test('help and accessibility pages point to GitHub Issues, not to e-mail', async ({ page }) => {
+    for (const path of ['/ajuda', '/acessibilidade']) {
+      await page.goto(path);
+      await expect(page.getByRole('link', { name: /Issues do projeto no GitHub/ })).toHaveAttribute(
+        'href',
+        'https://github.com/lmarques39/library-project/issues',
+      );
+      await expect(page.locator('main a[href^="mailto:"]')).toHaveCount(0);
+    }
   });
 
   test('focus ring stays visible on the green background', async ({ page }, testInfo) => {

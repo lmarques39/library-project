@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageMeta } from '@/lib/seo';
 import styles from '@/components/shell/Prose.module.css';
+import { ISSUES_URL } from '@/lib/links';
 
 export const metadata: Metadata = pageMeta({
   title: 'Ajuda',
@@ -40,7 +41,7 @@ export default function HelpPage() {
             <a href="#teclado">Usar só o teclado</a>
           </li>
           <li>
-            <a href="#contactos">Contactos</a>
+            <a href="#contactos">Dúvidas e problemas</a>
           </li>
         </ul>
       </nav>
@@ -145,10 +146,11 @@ export default function HelpPage() {
         texto até 400% sem perder conteúdo.
       </p>
 
-      <h2 id="contactos">Contactos</h2>
+      <h2 id="contactos">Dúvidas e problemas</h2>
       <p>
-        Dúvidas sobre o catálogo: <a href="mailto:geral@example.org">geral@example.org</a>. Problemas de acessibilidade:{' '}
-        <a href="mailto:acessibilidade@example.org">acessibilidade@example.org</a>.
+        Esta demonstração não tem endereço de e-mail. Dúvidas, sugestões e problemas (incluindo de acessibilidade)
+        comunicam-se nas <a href={ISSUES_URL}>Issues do projeto no GitHub (sítio externo)</a>. É preciso uma conta GitHub e
+        as mensagens são públicas: não escreva dados pessoais.
       </p>
     </div>
   );

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageMeta } from '@/lib/seo';
 import styles from '@/components/shell/Prose.module.css';
+import { ISSUES_URL } from '@/lib/links';
 
 export const metadata: Metadata = pageMeta({
   title: 'Declaração de Acessibilidade e Usabilidade',
@@ -79,8 +80,9 @@ export default function AccessibilityPage() {
 
       <h2>Contactos e mecanismo de comentários</h2>
       <p>
-        Se encontrar um problema de acessibilidade ou precisar de um conteúdo num formato alternativo, escreva para{' '}
-        <a href="mailto:acessibilidade@example.org">acessibilidade@example.org</a>. Respondemos no prazo de 10 dias úteis.
+        Se encontrar um problema de acessibilidade ou precisar de um conteúdo num formato alternativo, abra um pedido nas{' '}
+        <a href={ISSUES_URL}>Issues do projeto no GitHub (sítio externo)</a>. É preciso uma conta GitHub e os pedidos são
+        públicos: não escreva dados pessoais. Respondemos no prazo de 10 dias úteis.
       </p>
     </div>
   );

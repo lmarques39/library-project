@@ -78,6 +78,42 @@
   .table thead th {
     background: var(--sunk);
   }
+  /* Phones: stack each row (field + type on one line, description below); semantics kept via ARIA roles in the markup. */
+  @media (max-width: 39.99em) {
+    .table,
+    .table tbody {
+      display: block;
+    }
+    .table caption {
+      display: block;
+    }
+    .table thead {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .table tr {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-1) var(--space-3);
+      padding-block: var(--space-3);
+      border-block-end: 1px solid var(--hairline);
+    }
+    .table th,
+    .table td {
+      padding: 0;
+      border: 0;
+      overflow-wrap: anywhere;
+    }
+    .table td:nth-child(2) {
+      color: var(--grey);
+    }
+    .table td:last-child {
+      grid-column: 1 / -1;
+    }
+  }
   .downloads {
     display: flex;
     flex-wrap: wrap;

@@ -3,7 +3,8 @@ import styles from './SiteFooter.module.css';
 
 // Layout inspired by untile.pt: closing call to action, labelled info columns,
 // a full-width wordmark and a thin legal bar. Colours are our own tokens.
-// Contacts use the reserved example.org domain (demo).
+const WORDMARK = Array.from('Biblioteca Geral da Tuga');
+
 export function SiteFooter() {
   return (
     <footer className={styles.footer}>
@@ -11,9 +12,9 @@ export function SiteFooter() {
         <div className={styles.cta}>
           <p className={styles.ctaTitle}>A sua biblioteca municipal tem livros em PDF?</p>
           <p className={styles.ctaText}>Junte o seu acervo ao catálogo comum. É gratuito e não exige mudar de sistema.</p>
-          <a className={styles.ctaLink} href="mailto:bibliotecas@example.org">
-            Fale connosco <span aria-hidden="true">→</span>
-          </a>
+          <Link className={styles.ctaLink} href="/sobre">
+            Saiba como aderir <span aria-hidden="true">→</span>
+          </Link>
         </div>
 
         <div className={styles.grid}>
@@ -22,24 +23,6 @@ export function SiteFooter() {
             <p className={styles.text}>
               Catálogo único dos livros em PDF das bibliotecas municipais portuguesas. Demonstração com dados fictícios.
             </p>
-          </div>
-
-          <div className={styles.block}>
-            <h2 className={styles.label}>Contactos</h2>
-            <dl className={styles.contacts}>
-              <div>
-                <dt>Questões gerais</dt>
-                <dd>
-                  <a href="mailto:geral@example.org">geral@example.org</a>
-                </dd>
-              </div>
-              <div>
-                <dt>Acessibilidade</dt>
-                <dd>
-                  <a href="mailto:acessibilidade@example.org">acessibilidade@example.org</a>
-                </dd>
-              </div>
-            </dl>
           </div>
 
           <nav aria-label="Rodapé" className={styles.navs}>
@@ -87,15 +70,22 @@ export function SiteFooter() {
 
         {/*
           Decorative repeat of the site name (the header carries the real one).
-          An SVG whose viewBox was measured from the real fonts, so the wordmark
-          always fills exactly one line, at any width.
+          Letters are inline-blocks sized in cqi so the word fills one line at any
+          width; each rises into place as the footer scrolls into view.
         */}
-        <svg className={styles.wordmark} viewBox="-4 126 1128 106" aria-hidden="true" focusable="false">
-          <text x="0" y="200" className={styles.wordmarkText}>
-            <tspan>Biblioteca Geral </tspan>
-            <tspan className={styles.wordmarkItalic}>da Tuga</tspan>
-          </text>
-        </svg>
+        <div className={styles.wordmark} aria-hidden="true" data-wordmark>
+          <span className={styles.wordmarkLine}>
+            {WORDMARK.map((ch, i) =>
+              ch === ' ' ? (
+                <span key={i} className={styles.gap} />
+              ) : (
+                <span key={i} className={i >= 17 ? `${styles.ch} ${styles.italic}` : styles.ch}>
+                  {ch}
+                </span>
+              ),
+            )}
+          </span>
+        </div>
 
         <div className={styles.bottom}>
           <p>© 2026 Biblioteca Geral da Tuga</p>

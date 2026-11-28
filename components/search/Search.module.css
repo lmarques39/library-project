@@ -237,6 +237,13 @@
   .facts dd {
     color: var(--ink);
   }
+  @media (max-width: 29.99em) {
+    .card {
+      grid-template-columns: 4.5rem minmax(0, 1fr);
+      gap: var(--space-3);
+      padding: var(--space-3);
+    }
+  }
   @media (min-width: 30em) {
     .card {
       grid-template-columns: 5.5rem minmax(0, 1fr);

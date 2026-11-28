@@ -102,20 +102,6 @@
   .text {
     max-inline-size: 32ch;
   }
-  .contacts {
-    display: grid;
-    gap: var(--space-3);
-  }
-  .contacts dt {
-    color: var(--f-label);
-    font-size: var(--step--1);
-  }
-  .contacts a {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: var(--target);
-    word-break: break-all;
-  }
   .links a {
     display: inline-flex;
     align-items: center;
@@ -123,45 +109,144 @@
   }
   @media (min-width: 48em) {
     .grid {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1.6fr;
+      align-items: start;
     }
   }
   @media (min-width: 64em) {
     .grid {
-      grid-template-columns: 1.2fr 1fr 2fr;
+      grid-template-columns: 1fr 1.5fr;
+      gap: var(--space-6) var(--space-8);
     }
   }
 
-  /* Full-width, single-line outlined wordmark (SVG). The fill is the footer
-     colour and the stroke is painted first, so only a crisp outer hairline
-     shows and the font's overlapping contours stay hidden. */
+  /* Full-width, single-line outlined wordmark. The container is an inline-size
+     container and the font-size is a cqi value calibrated to the measured width
+     of the string (K), so the line always fills the container exactly. Each
+     letter is an inline-block that rises into place, staggered, driven by the
+     scroll position (view timeline); no JS. */
   .wordmark {
-    display: block;
-    inline-size: 100%;
-    block-size: auto;
-    margin-block: var(--space-8) var(--space-5);
-    overflow: visible;
+    container-type: inline-size;
+    margin-block: var(--space-7) var(--space-4);
+    overflow: hidden; /* clips letters while they are still below the baseline */
   }
-  .wordmarkText {
+  .wordmarkLine {
+    display: block;
+    white-space: nowrap;
     font-family: var(--font-serif);
     font-weight: 600;
-    font-size: 100px;
-    letter-spacing: -1.5px;
-    fill: var(--f-bg);
-    stroke: var(--f-label);
-    stroke-width: 2.5px;
-    stroke-linejoin: round;
+    font-size: 8.8cqi;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    /* Fill = footer colour, stroke painted first: only the outer half of the
+       stroke shows, so the font's overlapping contours stay hidden. */
+    color: var(--f-bg);
+    -webkit-text-stroke: max(1.8px, 0.022em) var(--f-label);
     paint-order: stroke fill;
-    vector-effect: non-scaling-stroke;
+    user-select: none;
   }
-  .wordmarkItalic {
+  .ch {
+    display: inline-block;
+    transform-origin: 50% 100%;
+  }
+  .italic {
     font-style: italic;
-    stroke: var(--f-ink);
+    -webkit-text-stroke-color: var(--f-ink);
   }
-  /* Finer hairline when the wordmark is small. */
-  @media (max-width: 48em) {
-    .wordmarkText {
-      stroke-width: 1.6px;
+  .gap {
+    display: inline-block;
+    inline-size: 0.2em;
+  }
+  .wordmarkLine > :nth-child(1) {
+    --i: 0;
+  }
+  .wordmarkLine > :nth-child(2) {
+    --i: 1;
+  }
+  .wordmarkLine > :nth-child(3) {
+    --i: 2;
+  }
+  .wordmarkLine > :nth-child(4) {
+    --i: 3;
+  }
+  .wordmarkLine > :nth-child(5) {
+    --i: 4;
+  }
+  .wordmarkLine > :nth-child(6) {
+    --i: 5;
+  }
+  .wordmarkLine > :nth-child(7) {
+    --i: 6;
+  }
+  .wordmarkLine > :nth-child(8) {
+    --i: 7;
+  }
+  .wordmarkLine > :nth-child(9) {
+    --i: 8;
+  }
+  .wordmarkLine > :nth-child(10) {
+    --i: 9;
+  }
+  .wordmarkLine > :nth-child(11) {
+    --i: 10;
+  }
+  .wordmarkLine > :nth-child(12) {
+    --i: 11;
+  }
+  .wordmarkLine > :nth-child(13) {
+    --i: 12;
+  }
+  .wordmarkLine > :nth-child(14) {
+    --i: 13;
+  }
+  .wordmarkLine > :nth-child(15) {
+    --i: 14;
+  }
+  .wordmarkLine > :nth-child(16) {
+    --i: 15;
+  }
+  .wordmarkLine > :nth-child(17) {
+    --i: 16;
+  }
+  .wordmarkLine > :nth-child(18) {
+    --i: 17;
+  }
+  .wordmarkLine > :nth-child(19) {
+    --i: 18;
+  }
+  .wordmarkLine > :nth-child(20) {
+    --i: 19;
+  }
+  .wordmarkLine > :nth-child(21) {
+    --i: 20;
+  }
+  .wordmarkLine > :nth-child(22) {
+    --i: 21;
+  }
+  .wordmarkLine > :nth-child(23) {
+    --i: 22;
+  }
+  .wordmarkLine > :nth-child(24) {
+    --i: 23;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .ch {
+        animation: wmRise linear both;
+        animation-timeline: view();
+        animation-range: entry calc(var(--i) * 1.6%) entry calc(45% + var(--i) * 1.6%);
+      }
+    }
+  }
+  @keyframes wmRise {
+    from {
+      transform: translateY(85%) scaleY(0.6);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
     }
   }
 
@@ -185,10 +270,9 @@
     .footer {
       border-block-start: 1px solid CanvasText;
     }
-    .wordmarkText,
-    .wordmarkItalic {
-      fill: Canvas;
-      stroke: CanvasText;
+    .wordmarkLine,
+    .italic {
+      -webkit-text-stroke-color: CanvasText;
     }
     .footer .ctaLink {
       border-color: LinkText;

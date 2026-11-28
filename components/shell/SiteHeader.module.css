@@ -39,6 +39,13 @@
   .brandTail {
     color: var(--oxblood);
   }
+  /* Phones: brand may shrink and wrap so the theme toggle stays on the first row (nav drops to row 2). */
+  @media (max-width: 63.99em) {
+    .brand {
+      flex: 1 1 0;
+      min-inline-size: 0;
+    }
+  }
   @media (min-width: 30em) {
     .bar {
       gap: var(--space-3) var(--space-5);

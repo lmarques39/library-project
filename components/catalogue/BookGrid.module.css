@@ -4,6 +4,21 @@
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
     gap: var(--space-4);
   }
+  /* Phones: two covers per row instead of one 400px-tall card each. */
+  @media (max-width: 29.99em) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+    .card {
+      padding: var(--space-2);
+    }
+    .title {
+      font-size: var(--step-0);
+      overflow-wrap: break-word;
+      hyphens: auto;
+    }
+  }
   .card {
     position: relative;
     display: grid;

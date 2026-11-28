@@ -1,3 +1,5 @@
+/* The ARIA roles keep the table semantics when the CSS stacks the rows on phones (display changes drop them in some browsers). */
+/* eslint-disable jsx-a11y/no-interactive-element-to-noninteractive-role, jsx-a11y/no-redundant-roles */
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import styles from '@/components/shell/Prose.module.css';
@@ -39,88 +41,88 @@ export default function OpenDataPage() {
 
       <h2>Campos do catálogo</h2>
       <div className={styles.tableWrap}>
-        <table className={styles.table}>
+        <table className={styles.table} role="table">
           <caption>Campos de catalogo.csv e catalogo.json</caption>
-          <thead>
-            <tr>
-              <th scope="col">Campo</th>
-              <th scope="col">Tipo</th>
-              <th scope="col">Descrição</th>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">Campo</th>
+              <th scope="col" role="columnheader">Tipo</th>
+              <th scope="col" role="columnheader">Descrição</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <th scope="row"><code>id</code></th>
-              <td>número</td>
-              <td>Identificador da edição. Faz parte do endereço da página do livro.</td>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader"><code>id</code></th>
+              <td role="cell">número</td>
+              <td role="cell">Identificador da edição. Faz parte do endereço da página do livro.</td>
             </tr>
-            <tr>
-              <th scope="row"><code>titulo</code></th>
-              <td>texto</td>
-              <td>Título da edição, na língua dessa edição (uma tradução tem o título traduzido).</td>
+            <tr role="row">
+              <th scope="row" role="rowheader"><code>titulo</code></th>
+              <td role="cell">texto</td>
+              <td role="cell">Título da edição, na língua dessa edição (uma tradução tem o título traduzido).</td>
             </tr>
-            <tr>
-              <th scope="row"><code>subtitulo</code></th>
-              <td>texto ou vazio</td>
-              <td>Subtítulo ou menção de edição, por exemplo «edição anotada».</td>
+            <tr role="row">
+              <th scope="row" role="rowheader"><code>subtitulo</code></th>
+              <td role="cell">texto ou vazio</td>
+              <td role="cell">Subtítulo ou menção de edição, por exemplo «edição anotada».</td>
             </tr>
-            <tr>
-              <th scope="row"><code>autores</code></th>
-              <td>texto</td>
-              <td>Nomes dos autores da obra, separados por ponto e vírgula.</td>
+            <tr role="row">
+              <th scope="row" role="rowheader"><code>autores</code></th>
+              <td role="cell">texto</td>
+              <td role="cell">Nomes dos autores da obra, separados por ponto e vírgula.</td>
             </tr>
-            <tr>
-              <th scope="row"><code>editor</code></th>
-              <td>texto</td>
-              <td>Nome da editora ou tipografia (fictício).</td>
+            <tr role="row">
+              <th scope="row" role="rowheader"><code>editor</code></th>
+              <td role="cell">texto</td>
+              <td role="cell">Nome da editora ou tipografia (fictício).</td>
             </tr>
-            <tr>
-              <th scope="row"><code>local</code></th>
-              <td>texto</td>
-              <td>Local de edição.</td>
+            <tr role="row">
+              <th scope="row" role="rowheader"><code>local</code></th>
+              <td role="cell">texto</td>
+              <td role="cell">Local de edição.</td>
             </tr>
-            <tr>
-              <th scope="row"><code>ano</code></th>
-              <td>número</td>
-              <td>Ano desta edição (não o da primeira publicação da obra).</td>
+            <tr role="row">
+              <th scope="row" role="rowheader"><code>ano</code></th>
+              <td role="cell">número</td>
+              <td role="cell">Ano desta edição (não o da primeira publicação da obra).</td>
             </tr>
-            <tr>
-              <th scope="row"><code>isbn</code></th>
-              <td>texto ou vazio</td>
-              <td>
+            <tr role="row">
+              <th scope="row" role="rowheader"><code>isbn</code></th>
+              <td role="cell">texto ou vazio</td>
+              <td role="cell">
                 ISBN com hífenes: 10 algarismos de 1972 a 2006 e 13 a partir de 2007. As edições anteriores a 1972 não
                 têm ISBN.
               </td>
             </tr>
-            <tr>
-              <th scope="row"><code>lingua</code></th>
-              <td>texto</td>
-              <td>Código da língua da edição: <code>pt</code>, <code>en</code>, <code>es</code>, <code>fr</code>, <code>it</code> ou <code>la</code>.</td>
+            <tr role="row">
+              <th scope="row" role="rowheader"><code>lingua</code></th>
+              <td role="cell">texto</td>
+              <td role="cell">Código da língua da edição: <code>pt</code>, <code>en</code>, <code>es</code>, <code>fr</code>, <code>it</code> ou <code>la</code>.</td>
             </tr>
-            <tr>
-              <th scope="row"><code>paginas</code></th>
-              <td>número</td>
-              <td>Número de páginas.</td>
+            <tr role="row">
+              <th scope="row" role="rowheader"><code>paginas</code></th>
+              <td role="cell">número</td>
+              <td role="cell">Número de páginas.</td>
             </tr>
-            <tr>
-              <th scope="row"><code>assuntos</code></th>
-              <td>texto</td>
-              <td>Assuntos da obra (classificação CDU), separados por ponto e vírgula.</td>
+            <tr role="row">
+              <th scope="row" role="rowheader"><code>assuntos</code></th>
+              <td role="cell">texto</td>
+              <td role="cell">Assuntos da obra (classificação CDU), separados por ponto e vírgula.</td>
             </tr>
-            <tr>
-              <th scope="row"><code>bibliotecas</code></th>
-              <td>texto</td>
-              <td>Bibliotecas que têm um exemplar desta edição, separadas por ponto e vírgula.</td>
+            <tr role="row">
+              <th scope="row" role="rowheader"><code>bibliotecas</code></th>
+              <td role="cell">texto</td>
+              <td role="cell">Bibliotecas que têm um exemplar desta edição, separadas por ponto e vírgula.</td>
             </tr>
-            <tr>
-              <th scope="row"><code>pdf_disponivel</code></th>
-              <td>verdadeiro ou falso</td>
-              <td>Se pelo menos um exemplar pode ser descarregado em PDF.</td>
+            <tr role="row">
+              <th scope="row" role="rowheader"><code>pdf_disponivel</code></th>
+              <td role="cell">verdadeiro ou falso</td>
+              <td role="cell">Se pelo menos um exemplar pode ser descarregado em PDF.</td>
             </tr>
-            <tr>
-              <th scope="row"><code>url</code></th>
-              <td>texto</td>
-              <td>Caminho da página do livro neste sítio.</td>
+            <tr role="row">
+              <th scope="row" role="rowheader"><code>url</code></th>
+              <td role="cell">texto</td>
+              <td role="cell">Caminho da página do livro neste sítio.</td>
             </tr>
           </tbody>
         </table>

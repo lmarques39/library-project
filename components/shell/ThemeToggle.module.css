@@ -1,5 +1,6 @@
 @layer components {
   .toggle {
+    order: 2; /* before the nav (order 3) on small screens, after it on wide ones */
     font-weight: 400;
   }
   .toggle[aria-pressed='true'] {
