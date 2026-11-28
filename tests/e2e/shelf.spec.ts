@@ -141,6 +141,8 @@ test.describe('family reader', () => {
     expect(pdf.contentType).toBe('application/pdf');
     expect(pdf.cacheControl).toBe('private, no-store');
     expect(pdf.disposition).toMatch(/^attachment/);
+    // Named after the book, not the stored file (which carries a random suffix on Blob).
+    expect(pdf.disposition).toContain(`filename="${AVO.slug}.pdf"`);
     expect(pdf.head).toBe('%PDF-');
   });
 

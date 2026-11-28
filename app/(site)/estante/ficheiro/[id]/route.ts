@@ -1,7 +1,7 @@
 import { SHELF_PDF_DIR } from '@/cms/shelf';
 import { blobShelfUrl } from '@/lib/blob';
 import { pdfResponse } from '@/lib/pdf-response';
-import { getShelfFileDoc } from '@/lib/shelf';
+import { getShelfFileDoc, shelfDownloadName } from '@/lib/shelf';
 import { getShelfUser } from '@/lib/session';
 
 // Per request: it depends on the session cookie, and a private file must never be cached.
@@ -26,7 +26,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   if (!user || !/^\d{1,9}$/.test(raw)) return notFound();
   const doc = await getShelfFileDoc(user, Number(raw));
   if (!doc?.filename) return notFound();
-  return pdfResponse(doc.filename, doc.filename, req, {
+  return pdfResponse(doc.filename, await shelfDownloadName(user, doc), req, {
     dir: SHELF_PDF_DIR,
     remote: blobShelfUrl('files', { filename: doc.filename, prefix: doc.prefix, _objectKey: doc._objectKey }),
     cacheControl: 'private, no-store',

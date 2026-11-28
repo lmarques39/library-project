@@ -111,6 +111,24 @@ export function downloadName(book: Pick<ShelfBook, 'slug'>): string {
   return `${book.slug}.pdf`;
 }
 
+/**
+ * Download name of a shelf PDF: the slug of the book that uses it ("clean-code.pdf"), not the stored
+ * name, which carries Blob's random suffix. Falls back to the stored name for a file no book uses yet.
+ */
+export async function shelfDownloadName(user: TypedUser, file: Pick<ShelfFile, 'id' | 'filename'>): Promise<string> {
+  const payload = await getPayload({ config });
+  const { docs } = await payload.find({
+    collection: 'shelf-books',
+    where: { file: { equals: file.id } },
+    limit: 1,
+    depth: 0,
+    user,
+    overrideAccess: false,
+    select: { slug: true },
+  });
+  return docs[0]?.slug ? downloadName(docs[0]) : (file.filename ?? 'livro.pdf');
+}
+
 // ------------------------------------------------------------------ search and filters
 
 export interface ShelfQuery {
